@@ -1,0 +1,79 @@
+{
+  "title": "Paris Pulse Roads: Rest Acres Road / Highway 403",
+  "status": "Source-checked; not published",
+  "primary_site": "https://parispulse.ca",
+  "timezone": "America/Toronto",
+  "prepared_at": "2026-11-28T06:22:35Z",
+  "verification_note": "County of Brant's November 27 MTO update is the source for each approach and ramp direction. This is the planned schedule, not live closure status.",
+  "publishing_notes": [
+    "Reopen the official notice and check for a later update before publishing; omit elapsed windows and do not publish after the expiry.",
+    "Search the production editor for the exact official URL and overlapping records first. Select the existing County of Brant News source. This file is editorial input, not an import or deployment.",
+    "Of the movements from Rest Acres Road, only the listed Highway 403 on-ramps are covered. No Sunday or exit-ramp closure is listed in this notice.",
+    "Use Ontario 511 for current conditions and EngageBrant for MTO's detour maps. Do not send push notifications."
+  ],
+  "new_notices": [
+    {
+      "editorial_id": "rest-acres-403-ramps-2026-11-28",
+      "title": "Highway 403 on-ramp closures at Rest Acres Road, Nov. 28 to Dec. 1",
+      "category": "roads",
+      "severity": "useful",
+      "summary": "MTO expects intermittent on-ramp closures from 7 a.m. to 7 p.m. ET. Sat. Nov. 28: northbound Rest Acres to westbound 403, and southbound Rest Acres to eastbound 403. Mon. Nov. 30: northbound Rest Acres to eastbound 403. Tue. Dec. 1: southbound Rest Acres to westbound 403. Check Ontario 511 before leaving.",
+      "official_url": "https://www.brant.ca/news-and-notices/posts/mto-update-highway-403-ramp-closures-november-28-december-1/",
+      "traffic_url": "https://511on.ca/",
+      "detour_map_url": "https://engagebrant.ca/403roundabout",
+      "affected_area_text": "Highway 403 and Rest Acres Road (Highway 24) interchange",
+      "city": "Paris",
+      "latitude": null,
+      "longitude": null,
+      "is_sample": false,
+      "timezone": "America/Toronto",
+      "source_date": "2026-11-27",
+      "source_organization": "County of Brant / Ontario Ministry of Transportation",
+      "authority": "official",
+      "source_reviewed_at": "2026-11-28T06:22:35Z",
+      "start_date": "2026-11-28",
+      "end_date": "2026-12-01",
+      "suggested_expires_at": "2026-12-02T00:00:00Z",
+      "closure_windows": [
+        {
+          "start_at": "2026-11-28T07:00:00-05:00",
+          "end_at": "2026-11-28T19:00:00-05:00",
+          "approaches": [
+            {
+              "rest_acres": "northbound",
+              "highway_403": "westbound",
+              "ramp": "S-W"
+            },
+            {
+              "rest_acres": "southbound",
+              "highway_403": "eastbound",
+              "ramp": "N-E"
+            }
+          ]
+        },
+        {
+          "start_at": "2026-11-30T07:00:00-05:00",
+          "end_at": "2026-11-30T19:00:00-05:00",
+          "approaches": [
+            {
+              "rest_acres": "northbound",
+              "highway_403": "eastbound",
+              "ramp": "S-E"
+            }
+          ]
+        },
+        {
+          "start_at": "2026-12-01T07:00:00-05:00",
+          "end_at": "2026-12-01T19:00:00-05:00",
+          "approaches": [
+            {
+              "rest_acres": "southbound",
+              "highway_403": "westbound",
+              "ramp": "N-W"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
