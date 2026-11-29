@@ -1,0 +1,47 @@
+{
+  "title": "Paris Pulse editorial review: Watts Pond Road and Paris firefighter recruitment",
+  "status": "Source-checked; not published",
+  "primary_site": "https://parispulse.ca",
+  "timezone": "America/Toronto",
+  "prepared_date": "2026-11-29",
+  "publishing_notes": [
+    "Editorial input only. This file does not import, deploy, or publish notices.",
+    "Check the production editor by canonical URL and title before publication. Update any existing active Watts Pond closure record in place. Keep the elapsed firefighter information session in history; do not promote it as upcoming.",
+    "Recheck the official notices before publishing. Do not send push notifications."
+  ],
+  "notices": [
+    {
+      "editorial_id": "watts-pond-road-paris-2026-11-23",
+      "surface": "Roads / Today",
+      "title": "Watts Pond Road closure extended through Dec. 11",
+      "summary": "The County extended the full closure between Grand River Street North/Pinehurst Road and Robbins Ridge through Friday, Dec. 11. Passenger vehicles can use Robbins Ridge and Hartley Avenue. Heavy trucks detour via Paris Plains Church Road.",
+      "body": "The County’s Nov. 27 amendment supersedes the original Nov. 27 end date lower on the same page. The closure started Nov. 23 for storm sewer work. Dates can change with weather or construction progress, and the County gives no reopening hour. Follow posted detours.",
+      "official_url": "https://www.brant.ca/news-and-notices/posts/road-closure-notice-watts-pond-road-paris/",
+      "current_conditions_url": "https://www.municipal511.ca/",
+      "source_organization": "County of Brant",
+      "authority": "official",
+      "city": "Paris",
+      "start_date": "2026-11-23",
+      "planned_last_day": "2026-12-11",
+      "suggested_expires_at": "2026-12-12T00:00:00-05:00",
+      "expiration_note": "Editorial cutoff, not a reopening time.",
+      "ingestion_note": "Same canonical URL as original notice. The dated extension materially changes the end date; update an existing record, not a duplicate.",
+      "is_sample": false
+    },
+    {
+      "editorial_id": "brant-volunteer-firefighter-paris-2026-12-07",
+      "surface": "Deadlines",
+      "title": "Paris volunteer firefighter applications close Dec. 7 at 9 a.m.",
+      "summary": "Brant Fire and Rescue is taking applications for up to eight volunteer firefighter positions with initial placements at Paris Stations 1 and 9. Apply by Monday, Dec. 7 at 9 a.m. ET with a résumé and references.",
+      "body": "The County says these are honorarium positions, not hourly jobs. Use the County’s direct application for the qualifications and form.",
+      "official_url": "https://countyofbrant.applytojob.com/apply/w1SsvG0zBY/Volunteer-Firefighter-Up-To-8-Vacancies",
+      "recruitment_guide_url": "https://www.brant.ca/emergency-services-and-health-care/brant-fire-and-rescue/join-our-team/",
+      "source_organization": "County of Brant",
+      "authority": "official",
+      "city": "Paris",
+      "deadline_at": "2026-12-07T09:00:00-05:00",
+      "suggested_expires_at": "2026-12-07T09:00:00-05:00",
+      "is_sample": false
+    }
+  ]
+}
