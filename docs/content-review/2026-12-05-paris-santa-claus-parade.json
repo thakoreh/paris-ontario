@@ -1,0 +1,55 @@
+{
+  "title": "Paris Santa Claus Parade and downtown road closures, Dec. 5",
+  "status": "Source-checked; not published",
+  "primary_site": "https://parispulse.ca",
+  "timezone": "America/Toronto",
+  "prepared_at": "2026-12-01T20:38:39.082Z",
+  "publishing_notes": [
+    "Match the existing queued parade and both official URLs in the editor. Update any matching record instead of creating a duplicate. Public Today and Events did not show the parade before this commit; unpublished editor records are unknown.",
+    "This file is editorial input only. Committing it does not publish a notice.",
+    "The County gives no separate end time for staging. Do not present 7:30 p.m. as the end of staging or the parade."
+  ],
+  "queued_item_update": {
+    "editorial_id": "paris-santa-claus-parade-2026-12-05",
+    "title": "Paris Santa Claus Parade and downtown road closures, Dec. 5",
+    "category": "events",
+    "related_category": "roads",
+    "severity": "useful",
+    "summary": "The Paris Firefighters Club parade starts downtown at 6 p.m. Saturday. Staging closes parts of Ball, Arnold and Burwell streets from 4 p.m. Expect rolling closures on parts of Dumfries, Grand River South and North, William and St. Patrick from 5:30 to 7:30 p.m. Barricaded sections are for emergency access only. All times are local.",
+    "official_url": "https://www.brant.ca/news-and-notices/posts/road-closure-notice-paris-santa-claus-parade/",
+    "event_source_url": "https://www.brant.ca/community-and-support/our-community/holiday-events-and-christmas-parades/",
+    "traffic_url": "https://www.municipal511.ca/",
+    "city": "Paris",
+    "location_text": "Downtown Paris, Ontario",
+    "is_sample": false,
+    "authority": "official",
+    "source_organization": "County of Brant",
+    "source_date": "2026-12-01",
+    "event_start_at": "2026-12-05T18:00:00-05:00",
+    "suggested_expires_at": "2026-12-06T00:30:00Z",
+    "closure_windows": [
+      {
+        "type": "staging",
+        "start_at": "2026-12-05T16:00:00-05:00",
+        "end_at": null,
+        "segments": [
+          "Ball Street between Main Street and Grand River Street South",
+          "Arnold Street between Dundas Street West and Grand River Street South",
+          "Burwell Street between Dundas Street West and Grand River Street South"
+        ]
+      },
+      {
+        "type": "rolling",
+        "start_at": "2026-12-05T17:30:00-05:00",
+        "end_at": "2026-12-05T19:30:00-05:00",
+        "segments": [
+          "Dumfries Street between Dundas Street West and Grand River Street South",
+          "Grand River Street South between Ball Street and Grand River Street North",
+          "William Street between Broadway Street West and Elm Street",
+          "Grand River Street North between Grand River Street South and St. Patrick Street",
+          "St. Patrick Street between Grand River Street North and Horace Drive"
+        ]
+      }
+    ]
+  }
+}
