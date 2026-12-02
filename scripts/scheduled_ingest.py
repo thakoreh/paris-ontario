@@ -56,6 +56,7 @@ def timestamp():
 def main(argv=None, *, news_run=None, events_run=None, checks_factory=None, heartbeat=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dry-run', action='store_true', help='Disable all remote writes, including heartbeat')
+    parser.add_argument('--source', choices=('all', 'county', 'events'), default='all')
     args = parser.parse_args(argv)
     news_run = news_run or official_publisher.run
     events_run = events_run or events_ingest.run
@@ -72,13 +73,15 @@ def main(argv=None, *, news_run=None, events_run=None, checks_factory=None, hear
         state_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
         with (state_dir / 'scheduled-ingest.lock').open('a') as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            for source_id, runner, options in (
-                (official_publisher.SOURCE_ID, news_run,
+            for name, source_id, runner, options in (
+                ('county', official_publisher.SOURCE_ID, news_run,
                  {'publish_enabled': enabled('PARIS_PULSE_AUTOPUBLISH'), 'record_checks': False}),
-                (events_ingest.BRANT_EVENTS_SOURCE_ID, events_run,
+                ('events', events_ingest.BRANT_EVENTS_SOURCE_ID, events_run,
                  {'write_held_drafts': enabled('PARIS_PULSE_WRITE_HELD_DRAFTS'),
                   'state_dir': state_dir / 'events', 'record_checks': False}),
             ):
+                if args.source not in ('all', name):
+                    continue
                 started = timestamp()
                 result = {}
                 error = None
@@ -117,7 +120,7 @@ def main(argv=None, *, news_run=None, events_run=None, checks_factory=None, hear
     except Exception:
         summary['run_status'] = 'failed'
         summary['error'] = 'Scheduler lock or state unavailable'
-    if env.get('PARIS_PULSE_HEARTBEAT_URL') and not args.dry_run:
+    if args.source == 'all' and env.get('PARIS_PULSE_HEARTBEAT_URL') and not args.dry_run:
         try:
             summary['heartbeat_ok'] = bool(heartbeat(summary))
         except Exception:

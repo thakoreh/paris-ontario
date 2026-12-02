@@ -36,6 +36,16 @@ class ScheduledIngestTests(unittest.TestCase):
                           PARIS_PULSE_AUTOPUBLISH='1', PARIS_PULSE_WRITE_HELD_DRAFTS='1',
                           PARIS_PULSE_RECORD_CHECKS='1')
 
+    def test_county_only_leaves_events_and_combined_heartbeat_alone(self):
+        self.enable()
+        os.environ['PARIS_PULSE_HEARTBEAT_URL'] = 'https://example.invalid/test'
+        code, summary, _ = self.invoke(['--source', 'county'])
+        self.assertEqual(code, 0)
+        self.assertEqual(len(summary['sources']), 1)
+        self.news.assert_called_once()
+        self.events.assert_not_called()
+        self.heartbeat.assert_not_called()
+
     def test_flags_off(self):
         self.assertEqual(self.invoke()[0], 0)
         self.factory.assert_not_called()

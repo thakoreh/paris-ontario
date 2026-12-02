@@ -96,20 +96,40 @@ def authorized_redirect(source, target):
 class ListingParser(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.links = []
+        self.links = {}
+        self.anchor = None
+        self.title_parts = []
     def handle_starttag(self, tag, attrs):
         if tag != 'a': return
         a = dict(attrs)
         if 'gs-feed-list-title' in a.get('class', '').split():
-            self.links.append(urllib.parse.urljoin(LIST_URL, a.get('href', '')))
+            url = urllib.parse.urljoin(CANONICAL_LIST_URL, a.get('href', ''))
+            self.anchor = canonical_article_url(url) if allowed(url) else None
+            self.title_parts = []
+
+    def handle_data(self, data):
+        if self.anchor:
+            self.title_parts.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == 'a' and self.anchor:
+            title = SPACE.sub(' ', ''.join(self.title_parts)).strip()
+            if not title or self.links.get(self.anchor, title) != title:
+                raise ValueError('County listing has missing or conflicting headlines')
+            self.links[self.anchor] = title
+            self.anchor = None
+
+
+def listing_candidates(page):
+    parser = ListingParser()
+    parser.feed(page)
+    if not parser.links:
+        raise ValueError('Official listing returned no allowed article links; parser/source may have changed')
+    return dict(list(parser.links.items())[:15])
 
 
 def collect(page):
-    parser = ListingParser()
-    parser.feed(page)
-    links = list(dict.fromkeys(canonical_article_url(u) for u in parser.links if allowed(u)))
-    if not links: raise ValueError('Official listing returned no allowed article links; parser/source may have changed')
-    return links[:15]
+    return list(listing_candidates(page))
 
 
 def parse_feed_date(raw_date):
@@ -171,6 +191,8 @@ def fetch(url):
             final = response.geturl()
             if final != current and not authorized_redirect(current, final):
                 raise ValueError('Source redirected outside fixed allowlist')
+            if status in (404, 410, 500, 502, 503, 504):
+                raise ConnectionError('Source temporarily unavailable or missing')
             if status != 200: raise ValueError('Source returned non-200')
             content = response.read(750_001)
             if len(content) > 750_000: raise ValueError('Source too large')
@@ -554,10 +576,19 @@ def run(publish_enabled=False, env_file=None, *, record_checks=True):
         with (STATE_DIR / 'lock').open('w') as lock:
             try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError: raise RuntimeError('Previous publisher run still active')
-            page, final = fetch(FEED_URL)
-            outcome['fetched'] = True
-            if final not in FEED_URLS: raise RuntimeError('News feed redirected')
-            candidates = collect_feed(page, now)
+            try:
+                page, final = fetch(FEED_URL)
+            except (OSError, urllib.error.URLError):
+                page, final = fetch(CANONICAL_LIST_URL)
+                outcome['fetched'] = True
+                if final not in LIST_URLS: raise RuntimeError('News listing redirected')
+                candidates = listing_candidates(page)
+                outcome['discovery'] = 'listing'
+            else:
+                outcome['fetched'] = True
+                if final not in FEED_URLS: raise RuntimeError('News feed redirected')
+                candidates = collect_feed(page, now)
+                outcome['discovery'] = 'rss'
             outcome['found'] = len(candidates)
             values = load_env(env_file) if env_file else {}
             db = None

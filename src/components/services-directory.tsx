@@ -44,20 +44,22 @@ export function ServicesDirectory() {
       {services.length ? (
         <div className="panel service-rows">
           {services.map((service) => (
-            <a
-              id={service.id}
-              className="service-row"
-              key={service.id}
-              href={service.url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <strong>{service.title} ↗</strong>
+            <article id={service.id} className="service-row" key={service.id}>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+              <a
+                className="brief-link"
+                href={service.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {service.action}
+              </a>
               <span>
                 Source: {service.organization} · Checked{" "}
                 <time dateTime={service.checkedAt}>{service.checkedAt}</time>
               </span>
-            </a>
+            </article>
           ))}
         </div>
       ) : (

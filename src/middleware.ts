@@ -15,6 +15,7 @@ const staticRoutes = new Set([
   "/icon-192.png",
   "/apple-touch-icon.png",
   "/today",
+  "/roads",
   "/storm",
   "/deadlines",
   "/map",

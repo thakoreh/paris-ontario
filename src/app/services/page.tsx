@@ -31,15 +31,10 @@ export default function Page() {
           <Link className="service-row" href="/storm">
             <strong>Storm & outages ›</strong>
           </Link>
-          <a
-            className="service-row"
-            href="https://www.municipal511.ca/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <strong>Road closures ↗</strong>
-            <span>Source: Municipal511 · Checked 2026-10-14</span>
-          </a>
+          <Link className="service-row" href="/roads">
+            <strong>Roadwork in Paris</strong>
+            <span>Expected project dates from the County of Brant</span>
+          </Link>
         </div>
       </section>
       <section>
