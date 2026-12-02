@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   haversine,
   scoreNotice,
+  mentionsSavedStreet,
   deadlineScore,
   isExpired,
   canInstantAlert,
@@ -69,6 +70,13 @@ describe("geospatial relevance", () => {
     const m = scoreNotice(notices[5], home, defaultPreferences, now)!;
     expect(m.distance_km).toBeNull();
     expect(m.match_reasons_json).toContain("Affects all of Paris");
+  });
+  it("matches a saved street across address formats without matching a different direction or a partial name", () => {
+    const address = "2-57 Grand River St N, Paris, ON";
+    expect(mentionsSavedStreet(address, "Grand River Street North upgrades")).toBe(true);
+    expect(mentionsSavedStreet(address, "Grand River Street South upgrades")).toBe(false);
+    expect(mentionsSavedStreet("12 River Rd", "Oldriver Road")).toBe(false);
+    expect(mentionsSavedStreet("Paris, ON", "Paris roadwork")).toBe(false);
   });
   it("keeps unmapped street notices out of an unrelated saved radius", () => {
     const n = { ...notices[5], latitude: null, longitude: null, affected_area_text: "West of Ball Street", address_text: null };

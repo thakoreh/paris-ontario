@@ -1,3 +1,4 @@
+import { RoadProjectList } from "./road-project-list";
 import Link from "next/link";
 import { roadSource, type RoadReport } from "@/lib/county-roadworks";
 
@@ -8,7 +9,6 @@ export function RoadSchedule({
   report: RoadReport | null;
   compact?: boolean;
 }) {
-  const rows = compact ? report?.projects.slice(0, 3) : report?.projects;
   return (
     <section className="road-schedule" aria-label="County roadwork schedule">
       {compact && <h2>Roadwork in Paris</h2>}
@@ -27,18 +27,8 @@ export function RoadSchedule({
               ET
             </time>
           </p>
-          {rows?.length ? (
-            <ul>
-              {rows.map((row) => (
-                <li key={[row.name, row.start, row.end].join("|")}>
-                  <strong>{row.name}</strong>
-                  <span>
-                    {row.start || "Start date unlisted"} –{" "}
-                    {row.end || "End date unlisted"}
-                  </span>
-                </li>
-              ))}
-            </ul>
+          {report.projects.length ? (
+            <RoadProjectList projects={report.projects} compact={compact} />
           ) : (
             <p>The County table lists no projects labelled Paris.</p>
           )}

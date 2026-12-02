@@ -42,6 +42,24 @@ export function deadlineScore(
 export function distanceLabel(km: number) {
   return km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`;
 }
+const streetWords: Record<string, string> = {
+  st: "street", rd: "road", ave: "avenue", blvd: "boulevard", dr: "drive",
+  ln: "lane", ct: "court", cres: "crescent", pl: "place", hwy: "highway",
+  n: "north", s: "south", e: "east", w: "west",
+};
+
+function streetWordsIn(value: string) {
+  return (value.toLowerCase().match(/[\p{L}\d]+/gu) || [])
+    .map(word => streetWords[word] || word).join(" ");
+}
+
+export function mentionsSavedStreet(address: string, text: string) {
+  const firstLine = address.split(",")[0].replace(/\s*\(sample\)\s*$/i, "");
+  const street = streetWordsIn(firstLine.replace(/^\s*(?:\d+[a-z]?\s*-\s*)?\d+[a-z]?\s+/i, ""));
+  return street.length > 4 && /\s(?:street|road|avenue|boulevard|drive|lane|court|crescent|place|highway|way|trail|terrace|circle)\b/.test(street)
+    && (" " + streetWordsIn(text) + " ").includes(" " + street + " ");
+}
+
 export function scoreNotice(
   n: Notice,
   locations: Location[],
@@ -69,15 +87,8 @@ export function scoreNotice(
     : undefined;
   const wide = !hasCoords && /\b(all (of )?paris|(?:town|community|county|city)[ -]?wide|throughout paris)\b/i.test(n.affected_area_text || "");
   const textMatch = !hasCoords
-    ? locations.find((l) => {
-        const street = l.address_line.replace(/^\d+\s*/, "").toLowerCase();
-        return (
-          street.length > 4 &&
-          `${n.address_text} ${n.affected_area_text} ${n.summary}`
-            .toLowerCase()
-            .includes(street)
-        );
-      })
+    ? locations.find(l => mentionsSavedStreet(l.address_line,
+        [n.address_text, n.affected_area_text, n.summary].filter(Boolean).join(" ")))
     : undefined;
   const distance = nearest?.d ?? null;
   const radius = preferences.radius_km;

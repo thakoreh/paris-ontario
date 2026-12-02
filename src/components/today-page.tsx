@@ -28,6 +28,7 @@ export function TodayPage({
   unavailable = false,
   now = new Date(),
   roadSchedule,
+  hasRoadProjects = false,
 }: {
   notices: Notice[];
   deadlines: Deadline[];
@@ -35,6 +36,7 @@ export function TodayPage({
   unavailable?: boolean;
   now?: Date;
   roadSchedule?: React.ReactNode;
+  hasRoadProjects?: boolean;
 }) {
   const p = usePersonal();
   const [limit, setLimit] = useState(6);
@@ -62,6 +64,8 @@ export function TodayPage({
   // still belong in the local briefing, including weekday and upcoming listings.
   const weekendIds = new Set(content.weekend.map((n) => n.id));
   const stories = matches.filter((m) => !weekendIds.has(m.notice.id));
+  const leadWithRoads = !nearby && !stories.length && hasRoadProjects;
+  const showEmpty = !stories.length && (nearby || (!hasRoadProjects && !content.weekend.length));
   const fresh = contentFreshness(sources, now);
   const renderCard = (m: Match) => (
     <div key={m.notice.id}>
@@ -111,6 +115,7 @@ export function TodayPage({
       </nav>
       <div className="brief-layout">
         <div className="today-main">
+          {leadWithRoads && roadSchedule}
           <section className="brief-stories">
             <h2>{nearby ? "Near your places" : "Local notices"}</h2>
             <div className="brief-source">
@@ -138,7 +143,7 @@ export function TodayPage({
                 Show more updates
               </button>
             )}
-            {!stories.length && (
+            {showEmpty && (
               <div className="panel brief-empty">
                 <strong>
                   {unavailable
@@ -180,7 +185,7 @@ export function TodayPage({
           )}
         </div>
         <aside className="today-explore brief-rail" aria-label="Around Paris">
-          {roadSchedule}
+          {!leadWithRoads && roadSchedule}
           {content.deadlines.length > 0 && (
             <section className="brief-deadlines">
               <h2>Deadlines</h2>

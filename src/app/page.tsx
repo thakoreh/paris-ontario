@@ -22,6 +22,7 @@ export default async function HomePage() {
       {...data}
       unavailable={!!data.error}
       now={now}
+      hasRoadProjects={Boolean(roads?.projects.length)}
       roadSchedule={<RoadSchedule report={roads} compact />}
     />
   );
