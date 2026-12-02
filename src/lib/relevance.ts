@@ -86,7 +86,7 @@ export function scoreNotice(
         .sort((a, b) => a.d - b.d)[0]
     : undefined;
   const wide = !hasCoords && /\b(all (of )?paris|(?:town|community|county|city)[ -]?wide|throughout paris)\b/i.test(n.affected_area_text || "");
-  const textMatch = !hasCoords
+  const textMatch = !hasCoords && !wide
     ? locations.find(l => mentionsSavedStreet(l.address_line,
         [n.address_text, n.affected_area_text, n.summary].filter(Boolean).join(" ")))
     : undefined;
