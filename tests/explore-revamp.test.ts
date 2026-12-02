@@ -19,6 +19,11 @@ import {
 import { TodayPage } from "@/components/today-page";
 import { verifiedPreview } from "@/data/verified-preview";
 import type { Notice } from "@/types";
+import { defaultPreferences } from "@/config/community";
+vi.mock("@/components/provider", () => ({
+  usePersonal: () => ({ locations: [], dismissed: [], preferences: defaultPreferences, areaScope: "all", ready: true }),
+}));
+vi.mock("@/components/briefing-refresh", () => ({ BriefingRefresh: () => null }));
 vi.mock("@/components/cards", () => ({
   NoticeCard: () => null,
   DeadlineCard: () => null,
@@ -188,7 +193,7 @@ describe("Today", () => {
     expect(html).not.toContain("<h2>Deadlines");
     expect(html).not.toContain("No verified upcoming deadlines are listed.");
     expect(html).not.toContain("<h2>This weekend");
-    expect(html.match(/Quiet week in Paris/g)).toHaveLength(1);
+    expect(html.match(/No other verified notices to show/g)).toHaveLength(1);
     expect(essentials).toHaveLength(4);
     for (const tile of essentials) expect(html).toContain(tile.url);
     for (const task of quickTasks) expect(html).toContain(task.href);

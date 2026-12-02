@@ -73,19 +73,9 @@ export function NoticeDetail({
         </div>
       </div>
       <div className="action-row">
-        <a
-          className="button primary"
-          href={n.official_url}
-          onClick={() =>
-            track("source_clicked", { notice_id: n.id, source_id: n.source_id })
-          }
-          target="_blank"
-          rel="noreferrer"
-        >
-          Open original source <ArrowUpRight size={16} />
-        </a>
         <button
-          className="button outline"
+          className="button primary"
+          aria-pressed={p.saved.includes(n.id)}
           onClick={() =>
             void p.toggleNotice(n.id, "saved").catch((e) => p.notify(e.message))
           }
@@ -108,16 +98,9 @@ export function NoticeDetail({
           title={n.title}
         />
       </div>
-      <section className="panel" aria-label="Suggest a correction">
-        <h2>Suggest a correction</h2>
-        <p>
-          Correction requests are currently unavailable. Please check the
-          original source for current information.
-        </p>
-      </section>
       <section className="panel">
         <h2>What to know</h2>
-        <p>{n.body || n.summary}</p>
+        {n.body && n.body.trim() !== n.summary.trim() && <p>{n.body}</p>}
         <h3>Affected area</h3>
         <p>
           <MapPin size={16} />{" "}
@@ -136,7 +119,21 @@ export function NoticeDetail({
           </>
         )}
       </section>
-      {n.latitude !== null ? (
+      <div className="action-row">
+        {["roads", "construction"].includes(n.category) && <Link className="button outline" href="/roads">See Paris roadwork dates</Link>}
+        <a
+          className="brief-link"
+          href={n.official_url}
+          onClick={() =>
+            track("source_clicked", { notice_id: n.id, source_id: n.source_id })
+          }
+          target="_blank"
+          rel="noreferrer"
+        >
+          Open original source <ArrowUpRight size={16} />
+        </a>
+      </div>
+      {n.latitude !== null && n.longitude !== null ? (
         <div className="large-map">
           <MapPanel notices={[n]} />
         </div>
@@ -146,6 +143,13 @@ export function NoticeDetail({
           match.
         </p>
       )}
+      <section className="panel" aria-label="Suggest a correction">
+        <h2>Suggest a correction</h2>
+        <p>
+          Correction requests are currently unavailable. Please check the
+          original source for current information.
+        </p>
+      </section>
     </div>
   );
 }

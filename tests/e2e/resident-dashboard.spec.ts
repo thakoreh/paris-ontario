@@ -6,12 +6,25 @@ test("Today offers essentials, search and quick tasks without removed shelves", 
   await expect(page.getByRole("heading", { name: /Good (morning|afternoon|evening), Paris/ })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Today essentials" }).getByRole("link")).toHaveCount(4);
   await expect(page.getByRole("navigation", { name: "Quick tasks" }).getByRole("link")).toHaveCount(4);
-  await expect(page.getByRole("region", { name: "Your feed area" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Your feed area" })).toContainText("Set my area");
+  for (const link of await page.getByRole("navigation", { name: "Today essentials" }).getByRole("link").all())
+    await expect(link).toHaveAttribute("href", /^\//);
   await page.getByRole("searchbox", { name: "Search Paris Pulse" }).fill("garbage");
   await expect(page).toHaveURL(/q=garbage/);
   await page.reload();
   await expect(page.getByRole("searchbox", { name: "Search Paris Pulse" })).toHaveValue("garbage");
   await expect(page.locator("main").getByRole("link", { name: /Garbage, recycling/ }).first()).toBeVisible();
+});
+
+test("Today filters by saved radius and restores the town feed", async ({ page }) => {
+  await seedResident(page, { place: true, distant: true, radius: 0.5 });
+  await page.goto("/");
+  await expect(page.getByText("No matching notices near your places.")).toBeVisible();
+  await page.getByRole("button", { name: "Show all Paris" }).click();
+  await expect(page.getByRole("link", { name: fixtureNoticeTitle, exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Roadwork", exact: true }).click();
+  await expect(page).toHaveURL(/\/roads$/);
+  await expect(page.getByRole("heading", { name: "Roadwork in Paris" })).toBeVisible();
 });
 
 test("the saved area and radius stay consistent on Explore and personal map routes", async ({

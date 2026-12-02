@@ -17,6 +17,7 @@ type SitemapEntry = [
 // Static routes omit lastModified unless a durable publication/review date is known.
 const routes: SitemapEntry[] = [
   ["/", "daily", 1],
+  ["/roads", "hourly", 0.9],
   ["/storm", "hourly", 0.9],
   ["/deadlines", "daily", 0.8],
   ["/events", "daily", 0.8],

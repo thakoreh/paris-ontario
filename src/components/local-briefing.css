@@ -1,0 +1,216 @@
+.neighbourhood-shell .today-page,
+.neighbourhood-shell .roads-page {
+  max-width: 1160px;
+  margin-inline: auto;
+}
+.brief-masthead {
+  background: #123e43;
+  color: #fff;
+  padding: clamp(22px, 4vw, 44px);
+  border-radius: 18px 18px 0 0;
+  border-top: 5px solid #50b6a1;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+}
+.brief-masthead p {
+  color: #d7eee9;
+  font-size: 1rem;
+  max-width: 42rem;
+}
+.brief-masthead .brief-dateline {
+  color: #b9e6db;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.neighbourhood-shell .brief-masthead h1 {
+  color: #fff;
+  font-family: ui-serif, Cambria, serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  margin: 10px 0;
+  line-height: 1.12;
+}
+.brief-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  color: #fff;
+  background: #205257;
+  border: 1px solid #79a5a5;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.today-page .area-context {
+  background: white;
+  padding: 14px clamp(16px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 0 0 16px 16px;
+  min-height: 68px;
+  max-width: none;
+}
+.today-page .area-context-label {
+  min-width: 0;
+}
+.today-page .essentials-strip {
+  gap: 8px;
+  margin: 16px 0 28px;
+}
+.today-page .essentials-strip a {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 54px;
+  margin: 0;
+  padding: 10px 14px;
+  box-shadow: none;
+  font-size: 0.9375rem;
+}
+.today-page .essentials-strip svg {
+  color: var(--river-dark);
+}
+.today-page :is(.essentials-strip, .brief-tasks) a:hover {
+  background: #e6f3f0;
+}
+.brief-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.brief-layout .today-main,
+.brief-layout .brief-rail {
+  min-width: 0;
+  grid-row: auto;
+  grid-column: auto;
+}
+.brief-layout .brief-rail {
+  display: grid;
+  gap: 16px;
+}
+.today-page .brief-layout h2,
+.roads-page h1 {
+  margin: 0 0 8px;
+}
+.brief-layout .brief-stories > h2 {
+  font-size: 1.5rem;
+}
+.brief-stories {
+  border-top: 3px solid var(--ink);
+  padding-top: 16px;
+}
+.brief-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-bottom: 12px;
+}
+.brief-source a,
+.brief-link {
+  color: var(--river-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+.brief-source a {
+  min-height: 44px;
+}
+.brief-new {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--river-dark);
+}
+.brief-empty p {
+  margin-top: 5px;
+}
+.brief-empty button {
+  margin-top: 12px;
+}
+.road-schedule,
+.brief-tasks,
+.brief-deadlines {
+  padding: 20px;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid var(--line);
+}
+.road-schedule {
+  border-top: 3px solid var(--river);
+}
+.road-schedule ul {
+  list-style: none;
+  margin: 4px 0;
+  padding: 0;
+}
+.road-schedule li,
+.brief-tasks a {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.road-schedule li span,
+.road-schedule .source-line {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.brief-tasks a {
+  justify-content: center;
+  font-weight: 600;
+}
+.brief-tasks a:last-child {
+  border: none;
+}
+.today-page [aria-label="Site search"] {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 32px;
+}
+.roads-page > p {
+  max-width: 44rem;
+  margin: 12px 0 20px;
+}
+.roads-page .road-schedule {
+  max-width: 48rem;
+}
+.service-rows article.service-row {
+  align-items: start;
+  padding: 16px 0;
+}
+@media (max-width: 800px) {
+  .brief-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .today-page .area-context {
+    width: 100%;
+  }
+}
+@media (max-width: 540px) {
+  .brief-masthead {
+    align-items: start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .today-page .essentials-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 20px;
+  }
+  .today-page .essentials-strip a {
+    font-size: 0.875rem;
+    gap: 8px;
+  }
+}

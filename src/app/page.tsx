@@ -1,3 +1,5 @@
+import { RoadSchedule } from "@/components/road-report";
+import { loadRoadworks } from "@/lib/load-roadworks";
 import { TodayPage } from "@/components/today-page";
 import { publicData } from "@/lib/repository";
 import { publicRouteMetadata } from "@/lib/seo";
@@ -14,6 +16,14 @@ export const metadata = publicRouteMetadata({
 // with the complete feed, rather than below a short streaming fallback.
 export default async function HomePage() {
   const now = new Date();
-  const data = await publicData(now);
-  return <TodayPage {...data} unavailable={!!data.error} now={now} />;
+  const [data, roads] = await Promise.all([publicData(now), loadRoadworks()]);
+  return (
+    <TodayPage
+      {...data}
+      unavailable={!!data.error}
+      now={now}
+      hasRoadProjects={Boolean(roads?.projects.length)}
+      roadSchedule={<RoadSchedule report={roads} compact />}
+    />
+  );
 }

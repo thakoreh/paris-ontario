@@ -533,6 +533,18 @@ class PublisherTests(unittest.TestCase):
         self.assertEqual(publisher.collect_feed(feed, NOW), {URL: 'Paris paving update'})
         with self.assertRaises(ValueError): publisher.collect_feed('<rss><channel></channel></rss>', NOW)
 
+    def test_listing_fallback_preserves_independent_title_check(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(publisher, 'STATE_DIR', pathlib.Path(temp)), patch.object(
+                publisher, 'fetch', side_effect=[ConnectionError(), (LIST, publisher.CANONICAL_LIST_URL), (ARTICLE, URL)]):
+            result = publisher.run()
+        self.assertTrue(result['fetched'])
+        self.assertEqual(result['discovery'], 'listing')
+        self.assertEqual(result['found'], 1)
+        self.assertEqual(result['run_status'], 'ok')
+        self.assertEqual(publisher.listing_candidates(LIST), {URL: 'Paris paving update'})
+        with self.assertRaisesRegex(ValueError, 'conflicting headlines'):
+            publisher.listing_candidates(LIST + LIST.replace('Paris paving update<', 'Other title<'))
+
     def test_reviewer_verifies_independent_fetch_and_keeps_exact_excerpt(self):
         candidates = publisher.collect(LIST)
         self.assertEqual(candidates, [URL])

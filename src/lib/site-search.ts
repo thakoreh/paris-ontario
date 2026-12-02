@@ -21,6 +21,10 @@ export function searchSite(
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (!terms.length) return [];
   const entries: SearchResult[] = [
+    {
+      id: "roads", title: "Roadwork in Paris", description: "County road and bridge projects with expected dates.",
+      href: "/roads", sourceUrl: "https://www.brant.ca/construction", keywords: "closures streets traffic construction", kind: "Roadwork",
+    },
     ...residentServices.map((s) => ({
       id: `service-${s.id}`,
       title: s.title,

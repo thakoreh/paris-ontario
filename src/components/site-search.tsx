@@ -30,7 +30,7 @@ export function SiteSearch({ notices }: { notices: Notice[] }) {
                     <Link href={result.href}>{result.title}</Link>
                   </h3>
                   <p>{result.description}</p>
-                  <a href={result.sourceUrl}>Official source ↗</a>
+                  <a href={result.sourceUrl}>Original source ↗</a>
                 </article>
               ))}
             </>
