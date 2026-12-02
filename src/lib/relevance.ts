@@ -67,10 +67,7 @@ export function scoreNotice(
         }))
         .sort((a, b) => a.d - b.d)[0]
     : undefined;
-  const wide =
-    !hasCoords &&
-    (/all|wide/i.test(n.affected_area_text || "") ||
-      locations.some((l) => l.city.toLowerCase() === n.city.toLowerCase()));
+  const wide = !hasCoords && /\b(all (of )?paris|(?:town|community|county|city)[ -]?wide|throughout paris)\b/i.test(n.affected_area_text || "");
   const textMatch = !hasCoords
     ? locations.find((l) => {
         const street = l.address_line.replace(/^\d+\s*/, "").toLowerCase();
@@ -91,7 +88,7 @@ export function scoreNotice(
     distance > radius + (n.affected_radius_km || 0)
   )
     return null;
-  if (locations.length && !hasCoords && !wide && !textMatch) return null;
+  if (locations.length && preferences.radius_km > 0 && !hasCoords && !wide && !textMatch) return null;
   const interest = preferences.categories_json.includes(n.category);
   const reasons: string[] = [];
   let score = 10;
@@ -115,7 +112,7 @@ export function scoreNotice(
     reasons.push(
       textMatch
         ? `Near ${textMatch.label} (area match)`
-        : `Affects all of ${n.city}`,
+        : wide ? `Affects all of ${n.city}` : n.affected_area_text || n.address_text || `Listed in ${n.city}`,
     );
   if (interest) {
     score += 25;

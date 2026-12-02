@@ -70,6 +70,11 @@ describe("geospatial relevance", () => {
     expect(m.distance_km).toBeNull();
     expect(m.match_reasons_json).toContain("Affects all of Paris");
   });
+  it("keeps unmapped street notices out of an unrelated saved radius", () => {
+    const n = { ...notices[5], latitude: null, longitude: null, affected_area_text: "West of Ball Street", address_text: null };
+    expect(scoreNotice(n, home, defaultPreferences, now)).toBeNull();
+    expect(scoreNotice(n, [], defaultPreferences, now)?.match_reasons_json).toContain("West of Ball Street");
+  });
   it("excludes expired notices and drafts", () => {
     expect(isExpired(notices[35], now)).toBe(true);
     expect(scoreNotice(notices[35], home, defaultPreferences, now)).toBeNull();
