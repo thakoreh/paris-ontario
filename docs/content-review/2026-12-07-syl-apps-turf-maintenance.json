@@ -1,0 +1,28 @@
+{
+  "title": "Syl Apps daytime turf programs cancelled Dec. 7",
+  "status": "Source-checked; not published",
+  "primary_site": "https://parispulse.ca",
+  "timezone": "America/Toronto",
+  "publishing_notes": [
+    "Match the official source URL and local date against any existing editor record before publishing. This repository file is editorial input only.",
+    "Scope the cancellation to daytime turf programs, not to the entire community centre. The 4 p.m. completion is an estimate."
+  ],
+  "queued_item_update": {
+    "editorial_id": "syl-apps-turf-maintenance-2026-12-07",
+    "title": "Syl Apps daytime turf programs cancelled Dec. 7",
+    "category": "events",
+    "severity": "useful",
+    "summary": "Daytime turf programs at Syl Apps Community Centre (51 William St., Paris) are cancelled Monday, Dec. 7 for scheduled maintenance. The County expects work to finish by 4 p.m. and says evening programs starting after 4 p.m. are scheduled to go ahead.",
+    "official_url": "https://www.brant.ca/news-and-notices/posts/turf-maintenance-on-december-7-2026/",
+    "program_source_url": "https://www.brant.ca/recreation-and-parks/explore-popular-programs/turf-programs/",
+    "city": "Paris",
+    "location_text": "Syl Apps Community Centre, 51 William Street, Paris, Ontario",
+    "is_sample": false,
+    "authority": "official",
+    "source_organization": "County of Brant",
+    "source_date": "2026-12-02",
+    "affected_local_date": "2026-12-07",
+    "expected_maintenance_end_at": "2026-12-07T16:00:00-05:00",
+    "suggested_expires_at": "2026-12-08T00:00:00-05:00"
+  }
+}
