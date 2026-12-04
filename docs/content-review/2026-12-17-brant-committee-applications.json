@@ -1,0 +1,27 @@
+{
+  "title": "County of Brant committee and board applications close Dec. 17",
+  "status": "Source-checked; not published",
+  "primary_site": "https://parispulse.ca",
+  "timezone": "America/Toronto",
+  "publishing_notes": [
+    "Editorial input only. Match the County source URL and deadline against existing editor records before publishing.",
+    "Verify on the signed-out Today feed or the public notice page, not Events."
+  ],
+  "queued_item_update": {
+    "editorial_id": "brant-committee-applications-2026-12-17",
+    "title": "County of Brant committee and board applications close Dec. 17",
+    "category": "public_notice",
+    "severity": "useful",
+    "summary": "County of Brant residents can apply to serve on one of ten County committees and boards for the 2026–2030 term. Openings include the Library Board, Accessibility Advisory Committee, Brant Heritage Committee and Planning Advisory Committee. Apply online by 9 a.m. Thursday, Dec. 17 (Toronto time).",
+    "official_url": "https://www.brant.ca/news-and-notices/posts/get-involved-the-county-of-brant-is-recruiting-committee-members/",
+    "application_url": "https://webforms.brant.ca/Council/Advisory-Committee-and-Local-Board-Application",
+    "city": "Paris",
+    "location_text": "County of Brant, including Paris; online applications",
+    "is_sample": false,
+    "authority": "official",
+    "source_organization": "County of Brant",
+    "source_date": "2026-12-02",
+    "deadline_at": "2026-12-17T09:00:00-05:00",
+    "suggested_expires_at": "2026-12-17T09:00:00-05:00"
+  }
+}
