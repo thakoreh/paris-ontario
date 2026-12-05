@@ -4,20 +4,20 @@
   "primary_site": "https://parispulse.ca",
   "timezone": "America/Toronto",
   "prepared_at": "2026-12-01T08:47:56.492Z",
-  "verification_note": "The County's November 30 notice describes a scheduled sidewalk closure, lane shifts and temporary parking restrictions, not a full road closure or live conditions.",
+  "verification_note": "The County's December 4 update supersedes the original weekday schedule. The sidewalk closure and lane shift are now continuous until demolition is complete. December 15 is an estimate, not a confirmed reopening time.",
   "publishing_notes": [
-    "Check the exact County URL and overlapping records in the production editor before any approved publication. If already present, do not create another record.",
-    "This file is editorial input only; committing it does not publish a notice.",
-    "Follow the County's weekday hours; remove after December 15 at 3:30 p.m. Toronto unless the County changes the schedule."
+    "Search the production editor by editorial ID, affected location, and both County URLs. Update an overlapping existing record instead of creating a duplicate.",
+    "Editorial input only. A branch commit does not publish this notice.",
+    "Recheck the County source on December 15 for completion or an extension. Do not schedule automatic expiry on the estimated date without confirmation."
   ],
   "new_notices": [
     {
       "editorial_id": "grand-river-south-sidewalk-2026-12-01",
-      "title": "Grand River Street South sidewalk detour, Dec. 1 to 15",
+      "title": "Grand River Street South sidewalk closed around the clock",
       "category": "roads",
       "severity": "useful",
-      "summary": "Weekdays from 9 a.m. to 3:30 p.m., the sidewalk outside 31 Grand River Street South is closed for demolition. Walk via Dumfries Street, Church Street and Burwell Street to return to Grand River Street South. Traffic lanes shift between Dumfries and Burwell, and temporary parking restrictions apply outside numbers 34–44.",
-      "official_url": "https://www.brant.ca/news-and-notices/posts/sidewalk-closure-grand-river-street-south/",
+      "summary": "The sidewalk outside 31 Grand River Street South is closed around the clock, including during the Santa Claus Parade, and lanes shift between Dumfries Street and Burwell Street until demolition is complete. The County expects completion by Dec. 15 but hasn’t given a reopening time. Walk via Dumfries Street, Church Street and Burwell Street. Temporary parking restrictions apply outside numbers 34–44.",
+      "official_url": "https://www.brant.ca/news-and-notices/posts/sidewalk-closure-and-road-update-grand-river-street-south/",
       "traffic_url": "https://www.municipal511.ca/",
       "affected_area_text": "Grand River Street South between Dumfries Street and Burwell Street, Paris",
       "city": "Paris",
@@ -25,59 +25,14 @@
       "longitude": null,
       "is_sample": false,
       "timezone": "America/Toronto",
-      "source_date": "2026-11-30",
+      "source_date": "2026-12-04",
       "source_organization": "County of Brant",
       "authority": "official",
-      "source_reviewed_at": "2026-12-01T08:47:56.492Z",
-      "start_date": "2026-12-01",
-      "end_date": "2026-12-15",
-      "suggested_expires_at": "2026-12-15T20:30:00Z",
-      "closure_windows": [
-        {
-          "start_at": "2026-12-01T09:00:00-05:00",
-          "end_at": "2026-12-01T15:30:00-05:00"
-        },
-        {
-          "start_at": "2026-12-02T09:00:00-05:00",
-          "end_at": "2026-12-02T15:30:00-05:00"
-        },
-        {
-          "start_at": "2026-12-03T09:00:00-05:00",
-          "end_at": "2026-12-03T15:30:00-05:00"
-        },
-        {
-          "start_at": "2026-12-04T09:00:00-05:00",
-          "end_at": "2026-12-04T15:30:00-05:00"
-        },
-        {
-          "start_at": "2026-12-07T09:00:00-05:00",
-          "end_at": "2026-12-07T15:30:00-05:00"
-        },
-        {
-          "start_at": "2026-12-08T09:00:00-05:00",
-          "end_at": "2026-12-08T15:30:00-05:00"
-        },
-        {
-          "start_at": "2026-12-09T09:00:00-05:00",
-          "end_at": "2026-12-09T15:30:00-05:00"
-        },
-        {
-          "start_at": "2026-12-10T09:00:00-05:00",
-          "end_at": "2026-12-10T15:30:00-05:00"
-        },
-        {
-          "start_at": "2026-12-11T09:00:00-05:00",
-          "end_at": "2026-12-11T15:30:00-05:00"
-        },
-        {
-          "start_at": "2026-12-14T09:00:00-05:00",
-          "end_at": "2026-12-14T15:30:00-05:00"
-        },
-        {
-          "start_at": "2026-12-15T09:00:00-05:00",
-          "end_at": "2026-12-15T15:30:00-05:00"
-        }
-      ]
+      "source_reviewed_at": "2026-12-05T14:46:39.353Z",
+      "superseded_official_url": "https://www.brant.ca/news-and-notices/posts/sidewalk-closure-grand-river-street-south/",
+      "closure_schedule": "Continuous until demolition is complete",
+      "estimated_completion_date": "2026-12-15",
+      "recheck_date": "2026-12-15"
     }
   ]
 }
