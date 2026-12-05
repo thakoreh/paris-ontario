@@ -1,0 +1,42 @@
+{
+  "title": "Brant Emergency Services holiday food drive in Paris",
+  "status": "Source-checked; not published",
+  "primary_site": "https://parispulse.ca",
+  "timezone": "America/Toronto",
+  "publishing_notes": [
+    "Editorial input only. Check the official source and existing public notices before publishing.",
+    "Use one public notice for the four separate collection dates. Do not model this as a continuous event. Verify it signed out on Today or on the public notice page."
+  ],
+  "queued_item_update": {
+    "editorial_id": "brant-emergency-services-food-drive-2026-12",
+    "title": "Brant Emergency Services holiday food drive in Paris",
+    "category": "public_notice",
+    "severity": "useful",
+    "summary": "Bring food donations to No Frills or FreshCo in Paris from 10 a.m. to 3 p.m. on Dec. 5, 6, 12 or 13. County of Brant Emergency Services members will be collecting at both stores.",
+    "official_url": "https://www.brant.ca/community-and-support/our-community/holiday-supports-and-resources/",
+    "city": "Paris",
+    "location_text": "No Frills and FreshCo, Paris, Ontario",
+    "is_sample": false,
+    "authority": "official",
+    "source_organization": "County of Brant",
+    "sessions": [
+      {
+        "start_at": "2026-12-05T10:00:00-05:00",
+        "end_at": "2026-12-05T15:00:00-05:00"
+      },
+      {
+        "start_at": "2026-12-06T10:00:00-05:00",
+        "end_at": "2026-12-06T15:00:00-05:00"
+      },
+      {
+        "start_at": "2026-12-12T10:00:00-05:00",
+        "end_at": "2026-12-12T15:00:00-05:00"
+      },
+      {
+        "start_at": "2026-12-13T10:00:00-05:00",
+        "end_at": "2026-12-13T15:00:00-05:00"
+      }
+    ],
+    "suggested_expires_at": "2026-12-13T15:00:00-05:00"
+  }
+}
