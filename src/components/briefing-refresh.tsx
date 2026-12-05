@@ -40,7 +40,7 @@ export function BriefingRefresh() {
       aria-label="Refresh local updates"
     >
       <RefreshCw size={16} aria-hidden="true" />
-      {pending ? "Checking…" : "Refresh"}
+      <span>{pending ? "Checking…" : "Refresh"}</span>
     </button>
   );
 }

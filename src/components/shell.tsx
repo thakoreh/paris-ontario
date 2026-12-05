@@ -3,11 +3,12 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Activity,
+  Waves,
   ArrowRight,
   Bookmark,
   CalendarDays,
   Compass,
+  Construction,
   Home,
   MapPin,
   ShieldCheck,
@@ -18,6 +19,7 @@ import "./neighbourhood.css";
 
 const destinations = [
   ["/", "Today", Home],
+  ["/roads", "Roads", Construction],
   ["/events", "Events", CalendarDays],
   ["/explore", "Explore", Compass],
   ["/services", "Services", ShieldCheck],
@@ -84,54 +86,54 @@ export function AreaContextBar() {
 export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname() || "/";
   const p = usePersonal();
-  const showArea = [
-    "/events",
-    "/app/map",
-    "/app/saved",
-  ].includes(path);
+  const showArea = ["/events", "/app/map", "/app/saved"].includes(path);
   return (
-    <div className="neighbourhood-shell">
+    <div className="neighbourhood-shell resident-edition">
       <a className="skip" href="#main">
         Skip to content
       </a>
       <div className="site-body">
         <header className="topbar neighbourhood-topbar">
-          <Link className="brand" href="/" aria-label="Paris Pulse home">
-            <span className="brand-icon">
-              <Activity size={22} />
-            </span>
-            paris<span className="brand-light">pulse</span>
-            <span className="brand-dot">.</span>
-          </Link>
-          <nav className="primary-navigation" aria-label="Main navigation">
-            {destinations.map(([href, label, Icon]) => (
+          <div className="edition-header-inner">
+            <Link className="brand" href="/" aria-label="Paris Pulse home">
+              <span className="brand-icon" aria-hidden="true">
+                <Waves size={22} />
+              </span>
+              <span className="edition-wordmark">
+                <strong>Paris Pulse</strong>
+                <small>PARIS, ONTARIO</small>
+              </span>
+            </Link>
+            <nav className="primary-navigation" aria-label="Main navigation">
+              {destinations.map(([href, label, Icon]) => (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={isCurrent(path, href) ? "page" : undefined}
+                >
+                  <Icon size={17} />
+                  {label}
+                </Link>
+              ))}
+            </nav>
+            <div className="header-tools">
               <Link
-                key={href}
-                href={href}
-                aria-current={isCurrent(path, href) ? "page" : undefined}
+                className="button outline saved-entry"
+                href="/app/saved"
+                prefetch={false}
+                aria-label="Saved notices"
               >
-                <Icon size={17} />
-                {label}
+                <Bookmark size={19} />
+                <span>Saved</span>
               </Link>
-            ))}
-          </nav>
-          <div className="header-tools">
-            <Link
-              className="button outline saved-entry"
-              href="/app/saved"
-              prefetch={false}
-              aria-label="Saved notices"
-            >
-              <Bookmark size={19} />
-              <span>Saved</span>
-            </Link>
-            <Link
-              className="button outline profile-entry"
-              href="/profile"
-              aria-label="Your profile"
-            >
-              <UserRound size={22} />
-            </Link>
+              <Link
+                className="button outline profile-entry"
+                href="/profile"
+                aria-label="Your profile"
+              >
+                <UserRound size={22} />
+              </Link>
+            </div>
           </div>
         </header>
         {p.demo && process.env.NEXT_PUBLIC_PARIS_PULSE_TEST_MODE !== "1" && (

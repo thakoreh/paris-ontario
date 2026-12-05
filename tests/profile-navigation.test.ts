@@ -33,7 +33,7 @@ beforeEach(() => {
 });
 
 describe("profile navigation", () => {
-  it("renders exactly four destinations in each navigation and seven footer links", () => {
+  it("renders exactly five destinations in each navigation and seven footer links", () => {
     const html = renderToStaticMarkup(
       React.createElement(Shell, null, "Content"),
     );
@@ -41,10 +41,10 @@ describe("profile navigation", () => {
       const navigation = html
         .split(`aria-label="${label}"`)[1]
         .split("</nav>")[0];
-      expect(navigation.match(/<a /g)).toHaveLength(4);
+      expect(navigation.match(/<a /g)).toHaveLength(5);
       expect(
         [...navigation.matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
-      ).toEqual(["/", "/events", "/explore", "/services"]);
+      ).toEqual(["/", "/roads", "/events", "/explore", "/services"]);
     }
     const footer = html.split("<footer>")[1].split("</footer>")[0];
     expect(
@@ -91,6 +91,7 @@ describe("profile navigation", () => {
   });
   it.each([
     "/",
+    "/roads",
     "/events",
     "/explore",
     "/explore/trails",

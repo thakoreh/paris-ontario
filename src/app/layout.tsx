@@ -2,6 +2,7 @@ import localFont from "next/font/local";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "@/components/local-briefing.css";
+import "./resident-edition.css";
 import { Provider } from "@/components/provider";
 import { Shell } from "@/components/shell";
 import { StructuredData } from "@/components/structured-data";
@@ -62,7 +63,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1f7a74",
+  themeColor: "#f7f6f0",
 };
 
 export default function RootLayout({

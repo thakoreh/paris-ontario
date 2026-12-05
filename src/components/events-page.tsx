@@ -6,6 +6,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { Notice, Source } from "@/types";
 import { eventDay, eventFilterUrl, eventPeriods, eventTags, filterEvents, parseEventFilters, realEvents, type EventFilters } from "@/lib/events";
 import { eventsFallback, officialEventCalendars } from "@/data/events-fallback";
+import { PageIntro } from "./page-intro";
 import { EventStructuredData } from "./structured-data";
 const dateLabel = (value: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", dateStyle: "long" }).format(new Date(value));
 const timeLabel = (value: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", timeStyle: "short" }).format(new Date(value));
@@ -20,7 +21,8 @@ export function EventsPage({ notices, sources, unavailable, now }: { notices: No
   const groups = new Map<string, Notice[]>();
   items.forEach(n => { const day = eventDay(n.start_at!); groups.set(day, [...(groups.get(day) || []), n]); });
   return <div className="page-wrap events-page">
-    <h1>What&apos;s on</h1>
+    <PageIntro section="Events" title="What’s on">Find markets, library programs, family events and more around Paris.</PageIntro>
+    <div className="edition-filter-box">
     <form className="event-search" action={path} onSubmit={e => { e.preventDefault(); const next = new URLSearchParams(params.toString()); const value = String(new FormData(e.currentTarget).get("q") || "").trim(); if (value) next.set("q", value); else next.delete("q"); router.replace(eventFilterUrl(path, next, filters), { scroll: false }); }}>
       <label htmlFor="event-search">Search events</label><input key={query} id="event-search" name="q" type="search" defaultValue={query} /><button className="button" type="submit" aria-label="Search events"><Search size={20} /></button>
     </form>
@@ -29,6 +31,7 @@ export function EventsPage({ notices, sources, unavailable, now }: { notices: No
     </div>
     <div className="event-chips" role="group" aria-label="Event tags">
       {eventTags.map(tag => <button key={tag} aria-pressed={filters.tags.includes(tag)} onClick={() => update({ ...filters, tags: filters.tags.includes(tag) ? filters.tags.filter(t => t !== tag) : [...filters.tags, tag] })}>{tag[0].toUpperCase() + tag.slice(1)}</button>)}
+    </div>
     </div>
     {unavailable && <p>Event listings are temporarily unavailable. Browse the official calendars below.</p>}
     {items.length === 0 && <div className="panel"><h2>{filters.when === "weekend" ? "Nothing listed for this weekend yet" : filters.when === "today" ? "Nothing listed for today yet" : `Nothing listed for the next ${filters.when === "week" ? "7" : "30"} days yet`}</h2><button className="button" onClick={() => { const next = new URLSearchParams(params.toString()); next.delete("q"); router.replace(eventFilterUrl(path, next, { when: "month", tags: [] }), { scroll: false }); }}>Next 30 days</button></div>}

@@ -1,19 +1,20 @@
 @import "tailwindcss";
 :root {
-  --ink: #0f2e33;
-  --muted: #4a6266;
-  --river: #1f7a74;
-  --river-dark: #155c57;
-  --river-tint: #d7ebe8;
+  --ink: #182a25;
+  --muted: #505f57;
+  --river: #2b6154;
+  --river-dark: #224c42;
+  --river-tint: #e7efe9;
   --green: var(--river);
-  --paper: #eef4f3;
+  --paper: #f7f6f0;
   --card: #ffffff;
-  --line: #dbe7e5;
-  --stone: #c9b79c;
-  --alert: #b4541f;
-  --cream: var(--river-tint);
-  --radius: 14px;
-  --shadow: 0 1px 3px rgb(15 46 51 / .12);
+  --line: #d9dfd8;
+  --stone: #bfa982;
+  --alert: #8d451f;
+  --cream: #f2eee2;
+  --radius: 12px;
+  --shadow: none;
+  --edition-serif: Georgia, "Times New Roman", serif;
 }
 * {
   box-sizing: border-box;

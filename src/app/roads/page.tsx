@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PageIntro } from "@/components/page-intro";
 import { RoadSchedule } from "@/components/road-report";
 import { loadRoadworks } from "@/lib/load-roadworks";
 import { publicRouteMetadata } from "@/lib/seo";
@@ -14,15 +14,11 @@ export const metadata = publicRouteMetadata({
 export default async function RoadsPage() {
   return (
     <div className="page-wrap revamp-page roads-page">
-      <Link className="brief-link" href="/">
-        Back to Today
-      </Link>
-      <h1>Roadwork in Paris</h1>
-      <p>
+      <PageIntro section="Roads" title="Roadwork in Paris">
         Projects the County lists for Paris, with its expected start and end
         dates. A project can run for months and affect traffic on only some
         days.
-      </p>
+      </PageIntro>
       <RoadSchedule report={await loadRoadworks()} />
       <a
         className="brief-link"

@@ -1,14 +1,15 @@
 "use client";
 import React, { useState } from "react";
 import Link from "next/link";
-import { CalendarDays, Construction, Waves, CloudSun } from "lucide-react";
-import type { Deadline, Match, Notice, Source } from "@/types";
 import {
-  essentials,
-  parisGreeting,
-  quickTasks,
-  todayContent,
-} from "@/lib/today";
+  CalendarDays,
+  Construction,
+  Waves,
+  CloudSun,
+  ArrowUpRight,
+} from "lucide-react";
+import type { Deadline, Match, Notice, Source } from "@/types";
+import { essentials, quickTasks, todayContent } from "@/lib/today";
 import { rankMatches, relevantDeadline, scoreNotice } from "@/lib/relevance";
 import { changedSinceVisit } from "@/lib/resident-experience";
 import { contentFreshness, formatSourceCheck } from "@/lib/site";
@@ -65,7 +66,9 @@ export function TodayPage({
   const weekendIds = new Set(content.weekend.map((n) => n.id));
   const stories = matches.filter((m) => !weekendIds.has(m.notice.id));
   const leadWithRoads = !nearby && !stories.length && hasRoadProjects;
-  const showEmpty = !stories.length && (nearby || (!hasRoadProjects && !content.weekend.length));
+  const showEmpty =
+    !stories.length &&
+    (nearby || (!hasRoadProjects && !content.weekend.length));
   const fresh = contentFreshness(sources, now);
   const renderCard = (m: Match) => (
     <div key={m.notice.id}>
@@ -90,18 +93,17 @@ export function TodayPage({
               weekday: "long",
               month: "long",
               day: "numeric",
-            }).format(now)}{" "}
-            · Paris, Ontario
+            }).format(now)}
           </p>
-          <h1>{parisGreeting(now)}</h1>
-          <p>
-            Your local briefing on roadwork, community notices and what’s coming
-            up.
-          </p>
+          <h1>The Paris briefing</h1>
+          <p>What’s changed, what’s coming up, and what matters near you.</p>
         </div>
         <BriefingRefresh />
       </header>
-      <AreaContextBar />
+      <div className="brief-toolbar">
+        <AreaContextBar />
+      </div>
+      <SiteSearch notices={notices} />
       <nav className="essentials-strip" aria-label="Today essentials">
         {essentials.map((tile, i) => {
           const Icon = icons[i];
@@ -109,6 +111,11 @@ export function TodayPage({
             <Link className="panel" href={tile.url} key={tile.title}>
               <Icon size={20} aria-hidden="true" />
               <strong>{tile.title}</strong>
+              <ArrowUpRight
+                className="shortcut-arrow"
+                size={14}
+                aria-hidden="true"
+              />
             </Link>
           );
         })}
@@ -117,6 +124,7 @@ export function TodayPage({
         <div className="today-main">
           {leadWithRoads && roadSchedule}
           <section className="brief-stories">
+            <p className="section-kicker">Town briefing</p>
             <h2>{nearby ? "Near your places" : "Local notices"}</h2>
             <div className="brief-source">
               <span>
@@ -209,7 +217,6 @@ export function TodayPage({
           </section>
         </aside>
       </div>
-      <SiteSearch notices={notices} />
     </div>
   );
 }

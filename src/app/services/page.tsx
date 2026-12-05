@@ -1,3 +1,4 @@
+import { PageIntro } from "@/components/page-intro";
 import { ShareButton } from "@/components/share-button";
 import { normalizePublicUrl } from "@/lib/site";
 import Link from "next/link";
@@ -12,9 +13,8 @@ export const metadata = publicRouteMetadata({
 });
 export default function Page() {
   return (
-    <div className="page-wrap revamp-page">
-      <h1>Services</h1>
-      <ShareButton base={normalizePublicUrl()?.toString() || ""} publicPath="/services" title="Paris Ontario resident services" />
+    <div className="page-wrap revamp-page edition-services">
+      <PageIntro section="Services" title="Services" action={<ShareButton base={normalizePublicUrl()?.toString() || ""} publicPath="/services" title="Paris Ontario resident services" />}>Quick access to waste pickup, transit, the library, council and other everyday services.</PageIntro>
       <Link className="panel service-entry" href="/services/council">
         <strong>Council & elections ›</strong>
         <span>

@@ -2,12 +2,13 @@ import { expect, test } from "@playwright/test";
 
 const destinations = [
   ["Today", "/"],
+  ["Roads", "/roads"],
   ["Events", "/events"],
   ["Explore", "/explore"],
   ["Services", "/services"],
 ] as const;
 
-test("four destinations remain current through navigation and browser history", async ({
+test("five destinations remain current through navigation and browser history", async ({
   page,
 }, testInfo) => {
   await page.goto("/");
@@ -19,7 +20,7 @@ test("four destinations remain current through navigation and browser history", 
         : "Main navigation",
     exact: true,
   });
-  await expect(navigation.getByRole("link")).toHaveCount(4);
+  await expect(navigation.getByRole("link")).toHaveCount(5);
   await expect(page.locator("#all-pages-menu")).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Browse all pages" }),
@@ -61,15 +62,14 @@ for (const [source, destination] of [
 
 test("profile is a 44px target, prompts guests to sign in, and keeps sharing available", async ({
   page,
-}, testInfo) => {
+}) => {
   await page.goto("/");
   const profile = page.getByRole("link", { name: "Your profile", exact: true });
   const box = (await profile.boundingBox())!;
   expect(box.width).toBeGreaterThanOrEqual(44);
   expect(box.height).toBeGreaterThanOrEqual(44);
   const saved = page.locator(".header-tools .saved-entry");
-  if (testInfo.project.name === "mobile") await expect(saved).toBeHidden();
-  else await expect(saved).toBeVisible();
+  await expect(saved).toBeVisible();
   await profile.click();
   await expect(page).toHaveURL(/\/profile$/);
   await expect(
