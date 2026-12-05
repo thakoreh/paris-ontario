@@ -1,6 +1,7 @@
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "@/components/local-briefing.css";
 import { Provider } from "@/components/provider";
 import { Shell } from "@/components/shell";
 import { StructuredData } from "@/components/structured-data";
@@ -13,9 +14,9 @@ import {
 } from "@/lib/site";
 import { SOCIAL_IMAGE_ALT, SOCIAL_IMAGE_PATH } from "@/lib/seo";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+const inter = localFont({
+  src: "./fonts/inter-latin-variable.woff2",
+  weight: "100 900",
   display: "swap",
   fallback: ["system-ui"],
   variable: "--font-inter",

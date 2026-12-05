@@ -22,6 +22,12 @@ performed while implementing this runner. If Python is absent, either:
 - Use a tiny separate `python:3.12-alpine` Coolify scheduled container containing
   the same commit's scripts and environment. This is a fallback, not the preferred design.
 
+## Faster County checks
+
+An existing four-hour all-source task can keep checking events and reporting the combined heartbeat. To check County news between those runs, use the same container, state directory and write flags with `python3 scripts/scheduled_ingest.py --source county` at `7,22,37,52 * * * *`. The shared lock prevents overlap. A County-only run records only County checks and does not advance the combined heartbeat. On transport failure or a missing RSS endpoint, the publisher can discover headlines from the official County listing. Articles still pass the independent title, date, locality and editorial checks.
+
+The Today and Roadwork pages also read the County project table directly, independently of the news task. Successful reads are shared for five minutes. Each result carries its retrieval time. If revalidation fails, a previous result can be shown for up to 24 hours.
+
 ## Coolify configuration
 
 Scheduled Tasks > Add:

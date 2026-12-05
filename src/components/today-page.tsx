@@ -1,154 +1,213 @@
-import React from "react";
-import { SiteSearch } from "./site-search";
+"use client";
+import React, { useState } from "react";
 import Link from "next/link";
-import type { Deadline, Notice, Source } from "@/types";
+import { CalendarDays, Construction, Waves, CloudSun } from "lucide-react";
+import type { Deadline, Match, Notice, Source } from "@/types";
 import {
   essentials,
-  isQuietWeek,
   parisGreeting,
   quickTasks,
   todayContent,
 } from "@/lib/today";
+import { rankMatches, relevantDeadline, scoreNotice } from "@/lib/relevance";
+import { changedSinceVisit } from "@/lib/resident-experience";
+import { contentFreshness, formatSourceCheck } from "@/lib/site";
+import { isPublicNotice } from "@/lib/public-content";
+import { AreaContextBar } from "./shell";
+import { usePersonal } from "./provider";
 import { NoticeCard, DeadlineCard } from "./cards";
+import { BriefingRefresh } from "./briefing-refresh";
+import { SiteSearch } from "./site-search";
+
+const icons = [Construction, CalendarDays, Waves, CloudSun];
+
 export function TodayPage({
   notices,
   deadlines,
   sources,
   unavailable = false,
   now = new Date(),
+  roadSchedule,
+  hasRoadProjects = false,
 }: {
   notices: Notice[];
   deadlines: Deadline[];
   sources: Source[];
   unavailable?: boolean;
   now?: Date;
+  roadSchedule?: React.ReactNode;
+  hasRoadProjects?: boolean;
 }) {
-  const content = todayContent(notices, deadlines, now);
-  const quiet = isQuietWeek(content);
+  const p = usePersonal();
+  const [limit, setLimit] = useState(6);
+  const places = p.areaScope === "nearby" ? p.locations : [];
+  const nearby = places.length > 0;
+  const sourceById = new Map(sources.map((source) => [source.id, source]));
+  const matches = rankMatches(
+    notices.flatMap((notice) => {
+      if (!isPublicNotice(notice, now) || p.dismissed.includes(notice.id))
+        return [];
+      const match = scoreNotice(notice, places, p.preferences, now, deadlines);
+      return match ? [match] : [];
+    }),
+    (id) => sourceById.get(id)?.authority_level || "",
+  );
+  const deadlineList = nearby
+    ? deadlines.filter((d) => relevantDeadline(d, places, p.preferences))
+    : deadlines;
+  const content = todayContent(
+    matches.map((m) => m.notice),
+    deadlineList,
+    now,
+  );
+  // Weekend events retain a dedicated calendar section. Other verified events
+  // still belong in the local briefing, including weekday and upcoming listings.
+  const weekendIds = new Set(content.weekend.map((n) => n.id));
+  const stories = matches.filter((m) => !weekendIds.has(m.notice.id));
+  const leadWithRoads = !nearby && !stories.length && hasRoadProjects;
+  const showEmpty = !stories.length && (nearby || (!hasRoadProjects && !content.weekend.length));
+  const fresh = contentFreshness(sources, now);
+  const renderCard = (m: Match) => (
+    <div key={m.notice.id}>
+      {changedSinceVisit(m.notice, p.lastVisitAt, now) && (
+        <span className="brief-new">New since your visit</span>
+      )}
+      <NoticeCard
+        notice={m.notice}
+        source={sourceById.get(m.notice.source_id)}
+        match={nearby ? m : undefined}
+      />
+    </div>
+  );
+
   return (
     <div className="page-wrap revamp-page today-page">
-      <p className="eyebrow">
-        {new Intl.DateTimeFormat("en-CA", {
-          timeZone: "America/Toronto",
-          weekday: "short",
-          month: "short",
-          day: "numeric",
-        }).format(now)}{" "}
-        · Paris, Ontario
-      </p>
-      <h1>{parisGreeting(now)}</h1>
+      <header className="brief-masthead">
+        <div>
+          <p className="brief-dateline">
+            {new Intl.DateTimeFormat("en-CA", {
+              timeZone: "America/Toronto",
+              weekday: "long",
+              month: "long",
+              day: "numeric",
+            }).format(now)}{" "}
+            · Paris, Ontario
+          </p>
+          <h1>{parisGreeting(now)}</h1>
+          <p>
+            Your local briefing on roadwork, community notices and what’s coming
+            up.
+          </p>
+        </div>
+        <BriefingRefresh />
+      </header>
+      <AreaContextBar />
       <nav className="essentials-strip" aria-label="Today essentials">
-        {essentials.map((tile) => (
-          <a
-            className="panel"
-            key={tile.title}
-            href={tile.url}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <strong>{tile.title} ↗</strong>
-            <span>{tile.source}</span>
-          </a>
-        ))}
+        {essentials.map((tile, i) => {
+          const Icon = icons[i];
+          return (
+            <Link className="panel" href={tile.url} key={tile.title}>
+              <Icon size={20} aria-hidden="true" />
+              <strong>{tile.title}</strong>
+            </Link>
+          );
+        })}
       </nav>
-      <div className="today-columns">
-        {content.deadlines.length > 0 && (
-          <section className="today-deadlines panel">
-            <div className="section-heading">
-              <h2>Deadlines</h2>
-              <Link href="/deadlines">All deadlines ›</Link>
-            </div>
-            {content.deadlines.map((d) => (
-              <DeadlineCard key={d.id} deadline={d} />
-            ))}
-          </section>
-        )}
+      <div className="brief-layout">
         <div className="today-main">
+          {leadWithRoads && roadSchedule}
+          <section className="brief-stories">
+            <h2>{nearby ? "Near your places" : "Local notices"}</h2>
+            <div className="brief-source">
+              <span>
+                {unavailable
+                  ? "Some notice data is unavailable."
+                  : fresh.state === "attention"
+                    ? "Some sources are overdue."
+                    : fresh.state === "unknown"
+                      ? "Source check history unavailable."
+                      : "Sources checked on schedule."}
+              </span>
+              <Link href="/sources">
+                {fresh.newestCheck
+                  ? formatSourceCheck(fresh.newestCheck, now)
+                  : "View sources"}
+              </Link>
+            </div>
+            {stories.slice(0, limit).map(renderCard)}
+            {stories.length > limit && (
+              <button
+                className="button outline"
+                onClick={() => setLimit((n) => n + 6)}
+              >
+                Show more updates
+              </button>
+            )}
+            {showEmpty && (
+              <div className="panel brief-empty">
+                <strong>
+                  {unavailable
+                    ? "We couldn’t load all local updates."
+                    : nearby
+                      ? "No matching notices near your places."
+                      : "No other verified notices to show."}
+                </strong>
+                <p>
+                  {nearby
+                    ? "Widen your view to include notices across town."
+                    : "Check the roadwork schedule and upcoming events below."}
+                </p>
+                {nearby && (
+                  <button
+                    className="button outline"
+                    onClick={() => p.setAreaScope("all")}
+                  >
+                    Show all Paris
+                  </button>
+                )}
+              </div>
+            )}
+          </section>
           {content.weekend.length > 0 && (
             <section>
               <div className="section-heading">
                 <h2>This weekend</h2>
-                <Link href="/events">All events ›</Link>
+                <Link href="/events">All events</Link>
               </div>
               {content.weekend.map((n) => (
                 <NoticeCard
                   key={n.id}
                   notice={n}
-                  source={sources.find((s) => s.id === n.source_id)}
+                  source={sourceById.get(n.source_id)}
                 />
               ))}
             </section>
-          )}
-          {content.notices.length > 0 && (
-            <section>
-              <h2>Local notices</h2>
-              {content.notices.map((n) => (
-                <NoticeCard
-                  key={n.id}
-                  notice={n}
-                  source={sources.find((s) => s.id === n.source_id)}
-                />
-              ))}
-            </section>
-          )}
-          {(quiet || unavailable) && (
-            <div className="panel quiet-week">
-              <h2>
-                {unavailable
-                  ? "Local updates are temporarily unavailable."
-                  : "Quiet week in Paris."}
-              </h2>
-              <p>Browse Services or Explore.</p>
-              <div className="action-row">
-                <Link className="button primary" href="/services">
-                  Services
-                </Link>
-                <Link className="button outline" href="/explore">
-                  Explore
-                </Link>
-              </div>
-            </div>
           )}
         </div>
-        <section className="today-explore">
-          <h2>Explore</h2>
-          <nav className="quick-task-grid" aria-label="Explore shortcuts">
-            <Link className="panel" href="/explore/trails">
-              Trails & river ›
-            </Link>
-            <Link className="panel" href="/explore/visiting">
-              Visiting Paris ›
-            </Link>
-            <Link className="panel" href="/explore">
-              Open map ›
-            </Link>
-            <Link className="panel" href="/services/council">
-              Council ›
-            </Link>
-          </nav>
-        </section>
-        <section className="today-tasks">
-          <h2>Quick tasks</h2>
-          <nav className="quick-task-grid" aria-label="Quick tasks">
-            {quickTasks.map((task) =>
-              task.href.startsWith("/") ? (
-                <Link className="panel" key={task.title} href={task.href}>
-                  {task.title} ›
+        <aside className="today-explore brief-rail" aria-label="Around Paris">
+          {!leadWithRoads && roadSchedule}
+          {content.deadlines.length > 0 && (
+            <section className="brief-deadlines">
+              <h2>Deadlines</h2>
+              {content.deadlines.slice(0, 3).map((d) => (
+                <DeadlineCard key={d.id} deadline={d} />
+              ))}
+              <Link className="brief-link" href="/deadlines">
+                All deadlines
+              </Link>
+            </section>
+          )}
+          <section className="brief-tasks">
+            <h2>Quick tasks</h2>
+            <nav aria-label="Quick tasks">
+              {quickTasks.map((task) => (
+                <Link key={task.title} href={task.href}>
+                  {task.title}
                 </Link>
-              ) : (
-                <a
-                  className="panel"
-                  key={task.title}
-                  href={task.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {task.title} ↗
-                </a>
-              ),
-            )}
-          </nav>
-        </section>
+              ))}
+            </nav>
+          </section>
+        </aside>
       </div>
       <SiteSearch notices={notices} />
     </div>

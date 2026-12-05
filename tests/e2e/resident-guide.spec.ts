@@ -9,7 +9,7 @@ test("resident services search and category filters work", async ({ page }) => {
   await page.getByLabel("Search services").fill("trash");
   await expect(page.locator(".service-rows").first().locator(".service-row")).toHaveCount(1);
   await expect(
-    page.getByRole("link", { name: /Garbage, recycling & yard waste/ }),
+    page.getByRole("link", { name: "Find my collection information" }),
   ).toHaveAttribute("href", /brant.ca\/garbage/);
   await page.getByLabel("Service category").selectOption("Getting around");
   await expect(
