@@ -25,6 +25,14 @@ test("the resident edition stays readable across public, account and trust pages
       await expect(
         page.getByRole("link", { name: "Paris Pulse home" }),
       ).toBeVisible();
+      if (width <= 540 && path === "/") {
+        const location = await page.locator(".area-context-label").boundingBox();
+        const edit = await page.locator(".area-edit").boundingBox();
+        const privacy = await page.locator(".area-privacy").boundingBox();
+        expect(location && edit && privacy).toBeTruthy();
+        expect(location!.x + location!.width).toBeLessThanOrEqual(edit!.x);
+        expect(privacy!.y).toBeGreaterThanOrEqual(edit!.y + edit!.height);
+      }
       expect(
         await page.evaluate(
           () =>

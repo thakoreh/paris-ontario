@@ -357,6 +357,16 @@
     border-color: transparent;
   }
   .resident-edition .brief-refresh span { display: none; }
-  .resident-edition .area-privacy { flex-basis: auto; }
+  .resident-edition .area-context {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3px 12px;
+  }
+  .resident-edition .area-context-label { grid-area: 1 / 1; min-width: 0; }
+  .resident-edition .area-edit { grid-area: 1 / 2; }
+  .resident-edition .area-scope-control { grid-column: 1 / -1; grid-row: 2; justify-self: start; margin: 0; }
+  .resident-edition .area-privacy { grid-column: 1 / -1; }
+
   .resident-edition .today-page .essentials-strip a { min-height: 44px; }
 }
