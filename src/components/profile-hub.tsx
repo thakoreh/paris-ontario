@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Link from "next/link";
+import { PageIntro } from "./page-intro";
 import { usePersonal } from "./provider";
 
 const profileLinks = [
@@ -15,7 +16,7 @@ export function ProfileHub() {
   const personal = usePersonal();
   return (
     <div className="page-wrap narrow">
-      <h1>Your profile</h1>
+      <PageIntro section="Account" title="Your profile">Your area, saved updates and alert preferences in one place.</PageIntro>
       {!personal.ready ? (
         <p>Loading your profile…</p>
       ) : personal.profile ? (

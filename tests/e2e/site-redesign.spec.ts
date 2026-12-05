@@ -1,0 +1,56 @@
+import { expect, test } from "@playwright/test";
+
+test("the resident edition stays readable across public, account and trust pages", async ({
+  page,
+  isMobile,
+}) => {
+  const paths = [
+    "/",
+    "/roads",
+    "/events",
+    "/explore",
+    "/services",
+    "/profile",
+    "/login",
+    "/signup",
+    "/sources",
+    "/privacy",
+  ];
+  for (const width of isMobile ? [320, 390] : [840, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of paths) {
+      const response = await page.goto(path);
+      expect(response?.ok(), path).toBe(true);
+      await expect(page.locator("main h1"), path).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: "Paris Pulse home" }),
+      ).toBeVisible();
+      expect(
+        await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth,
+        ),
+        path + " at " + width,
+      ).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
+test("the home search is before the briefing and keeps results on Paris Pulse", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const search = page.getByRole("searchbox", { name: "Search Paris Pulse" });
+  const searchPosition = (await search.boundingBox())?.y ?? Infinity;
+  const sectionPosition =
+    (await page.getByRole("heading", { name: "Local notices" }).boundingBox())
+      ?.y ?? -1;
+  expect(searchPosition).toBeLessThan(sectionPosition);
+  await search.fill("garbage");
+  const results = page.getByRole("region", { name: "Site search" });
+  await expect(
+    results.getByRole("heading", { name: "Search results" }),
+  ).toBeVisible();
+  await expect(results.locator('h3 a[href^="/"]').first()).toBeVisible();
+});

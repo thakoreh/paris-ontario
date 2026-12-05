@@ -4,7 +4,7 @@ test("public notices, filters, map and source links", async ({ page }) => {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: /Good (morning|afternoon|evening), Paris/ }),
+    page.getByRole("heading", { name: "The Paris briefing" }),
   ).toBeVisible();
   await expect(page.locator(".demo-banner")).toHaveCount(0);
   await page.goto("/app/map");
@@ -29,7 +29,7 @@ test("guest preferences, saved notices and reminders persist without sign-in", a
 }) => {
   await page.goto("/app");
   await expect(
-    page.getByRole("heading", { name: /Good (morning|afternoon|evening), Paris/ }),
+    page.getByRole("heading", { name: "The Paris briefing" }),
   ).toBeVisible();
   await page.goto("/app/map");
   await page.locator(".notice-card .bookmark").first().click();
@@ -119,7 +119,7 @@ test("sign-in is optional and guest data can be cleared", async ({ page }) => {
   await page.goto("/login");
   await page.getByRole("link", { name: "Continue without signing in" }).click();
   await expect(
-    page.getByRole("heading", { name: /Good (morning|afternoon|evening), Paris/ }),
+    page.getByRole("heading", { name: "The Paris briefing" }),
   ).toBeVisible();
   await page.goto("/app/map");
   await page.locator(".notice-card .bookmark").first().click();

@@ -3,7 +3,7 @@ import { expectNoHorizontalOverflow, fixtureNoticeTitle, scopeStorageKey, seedRe
 
 test("Today offers essentials, search and quick tasks without removed shelves", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /Good (morning|afternoon|evening), Paris/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "The Paris briefing" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Today essentials" }).getByRole("link")).toHaveCount(4);
   await expect(page.getByRole("navigation", { name: "Quick tasks" }).getByRole("link")).toHaveCount(4);
   await expect(page.getByRole("region", { name: "Your feed area" })).toContainText("Set my area");
@@ -99,7 +99,7 @@ test("desktop profile remains keyboard operable", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Your profile", exact: true })).toBeVisible();
 });
 
-test("320px screens and reduced motion preserve all four resident destinations", async ({
+test("320px screens and reduced motion preserve all five resident destinations", async ({
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 320, height: 740 });
@@ -121,7 +121,7 @@ test("320px screens and reduced motion preserve all four resident destinations",
     const navigation = page.getByRole("navigation", {
       name: "Mobile navigation",
     });
-    for (const name of ["Today", "Events", "Explore", "Services"]) {
+    for (const name of ["Today", "Roads", "Events", "Explore", "Services"]) {
       await expect(
         navigation.getByRole("link", { name, exact: true }),
       ).toBeVisible();

@@ -1,4 +1,5 @@
 "use client";
+import { PageIntro } from "./page-intro";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Notice } from "@/types";
@@ -42,7 +43,7 @@ export function ExplorePage() {
   const visiting = filterExplore(visitingEntries, category);
   return (
     <div className="page-wrap revamp-page explore-page">
-      <h1>Explore Paris</h1>
+      <PageIntro section="Explore" title="Explore Paris">Find a trail, plan a visit or see what’s nearby on the map.</PageIntro>
       <div className="action-row explore-chips" aria-label="Explore categories">
         {exploreCategories.map((c) => (
           <button
