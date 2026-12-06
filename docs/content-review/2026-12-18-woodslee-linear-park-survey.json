@@ -1,0 +1,28 @@
+{
+  "title": "Help shape the Woodslee Linear Park expansion by Dec. 18",
+  "status": "Source-checked; not published",
+  "primary_site": "https://parispulse.ca",
+  "timezone": "America/Toronto",
+  "publishing_notes": [
+    "Search the editor for the Woodslee project and either official URL before publishing. Update any existing notice rather than creating a duplicate.",
+    "The County’s December 4 roundup and EngageBrant both give December 18. The earlier November notice gives December 11. No cutoff hour is confirmed; do not display a time or add a start time.",
+    "Verify the notice and direct survey link on signed-out Today or the public notice page."
+  ],
+  "queued_item_update": {
+    "editorial_id": "woodslee-linear-park-survey-2026-12-18",
+    "title": "Help shape the Woodslee Linear Park expansion by Dec. 18",
+    "category": "community",
+    "severity": "useful",
+    "summary": "Brant plans to add about 1,140 square metres to Woodslee Linear Park near Hartley Avenue, including a new playground. Share ideas for play equipment, seating, shade and landscaping by Friday, Dec. 18. The County expects to share a design concept for more feedback in early 2027.",
+    "official_url": "https://engagebrant.ca/woodsleepark/surveys/park-expansion-survey",
+    "source_project_url": "https://engagebrant.ca/woodsleepark",
+    "corroborating_url": "https://www.brant.ca/news-and-notices/posts/december-in-brant/",
+    "city": "Paris",
+    "location_text": "Woodslee Linear Park near Hartley Avenue, Paris, Ontario",
+    "is_sample": false,
+    "authority": "official",
+    "source_organization": "County of Brant",
+    "source_date": "2026-12-04",
+    "deadline_local_date": "2026-12-18"
+  }
+}
