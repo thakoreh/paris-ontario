@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { verifiedPreview } from "@/data/verified-preview";
-import { isPublicDeadline, isPublicNotice } from "@/lib/public-content";
+import { isArchivedDeadline, isArchivedNotice } from "@/lib/public-content";
 import { canonicalWwwRedirect } from "@/lib/site";
 
 const staticRoutes = new Set([
@@ -140,11 +140,12 @@ export function createMiddleware(now: Clock = () => new Date()) {
           type === "notice"
             ? verifiedPreview.notices.some(
                 (notice) =>
-                  notice.slug === value && isPublicNotice(notice, current),
+                  notice.slug === value && isArchivedNotice(notice, current),
               )
             : verifiedPreview.deadlines.some(
                 (deadline) =>
-                  deadline.id === value && isPublicDeadline(deadline, current),
+                  deadline.id === value &&
+                  isArchivedDeadline(deadline, current),
               );
         return exists ? NextResponse.next({ request }) : notFoundResponse(request);
       }
@@ -166,8 +167,6 @@ export function createMiddleware(now: Clock = () => new Date()) {
             .eq("verification_status", "verified")
             .eq("is_sample", false)
             .lte("published_at", nowIso)
-            .or(`expires_at.is.null,expires_at.gt.${nowIso}`)
-            .or(`end_at.is.null,end_at.gt.${nowIso}`)
             .maybeSingle()
         : client
             .from("deadlines")
@@ -175,7 +174,6 @@ export function createMiddleware(now: Clock = () => new Date()) {
             .eq("id", value)
             .eq("is_sample", false)
             .not("verified_at", "is", null)
-            .gt("deadline_at", nowIso)
             .maybeSingle();
     const { data } = await query;
     return data ? NextResponse.next({ request }) : notFoundResponse(request);
