@@ -4,7 +4,13 @@ const mocks = vi.hoisted(() => ({ serverClient: vi.fn() }));
 
 vi.mock("@/lib/supabase/server", () => ({ serverClient: mocks.serverClient }));
 
-import { deadlineById, noticeBySlug, publicData } from "@/lib/repository";
+import {
+  deadlineById,
+  deadlineByIdArchived,
+  noticeBySlug,
+  noticeBySlugArchived,
+  publicData,
+} from "@/lib/repository";
 
 const futureNotice = {
   id: "notice-future",
@@ -142,6 +148,66 @@ describe("public data safety", () => {
     await expect(
       noticeBySlug("future-notice", new Date("2026-09-15T12:00:00.000Z")),
     ).resolves.toBeNull();
+  });
+
+  it("resolves expired preview records through the archive lookups only", async () => {
+    process.env.PARIS_PULSE_TEST_MODE = "1";
+    const now = new Date("2026-12-01T12:00:00.000Z");
+    const slug = "street-lighting-installation-on-powerline-road";
+    const deadlineId = "da111111-1111-4111-8111-111111111111";
+
+    await expect(noticeBySlug(slug, now)).resolves.toBeNull();
+    await expect(noticeBySlugArchived(slug, now)).resolves.toMatchObject({
+      slug,
+    });
+    await expect(deadlineById(deadlineId, now)).resolves.toBeNull();
+    await expect(deadlineByIdArchived(deadlineId, now)).resolves.toMatchObject(
+      { id: deadlineId },
+    );
+  });
+
+  it("resolves an expired database notice through the archive lookup without expiry filters", async () => {
+    const expiredNotice = {
+      ...futureNotice,
+      id: "notice-expired",
+      slug: "expired-notice",
+      published_at: "2026-09-01T00:00:00.000Z",
+      end_at: "2026-10-02T00:00:00.000Z",
+      expires_at: "2026-10-03T00:00:00.000Z",
+    };
+    const query = noticeQuery(expiredNotice);
+    mocks.serverClient.mockResolvedValue({
+      from: vi.fn().mockReturnValue(query),
+    });
+    const now = new Date("2026-12-01T12:00:00.000Z");
+
+    await expect(noticeBySlug("expired-notice", now)).resolves.toBeNull();
+    query.or.mockClear();
+    await expect(
+      noticeBySlugArchived("expired-notice", now),
+    ).resolves.toMatchObject({ id: "notice-expired" });
+    expect(query.or).not.toHaveBeenCalled();
+  });
+
+  it("resolves a past database deadline through the archive lookup without a future filter", async () => {
+    const pastDeadline = {
+      id: "deadline-past",
+      deadline_at: "2026-10-01T00:00:00.000Z",
+      verified_at: "2026-09-01T00:00:00.000Z",
+      is_sample: false,
+    };
+    const query = deadlineQuery(pastDeadline);
+    mocks.serverClient.mockResolvedValue({
+      from: vi.fn().mockReturnValue(query),
+    });
+    const now = new Date("2026-12-01T12:00:00.000Z");
+
+    await expect(deadlineById("deadline-past", now)).resolves.toBeNull();
+    query.gt.mockClear();
+    await expect(
+      deadlineByIdArchived("deadline-past", now),
+    ).resolves.toMatchObject({ id: "deadline-past" });
+    expect(query.gt).not.toHaveBeenCalled();
   });
 
   it("does not expose a future-published notice through public data", async () => {
