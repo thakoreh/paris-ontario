@@ -7,7 +7,7 @@
   "publishing_notes": [
     "Editorial input only; this file does not deploy or import the notice.",
     "Recheck the Council agenda and search the production editor for this file number and source URL before publication.",
-    "The statutory notice gives two different written-comment cutoffs: one week before the meeting (Dec. 1) and the preceding Thursday (Dec. 3). No time of day is stated; Dec. 1 is an early target, not a definitive deadline. Do not send push notifications."
+    "Both written-submission dates described in the statutory notice have passed. This draft focuses on attending or watching the meeting. Do not send push notifications."
   ],
   "new_notices": [
     {
@@ -15,8 +15,8 @@
       "title": "Bawcutt Centre rezoning: public meeting Dec. 8",
       "category": "planning",
       "severity": "useful",
-      "summary": "Brant Council will hear public input Dec. 8 at 6 p.m. ET on proposed commercial, community centre and banquet hall uses at the former Paris Old Town Hall. This is an information meeting, not a vote. Attend at 7 Broadway St W or watch online. If writing, aim for Dec. 1 and confirm the cutoff with County Planning; the notice gives two different dates.",
-      "body": "The County says the new countywide Community Planning Permit System is under appeal. Existing zoning still applies, so the proposed uses require a site-specific amendment. The County anticipates a decision in January 2027. To comment in writing, email planning@brant.ca and quote ZBA26-26-LG. This meeting concerns 13 Burwell St and 28 Dumfries St in Paris.",
+      "summary": "Brant Council will hear the Bawcutt Centre rezoning proposal on Dec. 8 at 6 p.m. at 7 Broadway St. W., Paris. Attend in person to ask questions or give input, or watch through the County’s live page. Council is not voting on the rezoning at this meeting.",
+      "body": "Application ZBA26-26-LG covers 13 Burwell St. and 28 Dumfries St., the former Paris Old Town Hall site. The amendment would permit commercial uses, a community centre and a banquet hall. Current zoning still applies while the countywide Community Planning Permit System is under appeal. The County expects to consider a decision in January 2027.",
       "official_url": "https://media-003-ca.cdn.govstack.com/brant-ca/media/ihjb0mj3/notice-of-complete-application-and-public-information-meeting-nov-18-dec-8-2026.pdf",
       "active_application_url": "https://www.brant.ca/planning-and-development/active-applications/",
       "project_update_url": "https://www.brant.ca/news-and-notices/posts/progress-update-the-bawcutt-centre-revitalization-project/",
@@ -28,5 +28,6 @@
       "start_at": "2026-12-08T18:00:00-05:00",
       "suggested_expires_at": "2026-12-09T00:00:00-05:00"
     }
-  ]
+  ],
+  "reviewed_date": "2026-12-07"
 }
