@@ -3,7 +3,9 @@ import type { Deadline, Notice } from "@/types";
 
 const mocks = vi.hoisted(() => ({
   noticeBySlug: vi.fn(),
+  noticeBySlugArchived: vi.fn(),
   deadlineById: vi.fn(),
+  deadlineByIdArchived: vi.fn(),
   publicData: vi.fn(),
 }));
 
@@ -25,7 +27,9 @@ const publicDeadline = {
 beforeEach(() => {
   process.env.NEXT_PUBLIC_APP_URL = "https://parispulse.ca";
   mocks.noticeBySlug.mockReset();
+  mocks.noticeBySlugArchived.mockReset();
   mocks.deadlineById.mockReset();
+  mocks.deadlineByIdArchived.mockReset();
   mocks.publicData.mockReset();
 });
 
@@ -96,8 +100,35 @@ describe("route-aware social metadata", () => {
     expect(mocks.deadlineById).not.toHaveBeenCalled();
   });
 
+  it("uses an archived notice or deadline detail as its own OG identity", async () => {
+    mocks.noticeBySlug.mockResolvedValue(null);
+    mocks.noticeBySlugArchived.mockResolvedValue(publicNotice);
+    const noticeMetadata = await generateMetadata({
+      params: Promise.resolve({ path: ["notice", "powerline-road"] }),
+    });
+    expect(noticeMetadata.title).toBe(publicNotice.title);
+    expect(noticeMetadata.description).toBe(publicNotice.summary);
+    expect(noticeMetadata.openGraph).toMatchObject({
+      title: publicNotice.title,
+      url: "https://parispulse.ca/notice/powerline-road",
+    });
+
+    mocks.deadlineById.mockResolvedValue(null);
+    mocks.deadlineByIdArchived.mockResolvedValue(publicDeadline);
+    const deadlineMetadata = await generateMetadata({
+      params: Promise.resolve({ path: ["deadline", publicDeadline.id] }),
+    });
+    expect(deadlineMetadata.title).toBe(publicDeadline.title);
+    expect(deadlineMetadata.description).toBe(publicDeadline.description);
+    expect(deadlineMetadata.openGraph).toMatchObject({
+      title: publicDeadline.title,
+      url: `https://parispulse.ca/deadline/${publicDeadline.id}`,
+    });
+  });
+
   it("does not create an indexable canonical for an unpublished detail", async () => {
     mocks.noticeBySlug.mockResolvedValue(null);
+    mocks.noticeBySlugArchived.mockResolvedValue(null);
 
     const metadata = await generateMetadata({
       params: Promise.resolve({ path: ["notice", "unpublished"] }),

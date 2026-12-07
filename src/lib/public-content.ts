@@ -25,6 +25,32 @@ export function isPublicDeadline(
   );
 }
 
+// Archive gates: the same trust checks as the public gates, but without the
+// expiry conditions. Used only by the detail-page archive lookups so past
+// notices and deadlines keep working at their own URLs; listings, feeds and
+// the sitemap keep using the public gates above.
+export function isArchivedNotice(notice: Notice, now = new Date()): boolean {
+  const publishedAt = new Date(notice.published_at).getTime();
+  return (
+    notice.verification_status === "verified" &&
+    !notice.is_sample &&
+    Number.isFinite(publishedAt) &&
+    publishedAt <= now.getTime()
+  );
+}
+
+export function isArchivedDeadline(
+  deadline: Deadline,
+  now = new Date(),
+): boolean {
+  const deadlineAt = new Date(deadline.deadline_at).getTime();
+  return (
+    !deadline.is_sample &&
+    Boolean(deadline.verified_at) &&
+    Number.isFinite(deadlineAt)
+  );
+}
+
 type DatedContent = {
   source_updated_at?: string | null;
   published_at?: string | null;

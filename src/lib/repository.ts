@@ -1,7 +1,12 @@
 import { serverClient } from "./supabase/server";
 import type { Notice, Deadline, Source } from "@/types";
 import { verifiedPreview } from "@/data/verified-preview";
-import { isPublicDeadline, isPublicNotice } from "./public-content";
+import {
+  isArchivedDeadline,
+  isArchivedNotice,
+  isPublicDeadline,
+  isPublicNotice,
+} from "./public-content";
 
 const previewMode = () =>
   process.env.PARIS_PULSE_TEST_MODE === "1" &&
@@ -88,6 +93,33 @@ export async function noticeBySlug(slug: string, nowDate = new Date()) {
   const notice = data as Notice | null;
   return notice && isPublicNotice(notice, nowDate) ? notice : null;
 }
+// Archive lookup for the notice detail page: same trust gates as
+// noticeBySlug, but no expiry filters, so a notice whose event has ended
+// still resolves at its own URL instead of 404ing. Listings keep using
+// noticeBySlug/publicData and never see archived notices.
+export async function noticeBySlugArchived(slug: string, nowDate = new Date()) {
+  if (previewMode()) {
+    return (
+      verifiedPreview.notices.find(
+        (notice) =>
+          notice.slug === slug && isArchivedNotice(notice, nowDate),
+      ) || null
+    );
+  }
+  const db = await serverClient();
+  if (!db) return null;
+  const now = nowDate.toISOString();
+  const { data } = await db
+    .from("notices")
+    .select("*")
+    .eq("slug", slug)
+    .eq("verification_status", "verified")
+    .eq("is_sample", false)
+    .lte("published_at", now)
+    .single();
+  const notice = data as Notice | null;
+  return notice && isArchivedNotice(notice, nowDate) ? notice : null;
+}
 export async function deadlineById(id: string, nowDate = new Date()) {
   if (previewMode())
     return (
@@ -109,6 +141,30 @@ export async function deadlineById(id: string, nowDate = new Date()) {
     .single();
   const deadline = data as Deadline | null;
   return deadline && isPublicDeadline(deadline, nowDate) ? deadline : null;
+}
+
+// Archive lookup for the deadline detail page: same trust gates as
+// deadlineById, but no deadline-in-future filter, so a passed deadline still
+// resolves at its own URL instead of 404ing.
+export async function deadlineByIdArchived(id: string, nowDate = new Date()) {
+  if (previewMode())
+    return (
+      verifiedPreview.deadlines.find(
+        (deadline) =>
+          deadline.id === id && isArchivedDeadline(deadline, nowDate),
+      ) || null
+    );
+  const db = await serverClient();
+  if (!db) return null;
+  const { data } = await db
+    .from("deadlines")
+    .select("*")
+    .eq("id", id)
+    .eq("is_sample", false)
+    .not("verified_at", "is", null)
+    .single();
+  const deadline = data as Deadline | null;
+  return deadline && isArchivedDeadline(deadline, nowDate) ? deadline : null;
 }
 
 // Read-only lookup through the same public-content gates as the events page.

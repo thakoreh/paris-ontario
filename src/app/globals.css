@@ -378,6 +378,14 @@ small {
   gap: 8px;
   white-space: nowrap;
 }
+.archive-banner {
+  background: #f0efdf;
+  color: var(--muted);
+  padding: 10px 42px;
+  font-size: 12px;
+  text-align: center;
+  border-bottom: 1px solid #e7e5d2;
+}
 .page-wrap {
   max-width: 1470px;
   margin: auto;

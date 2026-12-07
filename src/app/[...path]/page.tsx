@@ -1,6 +1,12 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { publicData, noticeBySlug, deadlineById } from "@/lib/repository";
+import {
+  publicData,
+  noticeBySlug,
+  noticeBySlugArchived,
+  deadlineById,
+  deadlineByIdArchived,
+} from "@/lib/repository";
 import { privateRouteMetadata, publicRouteMetadata } from "@/lib/seo";
 import { Feed } from "@/components/feed";
 import { StormPage, SourcesPage, AboutPage } from "@/components/public-pages";
@@ -81,13 +87,15 @@ export async function generateMetadata({
     description =
       "Source-linked local updates, practical resources and community information for Paris, Ontario.";
   } else if (path[0] === "notice" && path.length === 2) {
-    const notice = await noticeBySlug(path[1]);
+    const notice =
+      (await noticeBySlug(path[1])) || (await noticeBySlugArchived(path[1]));
     if (!notice) return privateRouteMetadata("Update not found");
     title = notice.title;
     description = notice.summary;
     type = "article";
   } else if (path[0] === "deadline" && path.length === 2) {
-    const deadline = await deadlineById(path[1]);
+    const deadline =
+      (await deadlineById(path[1])) || (await deadlineByIdArchived(path[1]));
     if (!deadline) return privateRouteMetadata("Deadline not found");
     title = deadline.title;
     description = deadline.description;
@@ -227,19 +235,41 @@ export default async function Page({
   if (route === "paris-ontario") return <ParisOntarioResourceHub />;
   if (path[0] === "notice" && path.length === 2) {
     const notice = await noticeBySlug(path[1]);
-    if (!notice) notFound();
+    const archived = notice ? null : await noticeBySlugArchived(path[1]);
+    const found = notice || archived;
+    if (!found) notFound();
     const data = await publicData();
-    return (
+    const detail = (
       <NoticeDetail
-        notice={notice}
-        source={data.sources.find((s) => s.id === notice.source_id)}
+        notice={found}
+        source={data.sources.find((s) => s.id === found.source_id)}
       />
+    );
+    if (!archived) return detail;
+    return (
+      <>
+        <div className="archive-banner" role="note">
+          Archived notice: this event has already taken place.
+        </div>
+        {detail}
+      </>
     );
   }
   if (path[0] === "deadline" && path.length === 2) {
     const deadline = await deadlineById(path[1]);
-    if (!deadline) notFound();
-    return <DeadlinesPage deadlines={[deadline]} detail />;
+    const archived = deadline ? null : await deadlineByIdArchived(path[1]);
+    const found = deadline || archived;
+    if (!found) notFound();
+    const detail = <DeadlinesPage deadlines={[found]} detail />;
+    if (!archived) return detail;
+    return (
+      <>
+        <div className="archive-banner" role="note">
+          Archived: this deadline has passed.
+        </div>
+        {detail}
+      </>
+    );
   }
   const data = await publicData();
   if (data.error)
