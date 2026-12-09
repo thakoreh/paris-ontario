@@ -67,7 +67,6 @@ export async function generateMetadata({
     "app",
     "admin",
     "login",
-    "signup",
     "forgot-password",
     "reset-password",
     "onboarding",
@@ -178,7 +177,7 @@ export default async function Page({
 }) {
   const { path = [] } = await params;
   const route = path.join("/");
-  if (["login", "signup", "forgot-password", "reset-password"].includes(route))
+  if (["login", "forgot-password", "reset-password"].includes(route))
     return <AuthForm mode={route} />;
   if (route === "share-update") return <CommunitySubmissionForm />;
   if (route === "admin/submissions") return <SubmissionReviewQueue />;

@@ -70,34 +70,20 @@ export function AuthForm({ mode }: { mode: string }) {
     setBusy(true);
     try {
       const result =
-        mode === "signup"
-          ? await db.auth.signUp({
-              email: data.email,
-              password: data.password,
-              options: {
-                data: { full_name: data.name || "Resident" },
-                emailRedirectTo: `${window.location.origin}/auth/callback`,
-              },
+        mode === "forgot-password"
+          ? await db.auth.resetPasswordForEmail(data.email, {
+              redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
             })
-          : mode === "forgot-password"
-            ? await db.auth.resetPasswordForEmail(data.email, {
-                redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
-              })
-            : mode === "reset-password"
-              ? await db.auth.updateUser({ password: data.password })
-              : await db.auth.signInWithPassword({
-                  email: data.email,
-                  password: data.password,
-                });
+          : mode === "reset-password"
+            ? await db.auth.updateUser({ password: data.password })
+            : await db.auth.signInWithPassword({
+                email: data.email,
+                password: data.password,
+              });
       if (result.error) throw result.error;
       if (mode === "login") window.location.assign("/app");
       else if (mode === "reset-password") window.location.assign("/app");
-      else
-        setMessage(
-          mode === "signup"
-            ? "Check your email to confirm your account."
-            : "If that account exists, a reset link is on its way.",
-        );
+      else setMessage("If that account exists, a reset link is on its way.");
     } catch (e) {
       setMessage(authErrorMessage(mode, e));
     } finally {
@@ -107,13 +93,12 @@ export function AuthForm({ mode }: { mode: string }) {
   return (
     <div className="auth-wrap">
       <div className="auth-story">
-        <span className="eyebrow">YOUR NEIGHBOURHOOD. IN FOCUS.</span>
-        <h1>
-          A little more
-          <br />
-          in the know.
-        </h1>
-        <p>Keep up with the changes around the places you care about.</p>
+        <span className="eyebrow">PARIS PULSE STAFF</span>
+        <h1>Editor sign in.</h1>
+        <p>
+          For the editorial team. Readers do not need an account: your home,
+          saved items and preferences live on your own device.
+        </p>
         <div>
           <ShieldCheck /> Your saved places aren’t public.
           <br />
@@ -122,29 +107,17 @@ export function AuthForm({ mode }: { mode: string }) {
       </div>
       <div className="form-card">
         <h2>
-          {mode === "signup"
-            ? "Find your local Pulse"
-            : mode === "forgot-password"
-              ? "Reset your password"
-              : mode === "reset-password"
-                ? "Choose a new password"
-                : "Welcome back"}
+          {mode === "forgot-password"
+            ? "Reset your password"
+            : mode === "reset-password"
+              ? "Choose a new password"
+              : "Staff sign in"}
         </h2>
-        <p>
-          {mode === "signup"
-            ? "A quieter, more useful way to stay informed."
-            : "Your community is right here."}
-        </p>
-        <Link href="/app" className="button outline">
-          Continue without signing in <ArrowRight size={16} />
+        <p>Editors and admins only.</p>
+        <Link href="/" className="button outline">
+          Continue to the front page <ArrowRight size={16} />
         </Link>
         <form onSubmit={handleSubmit(submit)}>
-          {mode === "signup" && (
-            <label>
-              Your name
-              <input autoComplete="name" {...register("name")} />
-            </label>
-          )}
           <label>
             Email address
             <input type="email" autoComplete="email" {...register("email")} />
@@ -157,9 +130,7 @@ export function AuthForm({ mode }: { mode: string }) {
               Password
               <input
                 type="password"
-                autoComplete={
-                  mode === "signup" ? "new-password" : "current-password"
-                }
+                autoComplete="current-password"
                 {...register("password")}
               />
               {errors.password && (
@@ -170,13 +141,11 @@ export function AuthForm({ mode }: { mode: string }) {
           <Button type="submit" disabled={busy}>
             {busy
               ? "Working…"
-              : mode === "signup"
-                ? "Create my account"
-                : mode === "forgot-password"
-                  ? "Send reset link"
-                  : mode === "reset-password"
-                    ? "Update password"
-                    : "Sign in"}
+              : mode === "forgot-password"
+                ? "Send reset link"
+                : mode === "reset-password"
+                  ? "Update password"
+                  : "Sign in"}
             <ArrowRight size={16} />
           </Button>
         </form>
@@ -186,11 +155,6 @@ export function AuthForm({ mode }: { mode: string }) {
           </p>
         )}
         <div className="auth-links">
-          <Link href={mode === "signup" ? "/login" : "/signup"}>
-            {mode === "signup"
-              ? "Already have an account? Sign in"
-              : "New here? Create an account"}
-          </Link>
           <Link href="/forgot-password">Forgot password?</Link>
         </div>
         {p.demo && (
@@ -643,11 +607,6 @@ export function SettingsPage() {
             in this browser. They are not automatically transferred when you
             sign in.
           </p>
-        )}
-        {p.guest && (
-          <Link href="/login" className="text-link">
-            Sign in (optional)
-          </Link>
         )}
         <div className="action-row">
           <Link href="/app/locations" className="button outline">

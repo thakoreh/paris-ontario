@@ -216,38 +216,26 @@ export function BrowserNotifications({ embedded = false }: { embedded?: boolean 
       <section className="panel">
         <h2>Notify me on this device</h2>
         <p>
-          No prompts until you choose Enable. This also turns on your account’s
-          Push notifications preference, including delivery to its other
-          subscribed devices. Each browser needs its own opt-in. You can disable
-          this browser here or turn off delivery to all devices in Settings.
+          No prompts until you choose Enable. Each browser needs its own
+          opt-in, and you can disable this browser here or in Settings.
         </p>
         {!personal.ready ? (
-          <p>Checking account…</p>
+          <p>Checking this device…</p>
         ) : (
           <>
             {!personal.profile && (
-              <>
-                <p>
-                  Notifications need an account with at least one saved place
-                  and selected interests. Guest places and preferences stay in
-                  this browser and are not transferred when you sign in.
-                </p>
-                <Link className="button primary" href="/login">
-                  Sign in to enable notifications
-                </Link>
-              </>
+              <p>
+                Notifications were tied to accounts, and Paris Pulse no longer
+                uses accounts. Device notifications are a later step. Your
+                places and preferences stay in this browser in the meantime.
+              </p>
             )}
             {!hasPlace && (
               <p>
-                Add a saved place to your account before enabling notifications.
-                {personal.profile && (
-                  <>
-                    {" "}
-                    <Link className="text-link" href="/app/locations/new">
-                      Add a saved place
-                    </Link>
-                  </>
-                )}
+                Add a saved place before enabling notifications.{" "}
+                <Link className="text-link" href="/app/locations/new">
+                  Add a saved place
+                </Link>
               </p>
             )}
             {(!hasInterests || !hasRadius) && (

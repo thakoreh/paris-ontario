@@ -67,20 +67,21 @@ export function TrustPage({ kind }: { kind: TrustPageKind }) {
           <h2>Browser notifications</h2>
           <p>
             If you enable browser notifications, we store your push endpoint and
-            encryption keys with your account in Supabase. Your browser’s push
-            provider delivers encrypted notification payloads. Editors may send
-            verified notices that match your saved places, radius, selected
-            interests and minimum importance. Notices without a verified map
-            position require an explicit All Paris radius. Your saved places are
-            used for matching and are not included in notification payloads.
-            Account Push preferences and quiet hours are checked before each
-            send. Quiet hours use Paris, Ontario time (America/Toronto); sends
-            are skipped, not queued. Delivery records help prevent duplicate
-            sends. Turning off Push in Settings stops future sends to all your
-            devices. Disabling a subscription removes its endpoint, keys and
-            linked delivery records when server cleanup succeeds. You can also
-            revoke browser permission. These are not emergency alerts; delivery
-            is not guaranteed.
+            encryption keys in Supabase, linked to this browser’s subscription.
+            Your places and preferences themselves stay on your device. Your
+            browser’s push provider delivers encrypted notification payloads.
+            Editors may send verified notices that match your saved places,
+            radius, selected interests and minimum importance. Notices without a
+            verified map position require an explicit All Paris radius. Your
+            saved places are used for matching and are not included in
+            notification payloads. Push preferences and quiet hours are checked
+            before each send. Quiet hours use Paris, Ontario time
+            (America/Toronto); sends are skipped, not queued. Delivery records
+            help prevent duplicate sends. Turning off Push in Settings stops
+            future sends. Disabling a subscription removes its endpoint, keys
+            and linked delivery records when server cleanup succeeds. You can
+            also revoke browser permission. These are not emergency alerts;
+            delivery is not guaranteed.
           </p>
           <p>
             <Link className="text-link" href="/app/alerts#browser-notifications">

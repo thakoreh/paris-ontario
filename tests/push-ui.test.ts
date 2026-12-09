@@ -67,7 +67,7 @@ describe("personalized push setup UI", () => {
     state.personal.preferences.push_enabled = true;
     const html = renderToString(React.createElement(BrowserNotifications));
     expect(html).toContain(
-      "Add a saved place to your account before enabling notifications.",
+      "Add a saved place before enabling notifications.",
     );
     expect(html).toContain('href="/app/locations/new"');
     expect(html).toContain(
@@ -89,21 +89,21 @@ describe("personalized push setup UI", () => {
     addPlace();
     state.personal.locations[0].community_id = "another-community";
     expect(renderToString(React.createElement(BrowserNotifications))).toContain(
-      "Add a saved place to your account",
+      "Add a saved place before enabling notifications.",
     );
     state.personal.locations[0].community_id = community.id;
     state.personal.locations[0].latitude = 100;
     expect(renderToString(React.createElement(BrowserNotifications))).toContain(
-      "Add a saved place to your account",
+      "Add a saved place before enabling notifications.",
     );
   });
 
-  it("requires sign-in even when guest settings have a stale enabled preference", () => {
+  it("explains notifications are account-era for guests with a stale enabled preference", () => {
     state.personal.profile = null;
     state.personal.guest = true;
     state.personal.preferences.push_enabled = true;
     const html = renderToString(React.createElement(BrowserNotifications));
-    expect(html).toContain("Sign in to enable notifications");
+    expect(html).toContain("Notifications were tied to accounts");
     expect(html).not.toContain("Push is on for your account.");
     expect(html).not.toContain("Send test notification");
   });

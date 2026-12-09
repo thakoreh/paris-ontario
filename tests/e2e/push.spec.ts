@@ -82,7 +82,7 @@ test("push is opt-in and explains personalized matching, sign-in and delivery li
     page.getByRole("heading", { name: "Browser notifications" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "Sign in to enable notifications" }),
+    page.getByText("Notifications were tied to accounts"),
   ).toBeVisible();
   await expect(
     page.getByRole("main").getByText(/not an emergency warning service/),
@@ -121,11 +121,11 @@ test("a guest with no saved place cannot enable delivery through browser prefere
   await page.goto("/notifications");
   await expect(
     page.getByText(
-      "Add a saved place to your account before enabling notifications.",
+      "Add a saved place before enabling notifications.",
     ),
   ).toBeVisible();
   await expect(
-    page.getByText(/Guest places and preferences stay in this browser/),
+    page.getByText(/stay in this browser in the meantime/),
   ).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Enable on this browser" }),
@@ -143,7 +143,7 @@ test("a signed-out resident can disable an existing browser subscription without
   const requests = await observePushWithoutSending(page, true);
   await page.goto("/notifications");
   await expect(
-    page.getByRole("link", { name: "Sign in to enable notifications" }),
+    page.getByText("Notifications were tied to accounts"),
   ).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Send test notification" }),
@@ -234,7 +234,7 @@ test("privacy and disclaimer describe the same personalized push contract", asyn
   ).toBeVisible();
   await expect(
     page.getByText(
-      /Turning off Push in Settings stops future sends to all your devices/,
+      /Turning off Push in Settings stops future sends/,
     ),
   ).toBeVisible();
   await expect(page.getByText(/verified community-wide notices/)).toHaveCount(
