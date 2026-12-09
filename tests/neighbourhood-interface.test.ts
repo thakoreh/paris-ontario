@@ -175,7 +175,7 @@ describe("neighbourhood interface server rendering", () => {
     );
     expect(opening).toContain("notice-business");
     expect(opening).toContain(
-      "Check the original announcement for dates and hours",
+      "See the full notice for dates and hours",
     );
     expect(opening).not.toContain("Open now");
   });

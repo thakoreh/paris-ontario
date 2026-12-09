@@ -3,7 +3,6 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Waves,
   ArrowRight,
   Bookmark,
   CalendarDays,
@@ -83,10 +82,33 @@ export function AreaContextBar() {
     </section>
   );
 }
+const publicAreaRoutes = [
+  "/",
+  "/today",
+  "/roads",
+  "/events",
+  "/explore",
+  "/services",
+  "/deadlines",
+  "/sources",
+  "/storm",
+];
+
 export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname() || "/";
   const p = usePersonal();
-  const showArea = ["/events", "/app/map", "/app/saved"].includes(path);
+  const showArea =
+    publicAreaRoutes.includes(path) ||
+    path.startsWith("/notice/") ||
+    path.startsWith("/deadline/") ||
+    ["/app/map", "/app/saved"].includes(path);
+  const editionDate = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Toronto",
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  }).format(new Date());
   return (
     <div className="neighbourhood-shell resident-edition">
       <a className="skip" href="#main">
@@ -96,9 +118,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <header className="topbar neighbourhood-topbar">
           <div className="edition-header-inner">
             <Link className="brand" href="/" aria-label="Paris Pulse home">
-              <span className="brand-icon" aria-hidden="true">
-                <Waves size={22} />
-              </span>
               <span className="edition-wordmark">
                 <strong>Paris Pulse</strong>
                 <small>PARIS, ONTARIO</small>
@@ -135,6 +154,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
               </Link>
             </div>
           </div>
+          <div className="edition-line">
+            <span>Paris, Ontario</span>
+            <span className="edition-line-date">{editionDate}</span>
+            <span>Morning Edition</span>
+          </div>
         </header>
         {p.demo && process.env.NEXT_PUBLIC_PARIS_PULSE_TEST_MODE !== "1" && (
           <aside className="demo-banner" aria-label="Sample data">
@@ -153,7 +177,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <span>Useful local information. Original sources. Your area.</span>
           </div>
           <div>
-            <Link href="/sources">Sources</Link>
+            <Link href="/sources">The Record</Link>
             <Link href="/about">About</Link>
             <Link href="/editorial-policy">Editorial policy</Link>
             <Link href="/privacy">Privacy</Link>
@@ -163,9 +187,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </div>
           <p>
             © {new Date().getFullYear()} Paris Pulse. Information can change.
-            Verify important details with the original source. Paris Pulse is
-            not an official County of Brant service or an emergency warning
-            service.
+            Paris Pulse is not an official County of Brant service or an
+            emergency warning service.
+          </p>
+          <p className="colophon">
+            Set in Newsreader and Libre Franklin. Published daily in Paris,
+            Ontario.
           </p>
         </footer>
       </div>

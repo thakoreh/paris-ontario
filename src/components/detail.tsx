@@ -7,7 +7,6 @@ import {
   ArrowUpRight,
   Bookmark,
   Check,
-  ShieldCheck,
   MapPin,
 } from "lucide-react";
 import type { Notice, Source, Deadline } from "@/types";
@@ -49,13 +48,10 @@ export function NoticeDetail({
           link is an organization reference, not evidence of a real notice.
         </p>
       )}
+      <p className="dateline">
+        Paris, {formatDate(n.published_at)} · {categoryLabels[n.category]}
+      </p>
       <div className="detail-facts">
-        <div>
-          <ShieldCheck size={18} />
-          <span>
-            Source<strong>{source?.organization || "Original source"}</strong>
-          </span>
-        </div>
         <div>
           <span>
             Published<strong>{formatDate(n.published_at)} ET</strong>
@@ -98,9 +94,13 @@ export function NoticeDetail({
           title={n.title}
         />
       </div>
-      <section className="panel">
+      <section className="panel article-body">
         <h2>What to know</h2>
-        {n.body && n.body.trim() !== n.summary.trim() && <p>{n.body}</p>}
+        {n.body &&
+          n.body.trim() !== n.summary.trim() &&
+          n.body
+            .split(/\n\n+/)
+            .map((paragraph, i) => <p key={i}>{paragraph}</p>)}
         <h3>Affected area</h3>
         <p>
           <MapPin size={16} />{" "}
@@ -121,17 +121,6 @@ export function NoticeDetail({
       </section>
       <div className="action-row">
         {["roads", "construction"].includes(n.category) && <Link className="button outline" href="/roads">See Paris roadwork dates</Link>}
-        <a
-          className="brief-link"
-          href={n.official_url}
-          onClick={() =>
-            track("source_clicked", { notice_id: n.id, source_id: n.source_id })
-          }
-          target="_blank"
-          rel="noreferrer"
-        >
-          Open original source <ArrowUpRight size={16} />
-        </a>
       </div>
       {n.latitude !== null && n.longitude !== null ? (
         <div className="large-map">
@@ -146,10 +135,21 @@ export function NoticeDetail({
       <section className="panel" aria-label="Suggest a correction">
         <h2>Suggest a correction</h2>
         <p>
-          Correction requests are currently unavailable. Please check the
-          original source for current information.
+          Correction requests are currently unavailable. If something here
+          looks wrong, contact us and we will check it. Corrections are noted
+          in The Record.
         </p>
       </section>
+      <p className="source-attribution">
+        Source:{" "}
+        <a href={n.official_url} target="_blank" rel="noreferrer">
+          {source?.organization || "Official source"}
+        </a>
+        {n.verified_at
+          ? `, checked ${new Date(n.verified_at).toLocaleDateString("en-CA", { month: "short", day: "numeric", timeZone: "America/Toronto" })}`
+          : ""}
+        . Paris Pulse summary; the official notice governs.
+      </p>
     </div>
   );
 }

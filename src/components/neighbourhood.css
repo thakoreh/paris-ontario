@@ -28,9 +28,9 @@
   letter-spacing: 1.3px;
 }
 .neighbourhood-shell .neighbourhood-topbar {
-  height: 88px;
-  padding: 0 max(32px, calc((100vw - 1200px) / 2));
-  gap: 36px;
+  height: auto;
+  display: block;
+  padding: 10px var(--edition-gutter, clamp(16px, 4.6vw, 42px)) 0;
 }
 .neighbourhood-topbar .brand {
   margin: 0;
@@ -56,16 +56,16 @@
   padding: 11px 17px;
   border-radius: 25px;
   font-size: 14px;
-  color: #526456;
+  color: #33565e;
   font-weight: 600;
   white-space: nowrap;
 }
 .primary-navigation a[aria-current="page"] {
-  background: #eaf0e4;
-  color: #254c37;
+  background: #f3eddd;
+  color: #4a453c;
 }
 .primary-navigation a:hover {
-  background: #f1f4ed;
+  background: #f3eddd;
 }
 .header-tools {
   display: flex;
@@ -99,7 +99,7 @@
   min-width: 165px;
 }
 .area-context-label > svg {
-  color: #456746;
+  color: #4a453c;
 }
 .area-context-label strong {
   display: block;
@@ -116,7 +116,7 @@
   display: flex;
   align-items: center;
   padding: 4px;
-  background: #e9eee4;
+  background: #f3eddd;
   border-radius: 9px;
 }
 .area-scope-control button,
@@ -130,7 +130,7 @@
   border: 0;
   border-radius: 6px;
   padding: 6px 12px;
-  color: #4e5d51;
+  color: #4a453c;
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
@@ -138,8 +138,8 @@
 .area-scope-control button[aria-pressed="true"],
 .view-control button[aria-pressed="true"] {
   background: #fff;
-  color: #214b37;
-  box-shadow: 0 1px 3px #203c3114;
+  color: #4a453c;
+  box-shadow: 0 1px 3px #4a453c14;
 }
 .area-edit {
   display: flex;
@@ -222,8 +222,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  background: #edf2e6;
-  border: 1px solid #d9e3cf;
+  background: #f3eddd;
+  border: 1px solid #d8d0bc;
   border-radius: 12px;
   padding: 18px 22px;
   margin: -3px 0 28px;
@@ -239,7 +239,7 @@
   max-width: 70ch;
 }
 .welcome-area p strong {
-  color: #2e4c39;
+  color: #4a453c;
 }
 .welcome-area .button {
   flex-shrink: 0;
@@ -253,7 +253,7 @@
 }
 .neighbourhood-feed .search-field {
   height: 48px;
-  border-color: #d3ded0;
+  border-color: #d8d0bc;
   border-radius: 9px;
   padding-inline: 16px;
 }
@@ -265,7 +265,7 @@
   font-size: 16px !important;
 }
 .neighbourhood-feed .search-field input::placeholder {
-  color: #617061;
+  color: #7a7364;
 }
 .neighbourhood-feed .filter-tabs {
   display: flex;
@@ -280,21 +280,21 @@
   padding: 8px 15px;
   border-radius: 22px;
   font-size: 13px;
-  border: 1px solid #dce4d6;
+  border: 1px solid #d8d0bc;
   background: #fff;
-  color: #4b604f;
+  color: #4a453c;
 }
 .neighbourhood-feed .filter-tabs button.active {
-  background: #2b5741;
-  border-color: #2b5741;
+  background: #4a453c;
+  border-color: #4a453c;
   color: #fff;
 }
 .neighbourhood-feed .filter-panel {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   padding: 20px;
-  background: #edf2e7;
-  border: 1px solid #dce4d6;
+  background: #f3eddd;
+  border: 1px solid #d8d0bc;
 }
 .neighbourhood-feed .filter-panel label {
   font-size: 13px;
@@ -367,8 +367,8 @@
 .section-count {
   display: grid;
   place-items: center;
-  color: #556a50;
-  border: 1px solid #dce4d6;
+  color: #33565e;
+  border: 1px solid #d8d0bc;
   font-size: 13px;
   border-radius: 20px;
   height: 30px;
@@ -376,8 +376,8 @@
 }
 .since-visit {
   padding: 20px;
-  background: #edf2e6;
-  border: 1px solid #dce5d2;
+  background: #f3eddd;
+  border: 1px solid #d8d0bc;
   border-radius: 13px;
   margin-bottom: 32px;
 }
@@ -388,7 +388,7 @@
 }
 .since-visit-heading > svg {
   margin-top: 3px;
-  color: #607d46;
+  color: #33565e;
 }
 .neighbourhood-feed .since-visit h2 {
   font-size: 23px;
@@ -405,8 +405,8 @@
   margin-left: auto;
   min-width: 34px;
   height: 34px;
-  background: #dce8ce;
-  color: #32562e;
+  background: #d8d0bc;
+  color: #4a453c;
   border-radius: 50%;
   font-size: 15px;
   font-weight: 600;
@@ -422,69 +422,61 @@
   gap: 12px;
 }
 .neighbourhood-shell .notice-card {
-  background: #fff;
-  border: 1px solid #dde3d8;
-  border-radius: 12px;
-  padding: 22px 20px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 16px 0;
   gap: 13px;
   min-width: 0;
   align-items: flex-start;
 }
-.neighbourhood-shell .notice-card.notice-change {
-  border-left: 4px solid #bb9560;
-}
-.neighbourhood-shell .notice-card.notice-event {
-  background: #fcfaf4;
-  border-color: #e4dfd1;
-}
-.neighbourhood-shell .notice-card.notice-business {
-  background: #edf4ee;
-  border-color: #d3e0d4;
-}
-.neighbourhood-shell .notice-card.notice-community {
-  border-left: 4px solid #9eae97;
-}
 .neighbourhood-shell .notice-title {
-  font-size: 18px;
+  font-family: var(--edition-serif);
+  font-size: 20px;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.18;
   padding-right: 0;
   overflow-wrap: anywhere;
 }
 .neighbourhood-shell .notice-title:hover {
-  color: #285d43;
+  color: #4a453c;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 .neighbourhood-shell .notice-summary {
-  font-size: 14px;
-  line-height: 1.75;
+  font-family: var(--edition-serif);
+  font-size: 16px;
+  line-height: 1.5;
   margin: 9px 0 13px;
-  color: #526253;
+  color: var(--ink-soft);
   display: block;
   overflow: visible;
 }
 .neighbourhood-shell .card-eyebrow {
+  font-family: var(--edition-label);
   font-size: 11px;
   gap: 8px;
   line-height: 1.6;
   margin-bottom: 8px;
-  color: #5c6a57;
+  color: var(--muted);
+  letter-spacing: .1em;
+  text-transform: uppercase;
 }
 .neighbourhood-shell .category-icon {
   width: 38px;
   height: 38px;
   border-radius: 9px;
-  background: #eef0e7;
-  color: #657349;
+  background: #f3eddd;
+  color: #33565e;
 }
 .neighbourhood-shell .notice-change .category-icon {
   background: #f4ecdf;
   color: #8c602a;
 }
 .neighbourhood-shell .notice-business .category-icon {
-  background: #dcebdc;
-  color: #416b45;
+  background: #f3eddd;
+  color: #4a453c;
 }
 .event-date-badge {
   width: 46px;
@@ -514,7 +506,7 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #4b634e;
+  color: #4a453c;
   margin: 8px 0;
 }
 .notice-impact {
@@ -523,7 +515,7 @@
   margin: 9px 0;
 }
 .notice-impact strong {
-  color: #4a5a4b;
+  color: #4a453c;
   font-weight: 600;
   margin-right: 5px;
 }
@@ -564,11 +556,8 @@
   margin-top: 13px;
 }
 .neighbourhood-shell .card-source a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  display: inline;
+  text-decoration: none;
 }
 .neighbourhood-shell .card-source > span {
   align-items: baseline;
@@ -587,10 +576,10 @@
   margin: -5px -7px 0 0;
 }
 .section-empty {
-  border: 1px dashed #d5dfcd;
+  border: 1px dashed #d8d0bc;
   border-radius: 10px;
   padding: 18px 20px;
-  background: #f3f5ef;
+  background: #f3eddd;
   font-size: 14px;
   line-height: 1.7;
 }
@@ -602,7 +591,7 @@
   border: 0;
   background: transparent;
   font-size: 13px;
-  color: #385b3d;
+  color: #4a453c;
   min-height: 44px;
   width: 100%;
   margin-top: 8px;
@@ -612,14 +601,14 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
-  border: 1px solid #d5e0cb;
-  background: #edf2e6;
+  border: 1px solid #d8d0bc;
+  background: #f3eddd;
   border-radius: 9px;
   padding: 15px;
   font-size: 14px;
 }
 .neighbourhood-rail > section {
-  border: 1px solid #dce3d7;
+  border: 1px solid #d8d0bc;
   border-radius: 12px;
   background: #fff;
   margin-bottom: 22px;
@@ -674,17 +663,17 @@
   padding-block: 17px;
 }
 .neighbourhood-rail .neighbourhood-share {
-  background: #edf2e7;
-  border-color: #d9e3d0;
+  background: #f3eddd;
+  border-color: #d8d0bc;
 }
 .rail-symbol {
   display: grid;
   place-items: center;
   width: 39px;
   height: 39px;
-  border: 1px solid #cdddc0;
-  background: #e2ecd7;
-  color: #4a6c36;
+  border: 1px solid #d8d0bc;
+  background: #f3eddd;
+  color: #4a453c;
   border-radius: 50%;
   margin-bottom: 14px;
 }
@@ -763,7 +752,7 @@
 .explore-map {
   position: sticky;
   top: 20px;
-  border: 1px solid #d8e1d0;
+  border: 1px solid #d8d0bc;
   border-radius: 12px;
   overflow: hidden;
   background: #fff;
@@ -798,7 +787,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #78936f;
+  background: #33565e;
 }
 .map-legend .legend-change:before,
 .pulse-marker.kind-change span {
@@ -810,7 +799,7 @@
 }
 .map-legend .legend-business:before,
 .pulse-marker.kind-business span {
-  background: #3b7652;
+  background: #4a453c;
 }
 .map-legend .legend-community:before,
 .pulse-marker.kind-community span {
@@ -849,10 +838,10 @@
   padding: 3px 5px;
   min-height: 44px;
   font-size: 12px;
-  color: #4a664b;
+  color: #4a453c;
 }
 .map-selected-notice .notice-card {
-  outline: 3px solid #7b9c61;
+  outline: 3px solid #33565e;
   outline-offset: 2px;
 }
 .neighbourhood-feed .empty {
@@ -951,9 +940,8 @@
 }
 @media (max-width: 760px) {
   .neighbourhood-shell .neighbourhood-topbar {
-    height: 74px;
+    height: auto;
     padding-inline: 20px;
-    justify-content: space-between;
   }
   .primary-navigation {
     display: none;
@@ -1123,12 +1111,12 @@
     display: none;
   }
   .neighbourhood-shell .notice-title {
-    font-size: 17px;
-    line-height: 1.45;
+    font-size: 19px;
+    line-height: 1.2;
   }
   .neighbourhood-shell .notice-summary {
-    font-size: 14px;
-    line-height: 1.7;
+    font-size: 15.5px;
+    line-height: 1.5;
   }
   .neighbourhood-shell .card-eyebrow {
     font-size: 11px;
@@ -1225,8 +1213,8 @@
     border-radius: 8px;
   }
   .neighbourhood-shell .mobile-nav a[aria-current="page"] {
-    color: #254e35;
-    background: #edf2e6;
+    color: #4a453c;
+    background: #f3eddd;
     font-weight: 700;
   }
 }

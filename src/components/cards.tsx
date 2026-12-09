@@ -7,7 +7,6 @@ import {
   Check,
   Clock,
   MapPin,
-  ShieldCheck,
   Construction,
   Landmark,
   TreePine,
@@ -109,6 +108,13 @@ export function NoticeCard({
           </span>
           {n.is_sample && <SampleBadge />}
         </div>
+        {match && (
+          <p className="near-flag">
+            {match.match_reasons_json.find((r) => /km|street|road/i.test(r)) ||
+              match.match_reasons_json[0] ||
+              "Near your home"}
+          </p>
+        )}
         <Link href={`/notice/${n.slug}`} className="notice-title">
           {n.title}
         </Link>
@@ -118,7 +124,7 @@ export function NoticeCard({
             <CalendarDays size={15} />
             {n.start_at && localDateKey(n.start_at)
               ? noticeDateLabel(n)
-              : "Event date not listed · check the source"}
+              : "Event date not listed"}
           </p>
         )}
         {kind === "change" && n.affected_area_text && !compact && (
@@ -128,8 +134,8 @@ export function NoticeCard({
         )}
         {kind === "business" && !compact && (
           <p className="notice-impact">
-            <strong>Opening details</strong> Check the original announcement for
-            dates and hours
+            <strong>Opening details</strong> See the full notice for dates and
+            hours
           </p>
         )}
         {kind === "event" && tags.length > 0 && (
@@ -162,22 +168,17 @@ export function NoticeCard({
           />
         </div>
         {!compact && (
-          <div className="card-source">
-            <span>
-              <ShieldCheck size={13} />
-              <a href={n.official_url} target="_blank" rel="noreferrer">
-                {source?.organization || "Original source"}
-                <ArrowUpRight size={13} />
-              </a>
-            </span>
-            <span>
-              {n.is_sample
-                ? "Demo · not verified"
-                : n.verification_status === "verified" && n.verified_at
-                  ? `Verified ${formatDate(n.verified_at)}`
-                  : "Verification pending"}
-            </span>
-          </div>
+          <p className="card-source">
+            <a href={n.official_url} target="_blank" rel="noreferrer">
+              {source?.organization || "Official source"}
+            </a>
+            {", "}
+            {n.is_sample
+              ? "demo, not verified"
+              : n.verification_status === "verified" && n.verified_at
+                ? `checked ${new Date(n.verified_at).toLocaleDateString("en-CA", { month: "short", day: "numeric", timeZone: "America/Toronto" })}`
+                : "verification pending"}
+          </p>
         )}
         {match && !compact && (
           <details className="reasons">
@@ -277,15 +278,12 @@ export function DeadlineCard({
               >
                 <Download size={15} /> Add to calendar
               </button>
-              <a
-                href={d.official_url}
-                target="_blank"
-                rel="noreferrer"
-                className="text-link"
-              >
-                Original source <ArrowUpRight size={14} />
-              </a>
             </div>
+            <p className="card-source">
+              <a href={d.official_url} target="_blank" rel="noreferrer">
+                Official source
+              </a>
+            </p>
           </>
         )}
       </div>

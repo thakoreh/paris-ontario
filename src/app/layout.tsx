@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import { Newsreader, Libre_Franklin } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "@/components/local-briefing.css";
@@ -21,6 +22,25 @@ const inter = localFont({
   display: "swap",
   fallback: ["system-ui"],
   variable: "--font-inter",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  weight: "variable",
+  axes: ["opsz"],
+  display: "swap",
+  fallback: ["Georgia", "serif"],
+  variable: "--font-newsreader",
+});
+
+const franklin = Libre_Franklin({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  weight: "variable",
+  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
+  variable: "--font-franklin",
 });
 
 const siteUrl = normalizePublicUrl();
@@ -63,7 +83,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f7f6f0",
+  themeColor: "#FAF6EC",
 };
 
 export default function RootLayout({
@@ -73,7 +93,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en-CA">
-      <body className={inter.variable}>
+      <body className={`${inter.variable} ${newsreader.variable} ${franklin.variable}`}>
         <StructuredData base={siteUrl} />
         <Provider>
           <Shell>{children}</Shell>

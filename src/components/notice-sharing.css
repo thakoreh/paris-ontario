@@ -51,7 +51,7 @@
   padding: 6px 8px;
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: #f9faf5;
+  background: #f3eddd;
   color: var(--green);
   font-size: 10px;
   line-height: 1.2;
@@ -65,7 +65,7 @@ button.notice-share-option {
 
 .notice-share-option:hover {
   border-color: var(--green);
-  background: #f0f4ec;
+  background: #f3eddd;
 }
 
 .notice-share-option:focus-visible,

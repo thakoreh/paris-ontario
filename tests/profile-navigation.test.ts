@@ -58,7 +58,9 @@ describe("profile navigation", () => {
       "/contact",
       "/share-update",
     ]);
-    expect(html).not.toContain("Set my area");
+    // The Morning Edition shell carries the device home line under the
+    // nameplate on the front page, so the area prompt lives in the shell.
+    expect(html).toContain("Set my area");
     expect(html).not.toContain("Browse all pages");
   });
   it("shows a loading state before choosing the signed-out prompt", () => {

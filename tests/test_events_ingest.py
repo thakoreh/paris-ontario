@@ -29,7 +29,7 @@ class EventsTests(unittest.TestCase):
         self.assertIn('source-attribution:brantevents.org', row['tags_json'])
         self.assertEqual(row['external_id'], 'brant-events:synthetic')
         self.assertEqual(row['start_at'], result['starts_at'])
-        self.assertTrue(row['summary'].endswith(ingest.ATTRIBUTION))
+        self.assertNotIn('Details and changes', row['summary'])
 
     def test_real_brantford(self):
         _, result = ingest.review(URL, self.real, NOW)

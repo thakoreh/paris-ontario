@@ -14,7 +14,6 @@ import { rankMatches, relevantDeadline, scoreNotice } from "@/lib/relevance";
 import { changedSinceVisit } from "@/lib/resident-experience";
 import { contentFreshness, formatSourceCheck } from "@/lib/site";
 import { isPublicNotice } from "@/lib/public-content";
-import { AreaContextBar } from "./shell";
 import { usePersonal } from "./provider";
 import { NoticeCard, DeadlineCard } from "./cards";
 import { BriefingRefresh } from "./briefing-refresh";
@@ -65,6 +64,28 @@ export function TodayPage({
   // still belong in the local briefing, including weekday and upcoming listings.
   const weekendIds = new Set(content.weekend.map((n) => n.id));
   const stories = matches.filter((m) => !weekendIds.has(m.notice.id));
+  const townHall = stories.filter((m) => m.notice.category === "planning");
+  const briefing = stories.filter((m) => m.notice.category !== "planning");
+  const nextDeadline = [...content.deadlines].sort(
+    (a, b) => +new Date(a.deadline_at) - +new Date(b.deadline_at),
+  )[0];
+  const deadlineDays = nextDeadline
+    ? Math.max(
+        0,
+        Math.ceil((+new Date(nextDeadline.deadline_at) - +now) / 86400000),
+      )
+    : null;
+  const statusSummary = [
+    nearby
+      ? `Near your home: ${stories.length} update${stories.length === 1 ? "" : "s"}`
+      : `Town briefing: ${stories.length} update${stories.length === 1 ? "" : "s"}`,
+    nextDeadline
+      ? `Dates: ${nextDeadline.title} in ${deadlineDays} day${deadlineDays === 1 ? "" : "s"}`
+      : "Dates: nothing due soon",
+    content.weekend.length
+      ? `This weekend: ${content.weekend.length} event${content.weekend.length === 1 ? "" : "s"}`
+      : "This weekend: nothing listed yet",
+  ].join(" · ");
   const leadWithRoads = !nearby && !stories.length && hasRoadProjects;
   const showEmpty =
     !stories.length &&
@@ -97,12 +118,10 @@ export function TodayPage({
           </p>
           <h1>The Paris briefing</h1>
           <p>What’s changed, what’s coming up, and what matters near you.</p>
+          <p className="status-summary">{statusSummary}</p>
         </div>
         <BriefingRefresh />
       </header>
-      <div className="brief-toolbar">
-        <AreaContextBar />
-      </div>
       <SiteSearch notices={notices} />
       <nav className="essentials-strip" aria-label="Today essentials">
         {essentials.map((tile, i) => {
@@ -124,8 +143,10 @@ export function TodayPage({
         <div className="today-main">
           {leadWithRoads && roadSchedule}
           <section className="brief-stories">
-            <p className="section-kicker">Town briefing</p>
-            <h2>{nearby ? "Near your places" : "Local notices"}</h2>
+            <p className="section-kicker">
+              {nearby ? "For your street first" : "The front page"}
+            </p>
+            <h2>{nearby ? "Near your home" : "Town briefing"}</h2>
             <div className="brief-source">
               <span>
                 {unavailable
@@ -139,11 +160,11 @@ export function TodayPage({
               <Link href="/sources">
                 {fresh.newestCheck
                   ? formatSourceCheck(fresh.newestCheck, now)
-                  : "View sources"}
+                  : "The Record"}
               </Link>
             </div>
-            {stories.slice(0, limit).map(renderCard)}
-            {stories.length > limit && (
+            {briefing.slice(0, limit).map(renderCard)}
+            {briefing.length > limit && (
               <button
                 className="button outline"
                 onClick={() => setLimit((n) => n + 6)}
@@ -176,6 +197,13 @@ export function TodayPage({
               </div>
             )}
           </section>
+          {townHall.length > 0 && (
+            <section className="brief-stories town-hall">
+              <p className="section-kicker">Planning and council</p>
+              <h2>Town Hall</h2>
+              {townHall.map(renderCard)}
+            </section>
+          )}
           {content.weekend.length > 0 && (
             <section>
               <div className="section-heading">
@@ -196,7 +224,7 @@ export function TodayPage({
           {!leadWithRoads && roadSchedule}
           {content.deadlines.length > 0 && (
             <section className="brief-deadlines">
-              <h2>Deadlines</h2>
+              <h2>Dates to Note</h2>
               {content.deadlines.slice(0, 3).map((d) => (
                 <DeadlineCard key={d.id} deadline={d} />
               ))}
