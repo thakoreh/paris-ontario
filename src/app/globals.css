@@ -19,6 +19,12 @@
 * {
   box-sizing: border-box;
 }
+html,
+body {
+  /* Guard rail: a stray wide child must never make the page scroll sideways.
+     Real overflow sources are fixed individually; this is the safety net. */
+  overflow-x: clip;
+}
 body {
   margin: 0;
   background: var(--paper);
@@ -31,6 +37,8 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+  /* Long words and URLs wrap instead of widening the page. */
+  overflow-wrap: anywhere;
 }
 button,
 input,
@@ -95,17 +103,6 @@ svg {
 small {
   font-size: 11px;
 }
-.sidebar {
-  position: fixed;
-  inset: 0 auto 0 0;
-  width: 240px;
-  background: #fff;
-  border-right: 1px solid var(--line);
-  padding: 33px 22px 0;
-  display: flex;
-  flex-direction: column;
-  z-index: 40;
-}
 .brand {
   display: flex;
   align-items: center;
@@ -159,28 +156,6 @@ small {
   font-weight: 700;
   margin: 0 12px 10px;
 }
-.sidebar nav {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.sidebar nav a {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 11px 12px;
-  font-size: 12px;
-  border-radius: 7px;
-  color: var(--muted);
-}
-.sidebar nav a:hover {
-  background: #f6f8f3;
-}
-.sidebar nav a.active {
-  background: #edf3e9;
-  color: #315a46;
-  font-weight: 600;
-}
 .nav-dot {
   width: 5px;
   height: 5px;
@@ -190,10 +165,6 @@ small {
 }
 .personal-label {
   margin-top: 29px;
-}
-.sidebar-bottom {
-  margin-top: auto;
-  padding-top: 28px;
 }
 .independent {
   background: #f6f8f2;
@@ -492,11 +463,6 @@ small {
   font-size: 9px;
   margin-left: auto;
 }
-.content-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 304px;
-  gap: 27px;
-}
 .feed-column,
 .right-rail {
   min-width: 0;
@@ -753,7 +719,7 @@ small {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
   margin-top: 7px;
 }
@@ -764,7 +730,7 @@ small {
 }
 .importance,
 .urgency {
-  font-size: 8px;
+  font-size: 11px;
   background: #f4efd9;
   color: var(--muted);
   padding: 1px 5px;
@@ -779,7 +745,7 @@ small {
   align-items: center;
   gap: 9px;
   flex-wrap: wrap;
-  font-size: 8px;
+  font-size: 11px;
   color: var(--muted);
   margin-top: 12px;
 }
@@ -1815,9 +1781,6 @@ footer p {
   .page-wrap {
     padding-top: 45px;
   }
-  .content-grid {
-    grid-template-columns: minmax(0, 1fr) 335px;
-  }
   .notice-card {
     padding: 25px;
   }
@@ -1829,11 +1792,6 @@ footer p {
   }
 }
 @media (max-width: 1200px) {
-  .sidebar {
-    width: 210px;
-    padding-left: 15px;
-    padding-right: 15px;
-  }
   .site-body {
     margin-left: 210px;
   }
@@ -1844,10 +1802,6 @@ footer p {
   .demo-banner {
     padding-left: 25px;
     padding-right: 25px;
-  }
-  .content-grid {
-    grid-template-columns: minmax(0, 1fr) 270px;
-    gap: 20px;
   }
   .overview-strip > a {
     padding: 0 15px;
@@ -1889,9 +1843,6 @@ footer p {
   }
 }
 @media (max-width: 1000px) {
-  .content-grid {
-    grid-template-columns: 1fr;
-  }
   .right-rail {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1955,9 +1906,6 @@ footer p {
   .auth-story h1 br {
     display: none;
   }
-  .sidebar-bottom .independent {
-    padding: 12px;
-  }
   .hero-actions > span {
     width: 100%;
     margin: 5px 0;
@@ -1967,9 +1915,6 @@ footer p {
   }
 }
 @media (max-width: 760px) {
-  .sidebar {
-    display: none;
-  }
   .site-body {
     margin-left: 0;
   }
@@ -2115,24 +2060,24 @@ footer p {
     width: 17px;
   }
   .notice-title {
-    font-size: 13px;
+    font-size: 18px;
     padding-right: 0;
   }
   .card-eyebrow {
-    font-size: 8px;
+    font-size: 11px;
     gap: 8px;
   }
   .sample-badge {
-    font-size: 7px;
+    font-size: 11px;
   }
   .notice-summary {
-    font-size: 10px;
+    font-size: 15px;
   }
   .notice-meta {
-    font-size: 8px;
+    font-size: 11px;
   }
   .card-source {
-    font-size: 7px;
+    font-size: 11px;
     gap: 8px;
   }
   .card-source span + span {
@@ -2374,11 +2319,11 @@ footer p {
   font-size: 15px;
 }
 .card-eyebrow {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
 }
 .card-source {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
 }
 .notice-meta {
@@ -2419,9 +2364,6 @@ footer p {
   background: none;
   border: 0;
 }
-.sidebar nav a {
-  font-size: 13px;
-}
 .source-card small {
   font-size: 12px;
 }
@@ -2433,28 +2375,28 @@ footer p {
 }
 @media (max-width: 760px) {
   .notice-summary {
-    font-size: 12px;
+    font-size: 15px;
   }
   .notice-title {
-    font-size: 14px;
+    font-size: 18px;
   }
   .notice-meta {
-    font-size: 10px;
+    font-size: 11px;
   }
   .card-source {
-    font-size: 9px;
+    font-size: 11px;
   }
   .card-eyebrow {
-    font-size: 9px;
+    font-size: 11px;
   }
   .sample-badge {
-    font-size: 8px;
+    font-size: 11px;
   }
   .attention-card p {
     font-size: 11px;
   }
   .attention-top span {
-    font-size: 8px;
+    font-size: 11px;
   }
   .attention-card h3 {
     font-size: 14px;
@@ -2485,23 +2427,7 @@ footer p {
   }
 }
 
-/* Resident navigation: fewer first-level choices, all routes remain reachable. */
-.sidebar { overflow-y: auto; padding-top: 25px; }
-.sidebar .brand { margin-bottom: 24px; }
-.sidebar .community-switch { margin-bottom: 20px; }
-.sidebar .community-switch strong { font-size: 14px; }
-.sidebar .community-switch small { font-size: 12px; }
-.sidebar nav a { min-height: 44px; font-size: 14px; padding: 9px 10px; }
-.sidebar .nav-label { font-size: 11px; letter-spacing: 1px; }
-.sidebar .personal-label { margin-top: 20px; }
-.nav-group { margin-top: 8px; }
-.nav-group summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; padding: 10px; min-height: 44px; font-size: 13px; color: var(--muted); list-style: none; }
-.nav-group summary::-webkit-details-marker { display: none; }
-.nav-group[open] > summary svg { transform: rotate(180deg); }
-.nav-group a[aria-current="page"] { background: #edf3e9; font-weight: 600; }
-.sidebar-bottom { padding-top: 20px; }
-.sidebar-bottom .independent { padding: 13px; }
-.sidebar-bottom .independent p, .sidebar-bottom .independent a, .account small { font-size: 12px; }
+.account small { font-size: 12px; }
 .top-source, .topbar-label { font-size: 12px; }
 .topbar .button { min-height: 44px; font-size: 13px; }
 footer, footer p { font-size: 12px; line-height: 1.7; }
@@ -2570,17 +2496,17 @@ footer > div a { display: inline-flex; align-items: center; min-height: 44px; }
 .explore-map-card:fullscreen > .leaflet-map { height: 75vh; }
 .explore-entry h2 { margin-top: 0; font-size: 16px; }
 
-/* Shared touch targets, including inline source links and map controls. */
-a, button, input:not([type="hidden"]), select, textarea, summary, [role="button"] {
-  min-width: 44px;
+/* Touch targets are contextual: controls, nav items, chips and list rows
+   carry the 44px minimums in their own rules. Inline text links inside
+   sentences and metadata rows get no minimum size; the old global rule
+   inflated line boxes and pushed rows past the viewport. */
+button, input:not([type="hidden"]), select, textarea, summary, [role="button"] {
   min-height: 44px;
 }
-a { display: inline-flex; align-items: center; }
 button, input, select, summary { height: auto; }
 input[type="checkbox"], input[type="radio"] { flex-shrink: 0; }
 .action-row, .card-actions, .deadline-meta, .notice-source, .source-meta { gap: 8px; }
 .sidebar nav, .mobile-nav { gap: 8px; }
-.sidebar nav a { margin-bottom: 8px; }
 .mobile-nav a { min-height: 56px; }
 .service-row { min-height: 48px; }
 h1 { font-size: 40px; font-weight: 700; }
@@ -2591,8 +2517,8 @@ h3 { font-size: 16px; font-weight: 700; }
 .chip, .filter-chip, .section-more { min-height: 44px; padding: 10px 14px; }
 
 .neighbourhood-shell .revamp-page h1 { font-family: var(--font-inter), system-ui, sans-serif; font-size: 28px; line-height: 1.2; }
-.explore-chips { flex-wrap: nowrap; gap: 6px; max-width: 100%; padding-bottom: 4px; }
-.explore-chips .button { flex-shrink: 0; border-radius: 999px; min-width: 44px; min-height: 44px; padding: 8px 10px; font-size: 12px; }
+.explore-chips { flex-wrap: wrap; gap: 6px; max-width: 100%; padding-bottom: 4px; }
+.explore-chips .button { border-radius: 999px; min-width: 44px; min-height: 44px; padding: 8px 10px; font-size: 12px; }
 .explore-map-card { padding: 0; background: transparent; border: 0; box-shadow: none; }
 .explore-map-preview { margin-top: 0; }
 .map-sources { display: flex; flex-direction: column; font-size: 12px; }
@@ -2616,7 +2542,7 @@ h3 { font-size: 16px; font-weight: 700; }
 .explore-page .explore-entry-trail-preview { margin: 0; padding: 10px 12px; }
 .explore-entry-trail-preview > a { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 3px; width: 100%; color: var(--ink); }
 .explore-entry-trail-preview h3 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.4; }
-.explore-trail-meta { display: flex; gap: 4px; min-width: 0; color: var(--muted); font-size: 12px; line-height: 1.4; white-space: nowrap; }
+.explore-trail-meta { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
 .explore-trail-source { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .explore-trail-reviewed { flex-shrink: 0; }
 .explore-entry-compact p { margin: 4px 0; font-size: 12px; }
@@ -2626,5 +2552,5 @@ h3 { font-size: 16px; font-weight: 700; }
 @media (min-width: 900px) {
   .neighbourhood-shell .today-page h1 { font-size: 36px; }
 }
-/* B2: five Explore chips share one 390px row (each stays at least 44x44). */
-.neighbourhood-shell .explore-page .explore-chips .button { flex: 1 1 auto; min-width: 44px; min-height: 44px; padding: 8px 6px; font-size: 12px; white-space: nowrap; }
+/* Explore chips share rows and wrap; each stays at least 44x44. */
+.neighbourhood-shell .explore-page .explore-chips .button { flex: 1 1 auto; min-width: 44px; min-height: 44px; padding: 8px 6px; font-size: 12px; }
