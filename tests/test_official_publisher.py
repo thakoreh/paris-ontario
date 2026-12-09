@@ -214,7 +214,8 @@ class PublisherTests(unittest.TestCase):
             '<div class="text base-text"><ul><li>Affected streets and access arrangements:'
             '<ul><li>' + closure + '</li></ul></li></ul></div>')
         row = publisher.review(URL, lambda u: page, NOW)
-        self.assertEqual(row['summary'], closure + ' Check the original County notice for current details.')
+        self.assertEqual(row['summary'], closure)
+        self.assertIn(closure, row['body'])
 
     def test_unbalanced_div_fallback_is_held(self):
         with self.assertRaisesRegex(publisher.EditorialHold, 'Unbalanced'):
@@ -347,7 +348,8 @@ class PublisherTests(unittest.TestCase):
         ]:
             with self.subTest(article=article):
                 row = publisher.review(URL, lambda u: article, NOW)
-                self.assertEqual(row['summary'], excerpt + ' Check the original County notice for current details.')
+                self.assertEqual(row['summary'], excerpt)
+                self.assertIn('Road work on Main Street is scheduled this week.', row['body'])
 
     def test_excluded_mentions_in_headline_and_body_are_held(self):
         base = ARTICLE.replace('Paris paving update', 'County paving update').replace('Paris Main Street', 'Main Street')
@@ -545,12 +547,29 @@ class PublisherTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'conflicting headlines'):
             publisher.listing_candidates(LIST + LIST.replace('Paris paving update<', 'Other title<'))
 
+    def test_stated_end_date_full_and_yearless(self):
+        published = dt.date(2026, 12, 2)
+        self.assertEqual(
+            publisher.stated_end_date('Applications close on Thursday, December 17 at 9:00 am.', published),
+            dt.date(2026, 12, 17))
+        self.assertEqual(
+            publisher.stated_end_date('The closure runs until January 9, 2027 for all lanes.', published),
+            dt.date(2027, 1, 9))
+        self.assertEqual(
+            publisher.stated_end_date('Apply by December 30 to be considered for the role.', published),
+            dt.date(2026, 12, 30))
+        self.assertIsNone(publisher.stated_end_date('Road work is scheduled this week in Paris.', published))
+        self.assertIsNone(publisher.stated_end_date('The December 17 meeting covers the budget.', published))
+
     def test_reviewer_verifies_independent_fetch_and_keeps_exact_excerpt(self):
         candidates = publisher.collect(LIST)
         self.assertEqual(candidates, [URL])
         row = publisher.review(URL, lambda u: ARTICLE, NOW)
         self.assertEqual(row['title'], 'Paris paving update')
         self.assertIn('Road work on Paris Main Street', row['summary'])
+        self.assertNotIn('Check the original', row['summary'])
+        self.assertIn('Road work on Paris Main Street is scheduled this week.', row['body'])
+        self.assertIn('See the County notice for details.', row['body'])
         self.assertEqual(row['official_url'], URL)
         self.assertEqual(row['category'], 'construction')
         self.assertEqual(row['severity'], 'info')

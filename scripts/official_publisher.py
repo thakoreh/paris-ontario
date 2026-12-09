@@ -53,16 +53,23 @@ class EditorialHold(ValueError):
 END_DATE = re.compile(
     r'\b(?:until|through|by|deadline|closes?|closing|ends?)\b[^.]{0,40}?'
     r'((?:January|February|March|April|May|June|July|August|September|October|November|December)'
-    r' \d{1,2}, \d{4})', re.I)
+    r' \d{1,2})(?:, (\d{4}))?', re.I)
 
 
 def stated_end_date(body, published):
-    """The item's own end or deadline date when the source states one in full
-    (``until December 17, 2026`` and similar); None when it states none."""
+    """The item's own end or deadline date when the source states one near an
+    end word (``until December 17, 2026``, ``applications close on December
+    17``). A missing year is taken from the publication date, rolling to the
+    next year when that date has already passed. None when none is stated."""
     found = []
     for match in END_DATE.finditer(body):
         try:
-            day = dt.datetime.strptime(match.group(1), '%B %d, %Y').date()
+            if match.group(2):
+                day = dt.datetime.strptime(match.group(1) + ', ' + match.group(2), '%B %d, %Y').date()
+            else:
+                day = dt.datetime.strptime(match.group(1), '%B %d').date().replace(year=published.year)
+                if day < published:
+                    day = day.replace(year=published.year + 1)
         except ValueError:
             continue
         if published <= day <= published + dt.timedelta(days=120):
@@ -444,8 +451,8 @@ def review(url, independent_fetch, now, expected_title=None, max_age_days=None):
         'community_id': COMMUNITY_ID, 'source_id': SOURCE_ID,
         'external_id': 'brant-news:' + slug,
         'title': title, 'slug': 'brant-' + slug,
-        'summary': excerpt + ' Check the original County notice for current details.',
-        'body': None, 'category': ROUTINE_COUNTY_CATEGORIES.get(category_text, 'other'), 'severity': 'info',
+        'summary': excerpt,
+        'body': body, 'category': ROUTINE_COUNTY_CATEGORIES.get(category_text, 'other'), 'severity': 'info',
         'official_url': canonical, 'published_at': now.isoformat(), 'retrieved_at': now.isoformat(),
         'verified_at': now.isoformat(), 'expires_at': expires_at.isoformat(),
         'latitude': None, 'longitude': None, 'affected_area_text': 'Paris, Ontario',
