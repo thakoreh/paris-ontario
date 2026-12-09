@@ -226,16 +226,15 @@ export function AboutPage({ privacy = false }: { privacy?: boolean }) {
           <h2>Data control</h2>
           <p>
             You can remove saved locations and update preferences in Settings.
-            Signing out of a guest session clears its stored data. Account
-            deletion is currently an operator-assisted action through Supabase;
-            establish a monitored support contact before public launch.
+            Clearing your browser data in Settings removes everything stored
+            on this device. Paris Pulse has no reader accounts, so there is
+            nothing to delete on a server.
           </p>
           <h2>Alerts and reminders</h2>
           <p>
             Opt-in browser notifications deliver editor-selected verified
             notices that match your saved places, radius, interests and minimum
-            importance. Push must be on in your account preferences and enabled
-            on each browser. Quiet hours use Paris, Ontario time
+            importance. Push is enabled on each browser. Quiet hours use Paris, Ontario time
             (America/Toronto); sends are skipped, not queued. Notices without a
             verified map position require an explicit All Paris radius. Email
             alerts, automated scheduling and reminder delivery are not enabled.

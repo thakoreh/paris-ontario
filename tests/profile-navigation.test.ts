@@ -84,12 +84,13 @@ describe("profile navigation", () => {
       expect(html).toContain(`href="${href}"`);
     expect(html).not.toContain('href="/login"');
   });
-  it("prompts guests to sign in and preserves the Share link", () => {
+  it("gives guests the full device tools and preserves the Share link", () => {
     state.profile = null;
     const html = renderToStaticMarkup(React.createElement(ProfileHub));
-    expect(html).toContain('href="/login"');
+    expect(html).not.toContain('href="/login"');
     expect(html).toContain('href="/share-update"');
-    expect(html).not.toContain('href="/app/settings"');
+    expect(html).toContain('href="/app/settings"');
+    expect(html).toContain("No account needed.");
   });
   it.each([
     "/",

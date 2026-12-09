@@ -34,14 +34,14 @@ export function MyArea({ notices, unavailable = false }: { notices: Notice[]; un
   return <div className="page-wrap area-setup">
     <div className="page-heading"><div><span className="eyebrow">MY AREA · PRIVATE BY DESIGN</span><h1>Make Paris feel local.</h1><p>Choose the places and updates that matter to you. Browser alerts are optional.</p></div><Link className="text-link" href="/">Back to Today</Link></div>
     <ol className="area-steps" aria-label="Set up your area">{steps.map((name, i) => <li key={name} aria-current={step === i ? "step" : undefined}><span>{i + 1}</span>{name}</li>)}</ol>
-    <p className="area-storage-note"><ShieldCheck size={17} />{p.guest ? "Your guest places and preferences stay in this browser. They are not transferred when you sign in." : "Your saved places are private to your account. Your visit history stays in this browser."}</p>
+    <p className="area-storage-note"><ShieldCheck size={17} />{p.guest ? "Your places and preferences stay in this browser, on this device. No account, nothing uploaded." : "Your saved places are private to your account. Your visit history stays in this browser."}</p>
     <section className="panel area-step-panel" aria-label={steps[step]}>
       {step === 0 && <><h2>Choose your area</h2><p>A street or nearby public landmark is enough. You do not need to save your exact home address. Address searches use Photon (Komoot); map tiles use OpenStreetMap.</p>
         {p.locations.length > 0 && <div className="area-place-list">{p.locations.map(place => <div key={place.id}><MapPin size={19} /><strong>{place.label}</strong><span>{place.address_line}</span></div>)}<Link className="text-link" href="/app/locations">Manage saved places</Link></div>}
         {(!p.locations.length || adding) ? <LocationForm onDone={() => { setAdding(false); p.setAreaScope("nearby"); }} /> : <button className="button outline" onClick={() => setAdding(true)}>Add another place</button>}
         {adding && <button className="button outline" onClick={() => setAdding(false)}>Cancel adding a place</button>}
         <fieldset className="area-radius"><legend>How far around your places?</legend><div className="radius-options">{[0.5, 1, 3, 5, 0].map(r => <button key={r} type="button" aria-pressed={radius === r} className={radius === r ? "selected" : ""} onClick={() => setRadius(r)}>{r === 0 ? "All Paris" : r === 0.5 ? "500 m" : `${r} km`}</button>)}</div></fieldset>
-        <p>Without a saved place, your preview covers all Paris. Browser alerts will still need a saved place on your account.</p>
+        <p>Without a saved place, your preview covers all Paris. Browser alerts need a saved place.</p>
         <button className="button primary" disabled={busy} onClick={() => void advance("radius")}>{busy ? "Saving…" : "Save radius & preview"}<ArrowRight size={16} /></button>
       </>}
       {step === 1 && <><h2>Your local preview</h2><p>{p.locations.length ? `${p.preferences.radius_km === 0 ? "All Paris" : `${p.preferences.radius_km} km around your saved places`}.` : "Exploring all Paris."} This uses the same saved area as Today and Explore. Interests prioritize your feed; browser alerts use a strict interest filter.</p>

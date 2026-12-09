@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-test("public notices, filters, map and source links", async ({ page }) => {
+test("public notices, filters, map and quiet source attribution", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
@@ -17,6 +17,10 @@ test("public notices, filters, map and source links", async ({ page }) => {
   await expect(page.locator(".sample-callout")).toHaveCount(0);
   await expect(
     page.getByRole("link", { name: "Open original source" }),
+  ).toHaveCount(0);
+  await expect(page.locator(".source-attribution")).toContainText("Source:");
+  await expect(
+    page.locator(".source-attribution a"),
   ).toHaveAttribute("href", /^https:\/\//);
   await page.goto("/explore");
   await page.getByRole("button", { name: /Open map/ }).click();
@@ -93,7 +97,6 @@ test("major routes and mobile layout", async ({ page }) => {
     "/about",
     "/disclaimer",
     "/login",
-    "/signup",
     "/forgot-password",
   ]) {
     const response = await page.goto(path);
@@ -115,9 +118,9 @@ test("major routes and mobile layout", async ({ page }) => {
   await expect(page.getByText("Linked external tool")).toHaveCount(3);
 });
 
-test("sign-in is optional and guest data can be cleared", async ({ page }) => {
+test("readers need no sign-in and guest data can be cleared", async ({ page }) => {
   await page.goto("/login");
-  await page.getByRole("link", { name: "Continue without signing in" }).click();
+  await page.getByRole("link", { name: "Continue to the front page" }).click();
   await expect(
     page.getByRole("heading", { name: "The Paris briefing" }),
   ).toBeVisible();
@@ -126,7 +129,7 @@ test("sign-in is optional and guest data can be cleared", async ({ page }) => {
   await page.goto("/app/settings");
   await expect(
     page.getByRole("link", { name: "Sign in (optional)" }),
-  ).toBeVisible();
+  ).toHaveCount(0);
   await page.getByRole("button", { name: "Clear browser data" }).click();
   await page.goto("/app/saved");
   await expect(

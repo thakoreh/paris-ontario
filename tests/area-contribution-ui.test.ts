@@ -29,13 +29,13 @@ describe("progressive area setup and private contribution UI", () => {
     expect(html).toContain('id="browser-notifications"');
     expect(html).toContain("<h2>Browser notifications</h2>");
     expect(html).toContain('href="/app/alerts#browser-notifications"');
-    expect(html).toContain("Sign in to enable notifications");
+    expect(html).toContain("Notifications were tied to accounts");
   });
   it("starts with private area choice before interests or browser permission", () => {
     const html = renderToString(React.createElement(MyArea, { notices: [] }));
     expect(html).toContain("Make Paris feel local.");
     expect(html).toContain("Save radius &amp; preview");
-    expect(html).toContain("They are not transferred when you sign in.");
+    expect(html).toContain("No account, nothing uploaded.");
     expect(html).toContain("You do not need to save your exact home address.");
     expect(html).not.toContain("Enable on this browser");
     expect(html).not.toContain("No matching updates right now");

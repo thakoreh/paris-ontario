@@ -60,7 +60,7 @@ for (const [source, destination] of [
   });
 }
 
-test("profile is a 44px target, prompts guests to sign in, and keeps sharing available", async ({
+test("profile is a 44px target, gives guests the device tools, and keeps sharing available", async ({
   page,
 }) => {
   await page.goto("/");
@@ -73,8 +73,11 @@ test("profile is a 44px target, prompts guests to sign in, and keeps sharing ava
   await profile.click();
   await expect(page).toHaveURL(/\/profile$/);
   await expect(
+    page.locator("main").getByRole("link", { name: "My area", exact: true }),
+  ).toHaveAttribute("href", "/app/area");
+  await expect(
     page.locator("main").getByRole("link", { name: "Sign in", exact: true }),
-  ).toHaveAttribute("href", "/login");
+  ).toHaveCount(0);
   await expect(
     page
       .locator("main")

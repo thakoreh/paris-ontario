@@ -132,11 +132,11 @@ test("area setup goes from a confirmed place through preview and interests witho
     alerts.getByRole("heading", { name: "Browser notifications", exact: true }),
   ).toBeVisible();
   await expect(
-    alerts.getByRole("link", {
-      name: "Sign in to enable notifications",
-      exact: true,
-    }),
+    alerts.getByText("Notifications were tied to accounts"),
   ).toBeVisible();
+  await expect(
+    alerts.getByRole("link", { name: "Sign in to enable notifications" }),
+  ).toHaveCount(0);
   await expect(
     alerts.getByRole("button", { name: "Enable on this browser", exact: true }),
   ).toHaveCount(0);

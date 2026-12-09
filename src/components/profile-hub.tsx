@@ -9,17 +9,23 @@ const profileLinks = [
   ["/app/saved", "Saved"],
   ["/app/locations", "My locations"],
   ["/app/alerts", "Alerts"],
-  ["/app/settings", "Account settings"],
+  ["/app/settings", "Settings"],
 ] as const;
 
 export function ProfileHub() {
   const personal = usePersonal();
+  const staff =
+    personal.profile &&
+    (personal.profile.role === "editor" || personal.profile.role === "admin");
   return (
     <div className="page-wrap narrow">
-      <PageIntro section="Account" title="Your profile">Your area, saved updates and alert preferences in one place.</PageIntro>
+      <PageIntro section="On this device" title="Your profile">
+        Your area, saved updates and alert preferences, kept on this device.
+        No account needed.
+      </PageIntro>
       {!personal.ready ? (
         <p>Loading your profile…</p>
-      ) : personal.profile ? (
+      ) : (
         <nav className="profile-links panel" aria-label="Profile tools">
           {profileLinks.map(([href, label]) => (
             <Link
@@ -31,18 +37,12 @@ export function ProfileHub() {
               {label}
             </Link>
           ))}
+          {staff && (
+            <Link className="button outline" href="/admin" prefetch={false}>
+              Editor tools
+            </Link>
+          )}
         </nav>
-      ) : (
-        <section className="panel">
-          <h2>Sign in to your Paris Pulse</h2>
-          <p>
-            Manage your area, saved updates, locations, alerts and account
-            settings.
-          </p>
-          <Link className="button primary" href="/login">
-            Sign in
-          </Link>
-        </section>
       )}
       <Link className="button outline" href="/share-update">
         Share an update
