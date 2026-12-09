@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Conservative County of Brant -> Paris Pulse publisher. Standard library only.
 
-This is deliberately narrow: only recent Paris-specific routine road news,
-source excerpts rather than AI-generated claims, short TTL, and no safety alerts.
-The independent review pass re-fetches each article. Fail closed on uncertainty.
+Publishes recent official County items of any category that are demonstrably
+relevant to Paris or County of Brant residents: source excerpts rather than
+AI-generated claims, short TTL, and no safety alerts. The independent review
+pass re-fetches each article. Fail closed on uncertainty.
 """
 import argparse
 import datetime as dt
@@ -37,7 +38,9 @@ HOST = 'www.brant.ca'
 SOURCE_ID = 'cb111111-1111-4111-8111-111111111111'
 COMMUNITY_ID = '00000000-0000-4000-8000-000000000001'
 STATE_DIR = Path(os.environ.get('PARIS_PULSE_STATE_DIR') or Path.home() / '.hermes' / 'paris-pulse-publisher')
-MAX_PER_DAY = 2
+# Raised from 2 at the owner's direction (December 2026) so it never binds in
+# practice; volume is curated by the daily run, not by this bound.
+MAX_PER_DAY = 100
 MAX_HELD_DRAFTS_PER_DAY = 10
 SPACE = re.compile(r'\s+')
 ARTICLE_PATH = re.compile(r'/news(?:-and-notices)?/posts/([a-z0-9-]+)/')
@@ -45,6 +48,26 @@ ARTICLE_PATH = re.compile(r'/news(?:-and-notices)?/posts/([a-z0-9-]+)/')
 
 class EditorialHold(ValueError):
     """A successfully read source is outside the conservative publishing policy."""
+
+
+END_DATE = re.compile(
+    r'\b(?:until|through|by|deadline|closes?|closing|ends?)\b[^.]{0,40}?'
+    r'((?:January|February|March|April|May|June|July|August|September|October|November|December)'
+    r' \d{1,2}, \d{4})', re.I)
+
+
+def stated_end_date(body, published):
+    """The item's own end or deadline date when the source states one in full
+    (``until December 17, 2026`` and similar); None when it states none."""
+    found = []
+    for match in END_DATE.finditer(body):
+        try:
+            day = dt.datetime.strptime(match.group(1), '%B %d, %Y').date()
+        except ValueError:
+            continue
+        if published <= day <= published + dt.timedelta(days=120):
+            found.append(day)
+    return max(found) if found else None
 
 
 def clean(text):
@@ -152,7 +175,7 @@ def collect_feed(xml, now):
         try: published = parse_feed_date(raw_date)
         except (ValueError, TypeError, OverflowError) as e:
             raise ValueError('Unrecognized RSS publication date for ' + url) from e
-        if dt.timedelta(0) <= now - published <= dt.timedelta(days=5):
+        if dt.timedelta(0) <= now - published <= dt.timedelta(days=30):
             canonical = canonical_article_url(url)
             if canonical in selected and selected[canonical] != title:
                 raise ValueError('RSS has conflicting titles for equivalent article URLs')
@@ -373,7 +396,7 @@ class ArticleBodyParser(HTMLParser):
         return body, paragraphs
 
 
-def review(url, independent_fetch, now, expected_title=None):
+def review(url, independent_fetch, now, expected_title=None, max_age_days=None):
     if not allowed(url): raise ValueError('Source URL outside fixed allowlist')
     result = independent_fetch(url)
     page, final = result if isinstance(result, tuple) else (result, url)
@@ -407,12 +430,16 @@ def review(url, independent_fetch, now, expected_title=None):
         'locality_text': title + ' ' + body,
         'sensitive_text': title + ' ' + body + ' ' + parser.loose_text,
         'published_at': published, 'now': now, 'parse_ok': True, 'excerpt': excerpt,
+        'max_age_days': max_age_days,
     })
     if any(label in EDITOR_REQUIRED_CATEGORIES for label in category_labels):
         category_text = 'Garbage and Recycling'
     canonical = canonical_article_url(url)
     slug = article_slug(canonical)
     if slug is None: raise ValueError('Source URL outside fixed allowlist')
+    end = stated_end_date(body, published)
+    expires_at = (dt.datetime(end.year, end.month, end.day, 23, 59, tzinfo=UTC)
+                  if end else now + dt.timedelta(days=30))
     row = {
         'community_id': COMMUNITY_ID, 'source_id': SOURCE_ID,
         'external_id': 'brant-news:' + slug,
@@ -420,7 +447,7 @@ def review(url, independent_fetch, now, expected_title=None):
         'summary': excerpt + ' Check the original County notice for current details.',
         'body': None, 'category': ROUTINE_COUNTY_CATEGORIES.get(category_text, 'other'), 'severity': 'info',
         'official_url': canonical, 'published_at': now.isoformat(), 'retrieved_at': now.isoformat(),
-        'verified_at': now.isoformat(), 'expires_at': (now + dt.timedelta(days=3)).isoformat(),
+        'verified_at': now.isoformat(), 'expires_at': expires_at.isoformat(),
         'latitude': None, 'longitude': None, 'affected_area_text': 'Paris, Ontario',
         'city': 'Paris', 'tags_json': ['county-source', 'automated-source-excerpt'],
         'verification_status': 'verified', 'confidence_score': 0.9, 'is_sample': False,
@@ -429,6 +456,7 @@ def review(url, independent_fetch, now, expected_title=None):
     if decision.action == 'hold':
         messages = {
             'non_routine_category': 'Not in official road-construction category',
+            'missing_category': 'Article category missing',
             'category_requires_editor_review': 'Category requires editor review',
             'stale_or_future': 'Source article is stale or future-dated',
             'missing_excerpt': 'No short complete source excerpt',
@@ -436,7 +464,7 @@ def review(url, independent_fetch, now, expected_title=None):
             'sensitive_keyword': 'Sensitive/ambiguous article requires human review',
         }
         # Preserve the historical first-message precedence.
-        priority = ('category_requires_editor_review', 'non_routine_category', 'stale_or_future', 'missing_excerpt',
+        priority = ('category_requires_editor_review', 'missing_category', 'non_routine_category', 'stale_or_future', 'missing_excerpt',
                     'uncertain_locality', 'sensitive_keyword')
         reason = next((r for r in priority if r in decision.reasons), decision.reasons[0])
         error = EditorialHold(messages.get(reason, reason))
@@ -524,7 +552,7 @@ def publish(row, db, now):
         raise ValueError('Review gate did not approve this record')
     if dt.datetime.fromisoformat(row['verified_at']) < now - dt.timedelta(minutes=10):
         raise ValueError('Reviewer evidence expired before write')
-    if dt.datetime.fromisoformat(row['expires_at']) <= now or dt.datetime.fromisoformat(row['expires_at']) > now + dt.timedelta(days=3, minutes=10):
+    if dt.datetime.fromisoformat(row['expires_at']) <= now or dt.datetime.fromisoformat(row['expires_at']) > now + dt.timedelta(days=121):
         raise ValueError('Expiry outside strict window')
     if db.existing(row['official_url'], row['external_id']): return 'duplicate'
     if db.today_count(now) >= MAX_PER_DAY: raise EditorialHold('Daily publish cap reached')
@@ -567,7 +595,8 @@ def run_breakdown(outcome):
     return breakdown
 
 
-def run(publish_enabled=False, env_file=None, *, record_checks=True):
+def run(publish_enabled=False, env_file=None, *, record_checks=True,
+        backfill_urls=None, backfill_max_age_days=60):
     now = dt.datetime.now(UTC)
     outcome = {'at': now.isoformat(), 'mode': 'publish' if publish_enabled else 'dry-run',
                'run_status': 'failed', 'found': 0, 'eligible': 0, 'created': 0, 'held_drafts_created': 0, 'published': [], 'duplicates': 0, 'held': [], 'errors': []}
@@ -576,19 +605,26 @@ def run(publish_enabled=False, env_file=None, *, record_checks=True):
         with (STATE_DIR / 'lock').open('w') as lock:
             try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError: raise RuntimeError('Previous publisher run still active')
-            try:
-                page, final = fetch(FEED_URL)
-            except (OSError, urllib.error.URLError):
-                page, final = fetch(CANONICAL_LIST_URL)
+            if backfill_urls is not None:
+                # One-time path for already-verified items that aged out of the
+                # RSS window: the same review gates, a wider freshness window.
+                candidates = {url: None for url in backfill_urls}
                 outcome['fetched'] = True
-                if final not in LIST_URLS: raise RuntimeError('News listing redirected')
-                candidates = listing_candidates(page)
-                outcome['discovery'] = 'listing'
+                outcome['discovery'] = 'backfill'
             else:
-                outcome['fetched'] = True
-                if final not in FEED_URLS: raise RuntimeError('News feed redirected')
-                candidates = collect_feed(page, now)
-                outcome['discovery'] = 'rss'
+                try:
+                    page, final = fetch(FEED_URL)
+                except (OSError, urllib.error.URLError):
+                    page, final = fetch(CANONICAL_LIST_URL)
+                    outcome['fetched'] = True
+                    if final not in LIST_URLS: raise RuntimeError('News listing redirected')
+                    candidates = listing_candidates(page)
+                    outcome['discovery'] = 'listing'
+                else:
+                    outcome['fetched'] = True
+                    if final not in FEED_URLS: raise RuntimeError('News feed redirected')
+                    candidates = collect_feed(page, now)
+                    outcome['discovery'] = 'rss'
             outcome['found'] = len(candidates)
             values = load_env(env_file) if env_file else {}
             db = None
@@ -599,7 +635,8 @@ def run(publish_enabled=False, env_file=None, *, record_checks=True):
             for url, title in candidates.items():
                 try:
                     # RSS discovers URLs; independent reviewer re-opens the original.
-                    row = review(url, fetch, now, expected_title=title)
+                    row = review(url, fetch, now, expected_title=title,
+                                 max_age_days=backfill_max_age_days if backfill_urls is not None else None)
                     outcome['eligible'] += 1
                     if db:
                         status = publish(row, db, dt.datetime.now(UTC))
@@ -642,11 +679,27 @@ def run(publish_enabled=False, env_file=None, *, record_checks=True):
     return outcome
 
 
+def load_backfill_urls(path):
+    text = path.read_text()
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        return [line.strip() for line in text.splitlines() if line.strip()]
+    if isinstance(data, dict):
+        data = data.get('urls', [])
+    return [str(url) for url in data]
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--publish', action='store_true')
     parser.add_argument('--env-file', type=Path)
+    parser.add_argument('--backfill-file', type=Path,
+                        help='JSON list (or newline file) of already-verified article URLs to re-check with a wider freshness window')
+    parser.add_argument('--backfill-max-age-days', type=int, default=60)
     args = parser.parse_args()
-    result = run(args.publish, args.env_file)
+    backfill_urls = load_backfill_urls(args.backfill_file) if args.backfill_file else None
+    result = run(args.publish, args.env_file, backfill_urls=backfill_urls,
+                 backfill_max_age_days=args.backfill_max_age_days)
     print(json.dumps(result, indent=2))
     sys.exit(0 if result['run_status'] == 'ok' else 1)
