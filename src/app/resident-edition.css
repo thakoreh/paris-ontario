@@ -40,14 +40,14 @@
   border-radius: 11px;
   background: var(--river-dark);
 }
-.edition-wordmark { display: grid; gap: 4px; white-space: nowrap; }
+.edition-wordmark { display: grid; gap: 4px; min-width: 0; }
 .edition-wordmark strong {
-  font: 700 clamp(21px, 2.5vw, 24px)/1 var(--edition-serif);
+  font: 700 clamp(19px, 2.5vw, 24px)/1 var(--edition-serif);
   letter-spacing: -0.04em;
 }
 .edition-wordmark small {
   color: var(--muted);
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1;
   letter-spacing: .15em;
 }
