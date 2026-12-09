@@ -31,7 +31,7 @@
   outline: 0;
 }
 .resource-search > div:focus-within {
-  outline: 3px solid #254d3e;
+  outline: 3px solid #4a453c;
   outline-offset: 3px;
 }
 .resource-count {
@@ -42,7 +42,7 @@
   padding: 22px 24px 18px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #fbfcf8;
+  background: #f3eddd;
 }
 .resource-discovery-head {
   display: flex;
@@ -88,8 +88,8 @@
 }
 .resource-task-grid button:hover,
 .resource-task-grid button.active {
-  border-color: #b9c8b5;
-  background: #e9f1e7;
+  border-color: #d8d0bc;
+  background: #f3eddd;
 }
 .resource-task-icon {
   display: grid;
@@ -97,8 +97,8 @@
   height: 30px;
   place-items: center;
   border-radius: 8px;
-  background: #edf3e9;
-  color: #315a4c;
+  background: #f3eddd;
+  color: #4a453c;
 }
 .resource-task-grid button > span:nth-child(2) {
   min-width: 0;
@@ -134,11 +134,11 @@
 }
 .resource-card li small {
   display: block;
-  color: #59684f;
+  color: #33565e;
   font-size: 12px;
 }
 .resource-task {
-  color: #315a4c;
+  color: #4a453c;
   font-weight: 650;
 }
 .resource-card .guide-provenance {

@@ -141,7 +141,7 @@ export default function NoticeMap({
         L.circleMarker([location.latitude, location.longitude], {
           radius: 8,
           color: "#fff",
-          fillColor: "#214f45",
+          fillColor: "#4a453c",
           fillOpacity: 1,
           weight: 3,
         })
@@ -150,7 +150,7 @@ export default function NoticeMap({
         if (data.radius > 0)
           L.circle([location.latitude, location.longitude], {
             radius: data.radius * 1000,
-            color: "#387966",
+            color: "#4a453c",
             weight: 1,
             fillOpacity: 0.05,
           }).addTo(map);
@@ -159,14 +159,14 @@ export default function NoticeMap({
       if (data.pick)
         marker = L.circleMarker([data.pick.latitude, data.pick.longitude], {
           radius: 9,
-          color: "#245b49",
+          color: "#4a453c",
         }).addTo(map);
       if (onPick)
         map.on("click", (event: import("leaflet").LeafletMouseEvent) => {
           marker?.remove();
           marker = L.circleMarker(event.latlng, {
             radius: 9,
-            color: "#245b49",
+            color: "#4a453c",
           }).addTo(map!);
           onPick(event.latlng.lat, event.latlng.lng);
         });

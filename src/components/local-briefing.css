@@ -8,19 +8,19 @@
   color: #fff;
   padding: clamp(22px, 4vw, 44px);
   border-radius: 18px 18px 0 0;
-  border-top: 5px solid #50b6a1;
+  border-top: 5px solid #33565e;
   display: flex;
   justify-content: space-between;
   align-items: end;
   gap: 20px;
 }
 .brief-masthead p {
-  color: #d7eee9;
+  color: #f3eddd;
   font-size: 1rem;
   max-width: 42rem;
 }
 .brief-masthead .brief-dateline {
-  color: #b9e6db;
+  color: #d8d0bc;
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -77,7 +77,7 @@
   color: var(--river-dark);
 }
 .today-page :is(.essentials-strip, .brief-tasks) a:hover {
-  background: #e6f3f0;
+  background: #f3eddd;
 }
 .brief-layout {
   display: grid;

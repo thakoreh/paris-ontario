@@ -48,7 +48,10 @@ describe("public contact privacy with a populated legacy setting", () => {
     expect(html).toContain('aria-label="Suggest a correction"');
     expect(html).toContain("Correction requests are currently unavailable");
     expect(html).toContain(`href="${notice.official_url}"`);
-    expect(html).toContain("Open original source");
+    // The source survives as a quiet attribution line, never a showcased
+    // call to leave the site.
+    expect(html).toContain("Source:");
+    expect(html).not.toContain("Open original source");
     expectNoRecipient(html);
   });
 

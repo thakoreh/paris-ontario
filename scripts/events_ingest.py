@@ -31,7 +31,7 @@ COMMUNITY_ID = '00000000-0000-4000-8000-000000000001'
 MAX_PAGES = 40
 MAX_BYTES = 2 * 1024 * 1024
 STATE_DIR = Path(os.environ.get('PARIS_PULSE_STATE_DIR') or Path.home() / '.hermes' / 'paris-pulse-publisher') / 'events'
-ATTRIBUTION = ' Details and changes: Brant Events.'
+ATTRIBUTION = ''
 
 
 class IngestError(ValueError):

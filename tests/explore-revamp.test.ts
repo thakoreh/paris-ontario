@@ -179,7 +179,7 @@ describe("Today", () => {
       notices: [notice({ category: "recreation" })], deadlines: [], sources: [], now,
     }));
     expect(html).not.toContain("Quiet week in Paris");
-    expect(html).toContain("<h2>Local notices");
+    expect(html).toContain("<h2>Town briefing");
   });
   it("hides empty headings and shows one calm fallback with essentials and quick tasks", () => {
     const html = renderToStaticMarkup(

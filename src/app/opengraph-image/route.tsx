@@ -8,8 +8,8 @@ export async function GET() {
       <div
         style={{
           alignItems: "center",
-          background: "#f7f8f5",
-          color: "#17352e",
+          background: "#f3eddd",
+          color: "#4a453c",
           display: "flex",
           height: "100%",
           justifyContent: "space-between",
@@ -50,7 +50,7 @@ export async function GET() {
           </div>
           <div
             style={{
-              color: "#48645b",
+              color: "#4a453c",
               display: "flex",
               fontSize: 28,
             }}
@@ -61,9 +61,9 @@ export async function GET() {
         <div
           style={{
             alignItems: "center",
-            background: "#214f43",
+            background: "#4a453c",
             borderRadius: 999,
-            color: "#f7f8f5",
+            color: "#f3eddd",
             display: "flex",
             fontSize: 54,
             height: 156,

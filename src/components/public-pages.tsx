@@ -111,11 +111,11 @@ export function SourcesPage({ sources, demo = false }: { sources: Source[]; demo
   const freshness = contentFreshness(sources);
   return (
     <div className="page-wrap">
-      <span className="eyebrow">TRUST STARTS WITH TRANSPARENCY</span>
-      <h1>Always know the source.</h1>
+      <span className="eyebrow">THE RECORD</span>
+      <h1>The Record.</h1>
       <p className="page-intro">
-        Official information comes first. Every update takes you back to where
-        it began.
+        Every source this paper reads, when it was last checked, and what
+        changed. Corrections are noted here too.
       </p>
       <div className="trust-explainer">
         <ShieldCheck />

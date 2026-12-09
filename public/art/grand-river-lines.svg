@@ -2,7 +2,7 @@
   <defs>
     <path id="river" d="M-36 236C52 265 114 241 142 198c34-52 9-90 59-119 36-21 72 11 123-2 47-12 81-56 117-96"/>
   </defs>
-  <g stroke="#d1ded4" stroke-width="1.25">
+  <g stroke="#d8d0bc" stroke-width="1.25">
     <use href="#river" transform="translate(6 -82)"/>
     <use href="#river" transform="translate(14 -68)"/>
     <use href="#river" transform="translate(23 -54)"/>
@@ -15,7 +15,7 @@
     <use href="#river" transform="translate(116 65)"/>
     <use href="#river" transform="translate(129 80)"/>
   </g>
-  <use href="#river" transform="translate(61 3)" stroke="#79a69a" stroke-width="2.5"/>
-  <circle cx="265" cy="77" r="11" fill="#f7f5ec" stroke="#79a69a" stroke-width="1.5"/>
-  <circle cx="265" cy="77" r="4.5" fill="#285c4c"/>
+  <use href="#river" transform="translate(61 3)" stroke="#33565e" stroke-width="2.5"/>
+  <circle cx="265" cy="77" r="11" fill="#f7f5ec" stroke="#33565e" stroke-width="1.5"/>
+  <circle cx="265" cy="77" r="4.5" fill="#4a453c"/>
 </svg>

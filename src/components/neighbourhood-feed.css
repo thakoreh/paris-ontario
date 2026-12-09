@@ -5,13 +5,13 @@
   gap: 12px;
   margin: 0 0 24px;
   padding: 12px 15px;
-  border: 1px solid #d8e2d2;
+  border: 1px solid #d8d0bc;
   border-radius: 10px;
-  background: #edf3e9;
-  color: #294b38;
+  background: #f3eddd;
+  color: #4a453c;
 }
 .coverage-status > svg {
-  color: #4f744b;
+  color: #33565e;
 }
 .coverage-status-attention {
   border-color: #e4d5ad;
@@ -22,17 +22,17 @@
   color: #a36e2c;
 }
 .coverage-status-unknown {
-  border-color: #d9ded7;
-  background: #f4f6f1;
-  color: #43564a;
+  border-color: #d8d0bc;
+  background: #f3eddd;
+  color: #4a453c;
 }
 .coverage-status-unknown > svg {
-  color: #617261;
+  color: #33565e;
 }
 .coverage-status-sample {
-  border-color: #d6ded1;
-  background: #f1f4ed;
-  color: #3f5945;
+  border-color: #d8d0bc;
+  background: #f3eddd;
+  color: #4a453c;
 }
 .coverage-status strong {
   display: block;
@@ -77,23 +77,23 @@
   justify-content: center;
   min-height: 44px;
   padding: 7px 11px;
-  border: 1px solid #c8d8c1;
+  border: 1px solid #d8d0bc;
   border-radius: 7px;
   background: #fff;
-  color: #315c3d;
+  color: #4a453c;
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
 }
 .section-empty-actions a:hover,
 .section-empty-actions button:hover {
-  background: #eaf1e5;
+  background: #f3eddd;
 }
 .map-preview-empty {
   display: grid;
   gap: 8px;
   padding: 12px 0 4px;
-  color: #536456;
+  color: #33565e;
 }
 .map-preview-empty p {
   font-size: 12px;
@@ -101,16 +101,16 @@
 }
 .map-preview-empty strong {
   display: block;
-  color: #304e3a;
+  color: #4a453c;
   font-size: 13px;
 }
 .map-preview-empty a {
   width: fit-content;
   min-height: 44px;
   padding: 8px 10px;
-  border: 1px solid #c8d8c1;
+  border: 1px solid #d8d0bc;
   border-radius: 7px;
-  color: #315c3d;
+  color: #4a453c;
   font-size: 12px;
   font-weight: 600;
 }
@@ -124,10 +124,10 @@
   justify-content: space-between;
   gap: 10px;
   padding-top: 4px;
-  border-top: 1px solid #d8e2d2;
+  border-top: 1px solid #d8d0bc;
 }
 .neighbourhood-invite > span {
-  color: #45604b;
+  color: #4a453c;
   font-size: 12px;
   font-weight: 600;
 }
