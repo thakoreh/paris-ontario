@@ -35,7 +35,10 @@ export async function POST(request: Request) {
       { status: 403 },
     );
   const admin = createServiceClient();
-  if (!admin || !getPushConfig().ready)
+  // Storing a subscription needs no VAPID keys: only senders sign, and
+  // the digest sender runs outside this app. The public key is what
+  // gates the feature, and the client checks it before subscribing.
+  if (!admin || !getPushConfig().publicKey)
     return Response.json(
       { error: "Push service is not configured." },
       { status: 503 },

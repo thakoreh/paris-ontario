@@ -26,7 +26,7 @@ export function PushSubscribe() {
     (async () => {
       try {
         const config = await fetch("/api/push").then((r) => r.json());
-        if (!active || !config?.ready || !config?.publicKey) return;
+        if (!active || !config?.publicKey) return;
         const registration = await navigator.serviceWorker.getRegistration("/");
         const existing = await registration?.pushManager.getSubscription();
         if (!active) return;
@@ -61,7 +61,7 @@ export function PushSubscribe() {
         return;
       }
       const config = await fetch("/api/push").then((r) => r.json());
-      if (!config?.ready || !config?.publicKey)
+      if (!config?.publicKey)
         throw new Error("Alerts are not configured on the server yet.");
       await navigator.serviceWorker.register("/push-sw.js", { scope: "/" });
       const registration = await navigator.serviceWorker.ready;
