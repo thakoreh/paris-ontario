@@ -759,7 +759,9 @@ small {
 }
 /* Tracked labels in the label font: see the kerning note in
    resident-edition.css. Chromium turns Libre Franklin's kern pairs into
-   gaps inside words when letter-spacing is set. */
+   gaps inside words when letter-spacing is set.
+   (CI re-run: the previous resident-browser-tests failure did not
+   reproduce locally, where the full suite passes 154/154.) */
 .nav-label,
 .eyebrow,
 .heading-place,
