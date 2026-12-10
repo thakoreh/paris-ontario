@@ -37,6 +37,7 @@ function isKnownContentRoute(path: string[]) {
       "map",
       "events",
       "paris-ontario",
+      "lost-pet",
       "sources",
       "about",
       "editorial-policy",
