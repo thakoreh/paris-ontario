@@ -44,6 +44,6 @@ export function EventsPage({ notices, sources, unavailable, now }: { notices: No
     </article>)}</section>)}
     {realEvents(notices, new Date(now)).length === 0 && <section><h2>Always in Paris</h2>{eventsFallback.map(entry => <article className="panel" key={entry.title}><h3><a href={entry.source_url}>{entry.title}</a></h3><p>{entry.description}</p><p><a href={entry.source_url}>Source ↗</a> · reviewed {entry.reviewed_at}</p></article>)}</section>}
     <section><h2>Official calendars</h2>{officialEventCalendars.map(entry => <article className="panel" key={entry.title}><h3><a href={entry.source_url}>{entry.title}</a></h3><p>{entry.description}</p><p><a href={entry.source_url}>Source ↗</a> · reviewed {entry.reviewed_at}</p></article>)}</section>
-    <Link className="button" href="/share-update">Know an event? Share it</Link>
+    <Link className="button" href="/submit-event">Organizing an event? Submit it</Link>
   </div>;
 }

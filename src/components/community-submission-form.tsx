@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { categoryLabels } from "@/types";
 import {
   communitySubmissionSchema,
+  composeEventBody,
   reviewChecks,
   submissionAreas,
   submissionCategories,
@@ -326,6 +327,301 @@ export function CommunitySubmissionForm() {
             No account or contact information is needed. The private queue uses
             only the public details you provide. If the queue is unavailable,
             you can preview your update, but nothing can be submitted.
+          </p>
+          <Link href="/editorial-policy">Our editorial policy</Link>
+          <Link href="/privacy">Privacy details</Link>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+type EventDraft = {
+  title: string;
+  date: string;
+  time: string;
+  venue: string;
+  cost: string;
+  details: string;
+  area: string;
+  source_url: string;
+  public_details_only: boolean;
+  website: string;
+};
+const emptyEventDraft: EventDraft = {
+  title: "",
+  date: "",
+  time: "",
+  venue: "",
+  cost: "",
+  details: "",
+  area: "all-paris",
+  source_url: "",
+  public_details_only: false,
+  website: "",
+};
+
+// Organizers are the source for the events that only ever appear on
+// social media. This form feeds the same private editor queue as
+// neighbour updates, with the category fixed to Event and the date,
+// time and venue composed into the body in a fixed shape.
+export function EventSubmissionForm() {
+  const [accepting, setAccepting] = useState<boolean | null>(null);
+  const [draft, setDraft] = useState(emptyEventDraft);
+  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const inFlight = useRef(false);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/community-submissions", { cache: "no-store" })
+      .then(async (response) => {
+        const data = await response.json();
+        if (active) setAccepting(response.ok && data.accepting === true);
+      })
+      .catch(() => {
+        if (active) setAccepting(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+  const field = (name: keyof EventDraft, value: string | boolean) =>
+    setDraft((current) => ({ ...current, [name]: value }));
+  async function submit() {
+    if (inFlight.current || !accepting || sent) return;
+    const parsed = communitySubmissionSchema.safeParse({
+      title: draft.title,
+      body: composeEventBody(draft),
+      category: "event",
+      area: draft.area,
+      source_url: draft.source_url,
+      public_details_only: draft.public_details_only,
+      website: draft.website,
+    });
+    if (!parsed.success) {
+      setError(
+        parsed.error.issues[0]?.message ||
+          "Check the event details and retry.",
+      );
+      return;
+    }
+    inFlight.current = true;
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch("/api/community-submissions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(parsed.data),
+      });
+      const data = await response.json();
+      if (!response.ok || data.status !== "pending")
+        throw Error(
+          data.error ||
+            "We could not confirm receipt. Please wait before retrying.",
+        );
+      setSent(true);
+      setDraft(emptyEventDraft);
+    } catch (e) {
+      setError(
+        e instanceof Error
+          ? e.message
+          : "Unable to send. Your draft is still here; please retry later.",
+      );
+    } finally {
+      inFlight.current = false;
+      setBusy(false);
+    }
+  }
+  if (accepting === null)
+    return (
+      <div className="page-wrap contribution-page">
+        <h1>Submit an event</h1>
+        <p role="status">Checking whether submissions are available…</p>
+        <Link className="button" href="/contact">Contact Paris Pulse</Link>
+      </div>
+    );
+  return (
+    <div className="page-wrap contribution-page">
+      <div className="contribution-heading">
+        <span className="eyebrow">FOR ORGANIZERS · CHECKED BY EDITORS</span>
+        <h1>Submit an event</h1>
+        <p>
+          Running something in Paris that neighbours should know about? A
+          class, a market, a Legion night, a fundraiser. You are the source
+          for your own event: send the facts here and an editor checks them
+          before anything is published.
+        </p>
+      </div>
+      <div className="contribution-layout">
+        <section className="panel contribution-form" aria-label="Submit an event">
+          {sent ? (
+            <div className="submission-receipt" role="status">
+              <CheckCircle2 size={34} />
+              <h2>Thanks. Your event is pending editor review.</h2>
+              <p>
+                It is in the private editor queue. If the facts check out
+                against your source link, it can be published as an event
+                listing. Nothing appears on the site automatically.
+              </p>
+              <Link className="button primary" href="/events">
+                See what is on
+              </Link>
+            </div>
+          ) : (
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                void submit();
+              }}
+            >
+              {accepting === false && (
+                <p role="status">
+                  Event submissions are not open in this environment yet.
+                </p>
+              )}
+              <label>
+                Event name
+                <input
+                  value={draft.title}
+                  onChange={(e) => field("title", e.target.value)}
+                  minLength={8}
+                  maxLength={140}
+                  required
+                  placeholder="A short, factual name"
+                />
+              </label>
+              <div className="two-grid">
+                <label>
+                  Date
+                  <input
+                    type="date"
+                    value={draft.date}
+                    onChange={(e) => field("date", e.target.value)}
+                    required
+                  />
+                </label>
+                <label>
+                  Start time
+                  <input
+                    type="time"
+                    value={draft.time}
+                    onChange={(e) => field("time", e.target.value)}
+                  />
+                </label>
+              </div>
+              <div className="two-grid">
+                <label>
+                  Venue
+                  <input
+                    value={draft.venue}
+                    onChange={(e) => field("venue", e.target.value)}
+                    maxLength={120}
+                    required
+                    placeholder="Hall, church, farm, arena…"
+                  />
+                </label>
+                <label>
+                  Area
+                  <select
+                    value={draft.area}
+                    onChange={(e) => field("area", e.target.value)}
+                  >
+                    {Object.entries(submissionAreas).map(([key, label]) => (
+                      <option key={key} value={key}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <label>
+                Cost (leave blank if free)
+                <input
+                  value={draft.cost}
+                  onChange={(e) => field("cost", e.target.value)}
+                  maxLength={80}
+                  placeholder="$10 at the door, free with a food donation…"
+                />
+              </label>
+              <label>
+                What should neighbours know?
+                <textarea
+                  value={draft.details}
+                  onChange={(e) => field("details", e.target.value)}
+                  minLength={20}
+                  maxLength={1200}
+                  rows={5}
+                  required
+                  placeholder="What happens, who it is for, whether to register or just drop in."
+                />
+              </label>
+              <label>
+                Your event link
+                <input
+                  type="url"
+                  value={draft.source_url}
+                  onChange={(e) => field("source_url", e.target.value)}
+                  maxLength={2048}
+                  required
+                  placeholder="https://…"
+                />
+              </label>
+              <p className="form-help">
+                A public page where the event appears: your site, your
+                organization page, or your event post. Editors check the
+                facts against it.
+              </p>
+              <label className="check-row">
+                <input
+                  type="checkbox"
+                  checked={draft.public_details_only}
+                  onChange={(e) =>
+                    field("public_details_only", e.target.checked)
+                  }
+                  required
+                />
+                These details are public and contain no private information.
+              </label>
+              <input
+                type="text"
+                value={draft.website}
+                onChange={(e) => field("website", e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ display: "none" }}
+              />
+              <div className="action-row">
+                <button
+                  className="button primary"
+                  disabled={busy || accepting !== true}
+                  type="submit"
+                >
+                  {busy ? "Sending…" : "Send for editor review"}
+                  <ArrowRight size={16} />
+                </button>
+              </div>
+            </form>
+          )}
+          {error && (
+            <p role="alert" className="error">
+              {error}
+            </p>
+          )}
+        </section>
+        <aside className="contribution-aside">
+          <ShieldCheck size={25} />
+          <h2>Why a form, not a post?</h2>
+          <ol>
+            <li>Your event page or post is the source</li>
+            <li>An editor checks the date, place and facts</li>
+            <li>Approved events appear in the events listings</li>
+          </ol>
+          <p>
+            No account or contact information is needed. The queue holds
+            only the public details you provide.
           </p>
           <Link href="/editorial-policy">Our editorial policy</Link>
           <Link href="/privacy">Privacy details</Link>

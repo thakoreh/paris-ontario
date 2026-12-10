@@ -67,6 +67,45 @@ export const communitySubmissionSchema = z
   })
   .strict();
 
+export interface EventDetails {
+  date: string; // yyyy-mm-dd from a date input
+  time: string; // hh:mm from a time input, may be empty
+  venue: string;
+  cost: string;
+  details: string;
+}
+
+// Organizer event submissions ride the same intake and review queue as
+// neighbour updates; the event facts are composed into the body in a
+// fixed shape so an editor can verify and publish them as an event.
+export function composeEventBody(input: EventDetails): string {
+  const [year, month, day] = input.date.split("-").map(Number);
+  const when = new Date(year, (month ?? 1) - 1, day ?? 1);
+  const dateText = new Intl.DateTimeFormat("en-CA", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  }).format(when);
+  let timeText = "";
+  if (input.time) {
+    const [hours, minutes] = input.time.split(":").map(Number);
+    const at = new Date(year, (month ?? 1) - 1, day ?? 1, hours ?? 0, minutes ?? 0);
+    timeText = ` at ${new Intl.DateTimeFormat("en-CA", {
+      hour: "numeric",
+      minute: "2-digit",
+    }).format(at)}`;
+  }
+  const cost = input.cost.trim();
+  const parts = [
+    `When: ${dateText}${timeText}.`,
+    `Where: ${input.venue.trim()}.`,
+    ...(cost ? [`Cost: ${cost}.`] : []),
+    input.details.trim(),
+  ];
+  return parts.join(" ");
+}
+
 export const reviewChecks = {
   source_verified: "I opened the original source and checked who published it",
   geography_verified:
