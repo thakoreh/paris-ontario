@@ -46,6 +46,8 @@ const staticRoutes = new Set([
   "/app",
   "/app/area",
   "/share-update",
+  "/submit-event",
+  "/lost-pet",
   "/app/feed",
   "/app/map",
   "/app/saved",
