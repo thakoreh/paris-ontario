@@ -1,0 +1,34 @@
+{
+  "title": "Paris Pulse editorial review: Bethel Road closure extension",
+  "status": "Source-checked; not published",
+  "primary_site": "https://parispulse.ca",
+  "timezone": "America/Toronto",
+  "prepared_date": "2026-12-10",
+  "publishing_notes": [
+    "Editorial review only. This file does not import, deploy, publish, or send notifications.",
+    "Use the December 9 extension notice for the expected end date. The older County schedule and original notice still say December 14. Recheck both County sources before publishing.",
+    "Update the existing Bethel Road record in place where possible. Check the editor by both official URLs, title and road segment, and preserve the existing record ID. Do not publish a second closure for the same segment."
+  ],
+  "notices": [
+    {
+      "editorial_id": "bethel-road-paris-2026-11-02",
+      "surface": "Roads / Today",
+      "title": "Bethel Road closure expected to continue until Dec. 23",
+      "summary": "The County now expects Bethel Road to stay closed for about 436 metres west of Folsetter Drive until Wednesday, Dec. 23. The Folsetter Drive intersection remains accessible. Follow the posted detour when travelling between Bishopsgate Road and Rest Acres Road.",
+      "body": "The County’s Dec. 9 notice extends the existing closure for watermain and sanitary sewer work. The County’s older roadwork schedule still lists Dec. 14. The new date is approximate, and the County gives no reopening hour.",
+      "official_url": "https://www.brant.ca/news-and-notices/posts/road-closure-update-bethel-road-closure-extension/",
+      "original_official_url": "https://www.brant.ca/news-and-notices/posts/temporary-road-closure-notice-bethel-road/",
+      "schedule_url": "https://www.brant.ca/roads-parking-and-public-transit/construction-in-brant/bridge-and-road-construction-and-closures/",
+      "current_conditions_url": "https://www.municipal511.ca/",
+      "source_organization": "County of Brant",
+      "authority": "official",
+      "city": "Paris",
+      "start_date": "2026-11-02",
+      "source_published_date": "2026-12-09",
+      "planned_last_day": "2026-12-23",
+      "suggested_expires_at": "2026-12-24T00:00:00-05:00",
+      "expiration_note": "Review by December 23; the expiry is an editorial cutoff, not a reopening time.",
+      "is_sample": false
+    }
+  ]
+}
