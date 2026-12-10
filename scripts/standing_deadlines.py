@@ -113,6 +113,19 @@ ROWS = _tax_rows() + [
         'deadline_at': '2027-01-11T18:00:00-05:00',
         'official_url': GUIDE_URL,
     },
+    {
+        'slug': 'dog-licence-renewal-2027',
+        'title': 'Dog licence renewal due',
+        'description': (
+            'Every dog in the County of Brant needs a licence, renewed '
+            'each year on or before March 31. The fee is $27 for a spayed '
+            'or neutered dog and $43 otherwise, with a $24 late penalty '
+            'after the deadline. Renewal is online through the County.'
+        ),
+        'category': 'public_notice',
+        'deadline_at': '2027-03-31T23:59:00-04:00',
+        'official_url': 'https://www.brant.ca/dog',
+    },
 ]
 
 
