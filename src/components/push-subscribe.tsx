@@ -6,9 +6,11 @@ import React, { useEffect, useState } from "react";
  * personalizes by device, so the subscription belongs to this browser.
  * Permission is asked only on a tap, never on load, and the same
  * control turns alerts back off. Renders nothing when push is
- * unsupported or the server has no VAPID keys configured.
+ * unsupported or the server has no VAPID keys configured. The server
+ * passes its public key in as a prop, so mounting this control makes
+ * no network calls at all.
  */
-export function PushSubscribe() {
+export function PushSubscribe({ publicKey }: { publicKey: string | null }) {
   const [state, setState] = useState<
     "hidden" | "ready" | "subscribed" | "denied"
   >("hidden");
@@ -21,12 +23,10 @@ export function PushSubscribe() {
       "serviceWorker" in navigator &&
       "PushManager" in window &&
       "Notification" in window;
-    if (!canPush) return;
+    if (!canPush || !publicKey) return;
     let active = true;
     (async () => {
       try {
-        const config = await fetch("/api/push").then((r) => r.json());
-        if (!active || !config?.publicKey) return;
         const registration = await navigator.serviceWorker.getRegistration("/");
         const existing = await registration?.pushManager.getSubscription();
         if (!active) return;
@@ -44,7 +44,7 @@ export function PushSubscribe() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [publicKey]);
 
   async function enable() {
     if (busy) return;
@@ -60,14 +60,13 @@ export function PushSubscribe() {
         );
         return;
       }
-      const config = await fetch("/api/push").then((r) => r.json());
-      if (!config?.publicKey)
+      if (!publicKey)
         throw new Error("Alerts are not configured on the server yet.");
       await navigator.serviceWorker.register("/push-sw.js", { scope: "/" });
       const registration = await navigator.serviceWorker.ready;
       let sub = await registration.pushManager.getSubscription();
       if (!sub) {
-        const key = config.publicKey.replace(/-/g, "+").replace(/_/g, "/");
+        const key = publicKey.replace(/-/g, "+").replace(/_/g, "/");
         const bytes = Uint8Array.from(
           atob(key.padEnd(Math.ceil(key.length / 4) * 4, "=")),
           (c) => c.charCodeAt(0),

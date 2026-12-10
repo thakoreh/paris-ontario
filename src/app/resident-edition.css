@@ -244,13 +244,46 @@
 }
 @media (max-width: 640px) {
   .resident-edition .status-strip {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
   .resident-edition .status-lane {
     border-right: 0;
     margin-right: 0;
-    padding-right: 10px;
+    padding: 10px 0 12px;
+    border-bottom: 1px solid var(--line);
   }
+  .resident-edition .status-lane:last-child {
+    border-bottom: 0;
+  }
+}
+/* Tracked-out labels in the label font must not use the font's kerning:
+   Chromium misapplies Libre Franklin's shaping (kern and contextual alternates) as extra space once
+   letter-spacing is set, which tears gaps inside words (WEAT HER,
+   PUBLIS HED) at label sizes. Kerning is invisible on tracked uppercase
+   labels, so it is switched off for them. The !important is load-bearing:
+   the labels' own rules set the font shorthand, which resets kerning and
+   feature settings, and several of those rules outrank this one. */
+.resident-edition :is(
+  .edition-wordmark small,
+  .edition-line,
+  .primary-navigation a,
+  .section-kicker,
+  .brief-dateline,
+  .push-subscribe-label,
+  .status-label,
+  .brief-stories > h2,
+  .section-heading h2,
+  .brief-rail h2,
+  .card-eyebrow,
+  .near-flag,
+  .card-source,
+  .source-attribution,
+  .colophon,
+  .mobile-nav a,
+  .dateline
+) {
+  font-kerning: none !important;
+  font-feature-settings: "kern" 0, "liga" 0, "calt" 0 !important;
 }
 .resident-edition .brief-refresh {
   background: var(--edition-wash);

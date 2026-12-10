@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { buildDigestNotification } from "@/lib/push";
-// @ts-expect-error plain node script without type declarations
 import { buildDigest, digestTag, isDeadStatus } from "../scripts/push_notify.mjs";
 
 const items = [

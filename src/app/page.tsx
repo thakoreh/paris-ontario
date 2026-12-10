@@ -1,5 +1,6 @@
 import { RoadSchedule } from "@/components/road-report";
 import { loadRoadworks } from "@/lib/load-roadworks";
+import { getPushConfig } from "@/lib/push";
 import { TodayPage } from "@/components/today-page";
 import { publicData } from "@/lib/repository";
 import { publicRouteMetadata } from "@/lib/seo";
@@ -23,6 +24,7 @@ export default async function HomePage() {
       unavailable={!!data.error}
       now={now}
       hasRoadProjects={Boolean(roads?.projects.length)}
+      pushPublicKey={getPushConfig().publicKey || null}
       roadSchedule={<RoadSchedule report={roads} compact />}
     />
   );

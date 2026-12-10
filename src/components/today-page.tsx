@@ -31,6 +31,7 @@ export function TodayPage({
   now = new Date(),
   roadSchedule,
   hasRoadProjects = false,
+  pushPublicKey = null,
 }: {
   notices: Notice[];
   deadlines: Deadline[];
@@ -39,6 +40,7 @@ export function TodayPage({
   now?: Date;
   roadSchedule?: React.ReactNode;
   hasRoadProjects?: boolean;
+  pushPublicKey?: string | null;
 }) {
   const p = usePersonal();
   const [limit, setLimit] = useState(6);
@@ -151,7 +153,7 @@ export function TodayPage({
           ))}
         </section>
       ) : null}
-      <PushSubscribe />
+      <PushSubscribe publicKey={pushPublicKey} />
       <SiteSearch notices={feedNotices} />
       <nav className="essentials-strip" aria-label="Today essentials">
         {essentials.map((tile, i) => {
