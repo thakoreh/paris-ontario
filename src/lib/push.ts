@@ -47,6 +47,40 @@ export function buildNoticeNotification(notice: {
   };
 }
 
+export type DigestItem = { title: string; url: string };
+
+/**
+ * One digest notification per deploy, however many items the run
+ * published: a single item reads like its own notice push, several
+ * collapse into a count with the first titles named, landing on the
+ * home page where the briefing leads with them.
+ */
+export function buildDigestNotification(
+  items: DigestItem[],
+  tag: string,
+): NoticeNotification {
+  if (!items.length) throw new Error("A digest needs at least one item.");
+  if (items.length === 1) {
+    return {
+      title: `Paris Pulse: ${items[0].title}`.slice(0, 120),
+      body: items[0].title.slice(0, 250),
+      url: items[0].url,
+      tag,
+    };
+  }
+  const named = items.slice(0, 2).map((item) => item.title);
+  const rest = items.length - named.length;
+  return {
+    title: `${items.length} new updates for Paris`.slice(0, 120),
+    body: (rest > 0
+      ? `${named.join(". ")}. Plus ${rest} more.`
+      : `${named.join(". ")}.`
+    ).slice(0, 250),
+    url: "/",
+    tag,
+  };
+}
+
 export function buildTestNotification(): NoticeNotification {
   return {
     title: "Paris Pulse push test",

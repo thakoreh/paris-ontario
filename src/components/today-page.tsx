@@ -18,6 +18,7 @@ import { isStatusNotice, statusLanes } from "@/lib/status";
 import { usePersonal } from "./provider";
 import { NoticeCard, DeadlineCard } from "./cards";
 import { BriefingRefresh } from "./briefing-refresh";
+import { PushSubscribe } from "./push-subscribe";
 import { SiteSearch } from "./site-search";
 
 const icons = [Construction, CalendarDays, Waves, CloudSun];
@@ -150,6 +151,7 @@ export function TodayPage({
           ))}
         </section>
       ) : null}
+      <PushSubscribe />
       <SiteSearch notices={feedNotices} />
       <nav className="essentials-strip" aria-label="Today essentials">
         {essentials.map((tile, i) => {

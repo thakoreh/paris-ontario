@@ -3,7 +3,7 @@ function localNotificationUrl(value) {
   try {
     const url = new URL(value || "/today", self.location.origin);
     if (url.origin === self.location.origin &&
-        (url.pathname.startsWith("/notice/") || ["/today", "/notifications"].includes(url.pathname))) return url.href;
+        (url.pathname.startsWith("/notice/") || url.pathname.startsWith("/deadline/") || ["/", "/today", "/notifications"].includes(url.pathname))) return url.href;
   } catch { /* Invalid payloads open the public feed. */ }
   return self.location.origin + "/today";
 }

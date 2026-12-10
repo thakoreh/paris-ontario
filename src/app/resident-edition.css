@@ -175,6 +175,32 @@
   color: var(--ink-soft) !important;
   max-width: 68ch !important;
 }
+.resident-edition .push-subscribe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin: 0 0 14px;
+  font-size: 13px;
+}
+.resident-edition .push-subscribe-label {
+  font: 600 11px/1.2 var(--edition-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.resident-edition .push-subscribe-state { color: var(--ink-soft); }
+.resident-edition .push-subscribe-button {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--river);
+  color: var(--river);
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+.resident-edition .push-subscribe-button:disabled { opacity: 0.55; cursor: default; }
+.resident-edition .push-subscribe-message { color: var(--ink-soft); flex-basis: 100%; }
 .resident-edition .status-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
