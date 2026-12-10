@@ -51,8 +51,11 @@ test("the home search is before the briefing and keeps results on Paris Pulse", 
   await page.goto("/");
   const search = page.getByRole("searchbox", { name: "Search Paris Pulse" });
   const searchPosition = (await search.boundingBox())?.y ?? Infinity;
+  // The Morning Edition renamed the home briefing heading; the
+  // stories section is "Town briefing" without a home set and "Near
+  // your home" with one, and the search sits above both.
   const sectionPosition =
-    (await page.getByRole("heading", { name: "Local notices" }).boundingBox())
+    (await page.getByRole("heading", { name: /Near your home|Town briefing/ }).boundingBox())
       ?.y ?? -1;
   expect(searchPosition).toBeLessThan(sectionPosition);
   await search.fill("garbage");

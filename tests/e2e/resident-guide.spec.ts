@@ -5,7 +5,7 @@ test("resident services search and category filters work", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Services", exact: true }),
   ).toBeVisible({ timeout: 10000 });
-  await expect(page.locator(".service-rows").first().locator(".service-row")).toHaveCount(8);
+  await expect(page.locator(".service-rows").first().locator(".service-row")).toHaveCount(15);
   await page.getByLabel("Search services").fill("trash");
   await expect(page.locator(".service-rows").first().locator(".service-row")).toHaveCount(1);
   await expect(
@@ -16,7 +16,7 @@ test("resident services search and category filters work", async ({ page }) => {
     page.getByRole("status").filter({ hasText: "No services match those filters." }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Clear filters" }).click();
-  await expect(page.locator(".service-rows").first().locator(".service-row")).toHaveCount(8);
+  await expect(page.locator(".service-rows").first().locator(".service-row")).toHaveCount(15);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     "https://parispulse.ca/services",
