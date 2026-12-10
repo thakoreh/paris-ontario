@@ -21,7 +21,7 @@ import {
 } from "@/components/account";
 import { AlertsPage } from "@/components/alerts-page";
 import { MyArea } from "@/components/my-area";
-import { CommunitySubmissionForm, SubmissionReviewQueue } from "@/components/community-submission-form";
+import { CommunitySubmissionForm, EventSubmissionForm, SubmissionReviewQueue } from "@/components/community-submission-form";
 import { Admin } from "@/components/admin";
 import { ParisOntarioResourceHub } from "@/components/resource-hub";
 export const dynamic = "force-dynamic";
@@ -71,6 +71,7 @@ export async function generateMetadata({
     "reset-password",
     "onboarding",
     "share-update",
+    "submit-event",
   ].includes(path[0]);
   if (route === "_not-found") return privateRouteMetadata("Update not found");
   if (privateRoute) return privateRouteMetadata("Your Paris Pulse");
@@ -180,6 +181,7 @@ export default async function Page({
   if (["login", "forgot-password", "reset-password"].includes(route))
     return <AuthForm mode={route} />;
   if (route === "share-update") return <CommunitySubmissionForm />;
+  if (route === "submit-event") return <EventSubmissionForm />;
   if (route === "admin/submissions") return <SubmissionReviewQueue />;
   if (route === "_not-found")
     return (
