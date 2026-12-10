@@ -226,8 +226,13 @@ export function BrowserNotifications({ embedded = false }: { embedded?: boolean 
             {!personal.profile && (
               <p>
                 Notifications were tied to accounts, and Paris Pulse no longer
-                uses accounts. Device notifications are a later step. Your
-                places and preferences stay in this browser in the meantime.
+                uses accounts. Alerts now belong to the device: use the
+                alert control under the status strip on the{" "}
+                <Link className="text-link" href="/">
+                  home page
+                </Link>{" "}
+                to turn them on for this browser. Your places and preferences
+                stay in this browser in the meantime.
               </p>
             )}
             {!hasPlace && (
