@@ -14,6 +14,7 @@ import { rankMatches, relevantDeadline, scoreNotice } from "@/lib/relevance";
 import { changedSinceVisit } from "@/lib/resident-experience";
 import { contentFreshness, formatSourceCheck } from "@/lib/site";
 import { isPublicNotice } from "@/lib/public-content";
+import { isStatusNotice, statusLanes } from "@/lib/status";
 import { usePersonal } from "./provider";
 import { NoticeCard, DeadlineCard } from "./cards";
 import { BriefingRefresh } from "./briefing-refresh";
@@ -43,8 +44,11 @@ export function TodayPage({
   const places = p.areaScope === "nearby" ? p.locations : [];
   const nearby = places.length > 0;
   const sourceById = new Map(sources.map((source) => [source.id, source]));
+  const publicNow = notices.filter((notice) => isPublicNotice(notice, now));
+  const lanes = statusLanes(publicNow);
+  const feedNotices = publicNow.filter((notice) => !isStatusNotice(notice));
   const matches = rankMatches(
-    notices.flatMap((notice) => {
+    feedNotices.flatMap((notice) => {
       if (!isPublicNotice(notice, now) || p.dismissed.includes(notice.id))
         return [];
       const match = scoreNotice(notice, places, p.preferences, now, deadlines);
@@ -122,7 +126,31 @@ export function TodayPage({
         </div>
         <BriefingRefresh />
       </header>
-      <SiteSearch notices={notices} />
+      {lanes.length > 0 ? (
+        <section className="status-strip" aria-label="Paris status">
+          {lanes.map((lane) => (
+            <div className="status-lane" key={lane.key}>
+              <p className={lane.alert ? "status-label alert" : "status-label"}>
+                {lane.label}
+              </p>
+              <p className="status-text">{lane.text}</p>
+              <p className="status-checked">
+                Checked{" "}
+                {new Intl.DateTimeFormat("en-CA", {
+                  timeZone: "America/Toronto",
+                  month: "short",
+                  day: "numeric",
+                  hour: "numeric",
+                  minute: "2-digit",
+                }).format(new Date(lane.checkedAt))}
+                {" · "}
+                <a href={lane.href}>Official source</a>
+              </p>
+            </div>
+          ))}
+        </section>
+      ) : null}
+      <SiteSearch notices={feedNotices} />
       <nav className="essentials-strip" aria-label="Today essentials">
         {essentials.map((tile, i) => {
           const Icon = icons[i];
