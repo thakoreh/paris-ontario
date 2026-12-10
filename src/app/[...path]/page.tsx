@@ -9,7 +9,7 @@ import {
 } from "@/lib/repository";
 import { privateRouteMetadata, publicRouteMetadata } from "@/lib/seo";
 import { Feed } from "@/components/feed";
-import { StormPage, SourcesPage, AboutPage } from "@/components/public-pages";
+import { StormPage, SourcesPage, AboutPage, LostPetGuide } from "@/components/public-pages";
 import { TrustPage } from "@/components/trust-pages";
 import { NoticeDetail, DeadlinesPage } from "@/components/detail";
 import {
@@ -121,6 +121,11 @@ export async function generateMetadata({
         title: "Paris, Ontario resource guide",
         description:
           "Source-linked guides for parks, getting around, family activities and essential services in Paris, Ontario.",
+      },
+      "lost-pet": {
+        title: "Lost or found a pet in Paris, Ontario",
+        description:
+          "The step-by-step for a lost or found pet in Paris and the County of Brant: Hillside Kennels, the Brant County SPCA, and where neighbours post sightings.",
       },
       map: {
         title: "Local notice map",
@@ -234,6 +239,7 @@ export default async function Page({
   }
 
   if (route === "paris-ontario") return <ParisOntarioResourceHub />;
+  if (route === "lost-pet") return <LostPetGuide />;
   if (path[0] === "notice" && path.length === 2) {
     const notice = await noticeBySlug(path[1]);
     const archived = notice ? null : await noticeBySlugArchived(path[1]);
