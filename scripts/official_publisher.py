@@ -56,6 +56,59 @@ END_DATE = re.compile(
     r' \d{1,2})(?:, (\d{4}))?', re.I)
 
 
+ADDRESS = re.compile(
+    r"\b\d{1,5}\s+(?:[A-Z][A-Za-z'’.\-]+\s+){1,4}"
+    r"(?:Street|St\.?|Road|Rd\.?|Avenue|Ave\.?|Drive|Dr\.?|Court|Ct\.?|"
+    r"Crescent|Lane|Way|Boulevard|Blvd\.?|Highway|Line)\b")
+# Generous County of Brant bounding box (lat min, lat max, lon min, lon max).
+# A geocode outside it is a wrong match, never a location.
+BRANT_BOX = (42.95, 43.45, -80.75, -79.95)
+PHOTON_API = 'https://photon.komoot.io/api/'
+
+
+def extract_address(text):
+    """The first civic address stated in the source text, or None."""
+    match = ADDRESS.search(text or '')
+    return clean(match.group(0)) if match else None
+
+
+def fetch_geocode(url):
+    """Fetch from the Photon geocoding API only. Deliberately separate
+    from the editorial fetch: the source allowlist governs content, and
+    this call carries no content, only an address the source stated."""
+    if not url.startswith(PHOTON_API):
+        raise ValueError('Geocode URL outside the Photon API')
+    req = urllib.request.Request(
+        url, headers={'User-Agent': 'ParisPulseEditorial/1.0 (+https://parispulse.ca)'})
+    with urllib.request.urlopen(req, timeout=12) as response:
+        return response.read().decode('utf-8', 'replace')
+
+
+def geocode(address, fetch_page=fetch_geocode):
+    """Resolve a stated address to coordinates inside the County of
+    Brant via Photon (OpenStreetMap data, no key). Any failure, no
+    match, or an out-of-area match returns None: geocoding decorates a
+    row, it never blocks or breaks publication."""
+    query = urllib.parse.quote(f'{address}, Paris, Ontario, Canada')
+    try:
+        data = json.loads(fetch_page(f'{PHOTON_API}?q={query}&limit=3&lang=en'))
+    except Exception:
+        return None
+    for feature in data.get('features') or []:
+        props = feature.get('properties') or {}
+        if props.get('country') not in (None, 'Canada'):
+            continue
+        if props.get('state') not in (None, 'Ontario'):
+            continue
+        coords = (feature.get('geometry') or {}).get('coordinates') or []
+        if len(coords) != 2:
+            continue
+        lon, lat = coords
+        if BRANT_BOX[0] <= lat <= BRANT_BOX[1] and BRANT_BOX[2] <= lon <= BRANT_BOX[3]:
+            return round(float(lat), 6), round(float(lon), 6)
+    return None
+
+
 def stated_end_date(body, published):
     """The item's own end or deadline date when the source states one near an
     end word (``until December 17, 2026``, ``applications close on December
@@ -403,7 +456,8 @@ class ArticleBodyParser(HTMLParser):
         return body, paragraphs
 
 
-def review(url, independent_fetch, now, expected_title=None, max_age_days=None):
+def review(url, independent_fetch, now, expected_title=None, max_age_days=None,
+           geocoder=geocode):
     if not allowed(url): raise ValueError('Source URL outside fixed allowlist')
     result = independent_fetch(url)
     page, final = result if isinstance(result, tuple) else (result, url)
@@ -456,9 +510,16 @@ def review(url, independent_fetch, now, expected_title=None, max_age_days=None):
         'official_url': canonical, 'published_at': now.isoformat(), 'retrieved_at': now.isoformat(),
         'verified_at': now.isoformat(), 'expires_at': expires_at.isoformat(),
         'latitude': None, 'longitude': None, 'affected_area_text': 'Paris, Ontario',
+        # Filled below when the source states a civic address.
         'city': 'Paris', 'tags_json': ['county-source', 'automated-source-excerpt'],
         'verification_status': 'verified', 'confidence_score': 0.9, 'is_sample': False,
     }
+    address = extract_address(title + ' ' + body)
+    if address:
+        point = geocoder(address)
+        if point:
+            row['latitude'], row['longitude'] = point
+            row['tags_json'] = [*row['tags_json'], 'geocoded']
 
     if decision.action == 'hold':
         messages = {
