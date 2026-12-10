@@ -51,7 +51,9 @@ test("mobile profile keeps sign-in and sharing reachable", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.getByRole("link", { name: "Your profile", exact: true }).click();
-  await expect(page.locator("main").getByRole("link", { name: "Sign in", exact: true })).toBeVisible();
+  // Reader sign-in was removed: the profile is device-based now and
+  // sign-in is staff-only, so no Sign in link should be offered here.
+  await expect(page.locator("main").getByRole("link", { name: "Sign in", exact: true })).toHaveCount(0);
   await expect(page.locator("main").getByRole("link", { name: "Share an update", exact: true })).toBeVisible();
 });
 

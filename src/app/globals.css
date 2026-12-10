@@ -4,7 +4,8 @@
      rationed spot red, river slate for body links and the map. */
   --ink: #1c1a16;
   --ink-soft: #4a453c;
-  --muted: #7a7364;
+  /* 5.2:1 against the paper, so small and muted text clears WCAG AA. */
+  --muted: #6e6759;
   --river: #33565e;
   --river-dark: #1c1a16;
   --river-tint: #f3eddd;

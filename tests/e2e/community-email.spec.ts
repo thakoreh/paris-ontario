@@ -78,7 +78,12 @@ test("notice corrections stay honestly unavailable with the legacy public email 
   await expect(correction).toBeVisible();
   await expect(correction).toContainText("Correction requests are currently unavailable");
   await expect(correction.locator("input, textarea, button, a")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Open original source", exact: true })).toBeVisible();
+  // The Morning Edition removed the "Open original source" call to
+  // action; the source stays reachable through the quiet attribution
+  // line under the notice, which links to the official page.
+  await expect(
+    page.locator(".source-attribution a[target=\"_blank\"]"),
+  ).toBeVisible();
   await expectNoPublicRecipient(page);
   await expectNoHorizontalOverflow(page);
   await page.screenshot({ path: testInfo.outputPath("neighbourhood-correction-unavailable.png"), fullPage: true });
