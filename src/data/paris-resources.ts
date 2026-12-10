@@ -5,7 +5,7 @@ export type ParisResourceSource = {
 };
 
 export type ParisResource = {
-  id: "outdoors" | "getting-around" | "family-recreation" | "settling-in" | "garbage-recycling";
+  id: "outdoors" | "getting-around" | "family-recreation" | "settling-in" | "garbage-recycling" | "lost-pets";
   title: string;
   summary: string;
   task: string;
@@ -133,6 +133,27 @@ export const parisResources: ParisResource[] = [
         label: "Large household item pickup eligibility",
         organization: "County of Brant",
         url: "https://www.brant.ca/garbage-and-recycling/garbage-and-recycling-in-brant/large-household-items-pickup",
+      },
+    ],
+  },
+  {
+    id: "lost-pets",
+    title: "Lost or found a pet",
+    task: "Work the short official route: kennel, SPCA, then neighbours.",
+    summary:
+      "A picked-up animal in the County goes to Hillside Kennels, the County's animal services contractor (1-888-469-3247). File a lost or found report with the Brant County SPCA (519-756-6620), which posts found pets, and put the sighting in the Paris Facebook groups, where same-hour sightings happen. The full step-by-step is on the lost pet guide page.",
+    keywords: "lost found pet dog cat stray animal kennels spca missing",
+    reviewedAt: "2026-12-09",
+    sources: [
+      {
+        label: "County of Brant lost pets and stray animals",
+        organization: "County of Brant",
+        url: "https://www.brant.ca/bylaws-and-animal-services/lost-pets-and-stray-animals/",
+      },
+      {
+        label: "Brant County SPCA lost and found",
+        organization: "Brant County SPCA",
+        url: "https://www.brantcountyspca.com/lost-and-found-new/",
       },
     ],
   },

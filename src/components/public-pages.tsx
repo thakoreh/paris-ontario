@@ -180,6 +180,85 @@ export function SourcesPage({ sources, demo = false }: { sources: Source[]; demo
     </div>
   );
 }
+export function LostPetGuide() {
+  return (
+    <div className="page-wrap prose">
+      <span className="eyebrow">LOST &amp; FOUND · PARIS AND BRANT</span>
+      <h1>Lost a pet, or found one?</h1>
+      <p>
+        Do these in order. In Paris, the fastest sightings still move
+        through neighbours, but the official pickup route is short, and it
+        is the one that gets an animal home from a kennel.
+      </p>
+      <h2>If your pet is lost</h2>
+      <ol>
+        <li>
+          <strong>Call Hillside Kennels first.</strong> They hold the
+          County of Brant animal services contract, so a picked-up animal
+          goes to them: 1-888-469-3247 or 519-536-4131. Have a description
+          of your pet ready, plus the dog tag number and microchip number
+          if there is one.
+        </li>
+        <li>
+          <strong>Call the Brant County SPCA</strong> at 519-756-6620 and
+          file a lost report. You can also email a report with a photo to
+          contact@brantcountyspca.com, and check their found pets listings
+          while you search.
+        </li>
+        <li>
+          <strong>Post where Paris actually looks:</strong> the Paris
+          Facebook groups (Paris Ontario Canada and Paris Community and
+          Bulletin Board). One clear photo, the nearest intersection, and
+          the time the animal was last seen. That is where same-hour
+          sightings happen.
+        </li>
+        <li>
+          <strong>To bring your pet home from animal control</strong> you
+          arrange pickup with the shelter, and pay the impound and
+          boarding fees, any veterinary costs, and a licence fee if the
+          pet is not registered. Bring photo ID, proof of ownership, and a
+          leash or carrier.
+        </li>
+      </ol>
+      <h2>If you found an animal</h2>
+      <ol>
+        <li>
+          <strong>Report it to the County.</strong> A stray dog, or a sick
+          or injured animal in the County of Brant, goes to the County
+          Bylaw Enforcement Division through the County&apos;s lost pets
+          page.
+        </li>
+        <li>
+          <strong>File a found report with the SPCA</strong> at
+          519-756-6620 or contact@brantcountyspca.com, with a photo if you
+          can. Their lost and found listings are how owners check.
+        </li>
+        <li>
+          <strong>Post the sighting in the Paris groups</strong> with the
+          intersection and time, and hold back one identifying detail so
+          the owner can prove the animal is theirs.
+        </li>
+      </ol>
+      <p>
+        Paris Pulse does not run a lost-pet listings board: listings go
+        stale in hours, and a stale board is worse than none. The kennel,
+        the SPCA and the groups above are the live channels.
+      </p>
+      <p>
+        Sources:{" "}
+        <Link href="https://www.brant.ca/bylaws-and-animal-services/lost-pets-and-stray-animals/">
+          County of Brant, Lost Pets and Stray Animals
+        </Link>{" "}
+        and{" "}
+        <Link href="https://www.brantcountyspca.com/lost-and-found-new/">
+          Brant County SPCA, Lost and Found
+        </Link>
+        , checked December 9, 2026.
+      </p>
+    </div>
+  );
+}
+
 export function AboutPage({ privacy = false }: { privacy?: boolean }) {
   return (
     <div className="page-wrap prose">
