@@ -67,7 +67,7 @@ export const residentServices: ResidentService[] = [
     title: "Property tax payments",
     category: "Home & property",
     description:
-      "Check official due dates, payment methods and pre-authorized payment options. Use your own tax bill to confirm the amount owed.",
+      "County property tax is due in four instalments a year (in 2026: February 27, April 30, July 31 and September 29). Penalty and interest of 1.25 percent monthly apply to unpaid balances. The Dates Box on the front page carries the upcoming instalment. Use your own tax bill to confirm the amount owed.",
     action: "Check tax payment options",
     organization: "County of Brant",
     url: "https://www.brant.ca/property-taxes/paying-your-tax-bill/",
@@ -99,6 +99,95 @@ export const residentServices: ResidentService[] = [
     checkedAt: "2026-09-15",
     keywords:
       "newcomer moving moved settle licence license health card OHIP address",
+  },
+  {
+    id: "willett",
+    title: "Willett Urgent Care Centre",
+    category: "Health & support",
+    description:
+      "Paris's walk-in urgent care at 238 Grand River Street North, for non-emergency illness and injury. Open Monday to Friday 9:00 am to 9:00 pm and weekends 10:00 am to 6:00 pm. Registration may close early when the centre reaches capacity, so check the live wait time on the hospital page before you go. It is not an emergency department; for an emergency call 911 or go to Brantford General Hospital.",
+    action: "Check hours and the live wait time",
+    organization: "Brant Community Healthcare System",
+    url: "https://www.bchsys.org/care-services/urgent-care-centre/",
+    checkedAt: "2026-12-09",
+    keywords:
+      "urgent care clinic walk-in doctor sick injury hospital willett wait time",
+  },
+  {
+    id: "waste-holidays",
+    title: "Waste: holiday shifts, yard waste & tree collection",
+    category: "Home & property",
+    description:
+      "Collection runs on every holiday except Christmas Day and New Year's Day; in those two weeks, pickup shifts one day later than your usual day. Yard waste is collected curbside in urban areas in scheduled weeks, in paper bags, set out by 7:00 am. Christmas trees are collected on your regular day during the weeks of January 4 to 8 and January 11 to 15, 2027. From 2027, yard waste collections drop from nine weeks to six.",
+    action: "See collection rules and schedules",
+    organization: "County of Brant",
+    url: "https://www.brant.ca/garbage-and-recycling/garbage-and-recycling-in-brant/",
+    checkedAt: "2026-12-09",
+    keywords:
+      "garbage holiday shift christmas new year yard waste leaves tree collection pickup missed",
+  },
+  {
+    id: "hazardous-waste",
+    title: "Household hazardous waste days",
+    category: "Home & property",
+    description:
+      "Paint, oil, solvents, batteries and chemicals go to the household hazardous waste events in Brantford, held on eight Saturdays a year; drop-off is free for County residents. The County posts the year's dates on its hazardous waste page; the 2027 dates had not been posted yet when this card was checked in December 2026.",
+    action: "See hazardous waste dates",
+    organization: "County of Brant",
+    url: "https://www.brant.ca/garbage-and-recycling/garbage-and-recycling-in-brant/hazardous-waste/",
+    checkedAt: "2026-12-09",
+    keywords:
+      "hazardous waste paint oil chemicals batteries disposal drop off",
+  },
+  {
+    id: "transfer-station",
+    title: "Paris Transfer Station",
+    category: "Home & property",
+    description:
+      "The Paris Transfer Station on Railway Street takes household waste, recycling and bulky items that do not fit curbside collection. One caution: the County page lists two different Saturday closing times (4:00 pm in one list, 3:00 pm for winter in another, and a County news post supports the winter figure), so check the page or call ahead before a Saturday trip.",
+    action: "Check transfer station hours",
+    organization: "County of Brant",
+    url: "https://www.brant.ca/garbage-and-recycling/",
+    checkedAt: "2026-12-09",
+    keywords:
+      "transfer station dump landfill railway street bulky waste drop off hours",
+  },
+  {
+    id: "rebates",
+    title: "Rebates & home flooding programs",
+    category: "Home & property",
+    description:
+      "Money back from the County: a $50 rebate when you replace an old toilet with a low-flow model, a $100 rebate on an efficient clothes washer, and the Basement Flooding Prevention Assistance Program, which contributes up to $5,000 toward work that keeps storm water out of your basement. Each program has its own form and proof requirements on the County water pages.",
+    action: "See the rebate programs",
+    organization: "County of Brant",
+    url: "https://www.brant.ca/water-wastewater-and-stormwater/",
+    checkedAt: "2026-12-09",
+    keywords:
+      "rebate toilet washer basement flooding prevention money back grant program",
+  },
+  {
+    id: "well-water",
+    title: "Free well water testing",
+    category: "Health & support",
+    description:
+      "Households on a private well can have their water tested free through public health. Pick up sample bottles in Paris at the County Customer Service Office, 66 Grand River Street North; filled bottles are dropped off in Brantford. Test after spring runoff, heavy rain, or any change in taste, colour or smell.",
+    action: "See how well testing works",
+    organization: "Grand Erie Public Health",
+    url: "https://geph.ca/",
+    checkedAt: "2026-12-09",
+    keywords: "well water testing drinking water bacteria sample bottle rural",
+  },
+  {
+    id: "dog-licence",
+    title: "Dog licence renewal",
+    category: "Home & property",
+    description:
+      "Every dog in the County needs a licence, renewed each year on or before March 31. The fee is $27 for a spayed or neutered dog and $43 otherwise, with a $24 late penalty after the deadline. Renewal is online through the County. The renewal date is also in the front page Dates Box.",
+    action: "Renew a dog licence",
+    organization: "County of Brant",
+    url: "https://www.brant.ca/dog",
+    checkedAt: "2026-12-09",
+    keywords: "dog licence license pet renewal tag animal",
   },
   {
     id: "health",
