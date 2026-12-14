@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
-test('address selection previews real coordinates and requires pin confirmation', async ({page}) => {
- // Photon is an external service. Set PLAYWRIGHT_MOCK_PHOTON=1 when it is
- // unreachable so the UI flow is still exercised against a labelled fixture.
- if (process.env.PLAYWRIGHT_MOCK_PHOTON === '1') {
+test('address selection previews the suggested coordinates and requires pin confirmation', async ({page}) => {
+ // Keep CI independent of the external geocoder. Opt into a live query
+ // using this public street only when explicitly verifying provider access.
+ if (process.env.PLAYWRIGHT_LIVE_PHOTON !== '1') {
   await page.route('**/api/address?q=*', (route) => route.fulfill({
    status: 200,
    contentType: 'application/json',
@@ -27,5 +27,5 @@ test('address selection previews real coordinates and requires pin confirmation'
  await expect(page.getByLabel('Longitude',{exact:true})).toHaveValue(String(suggestions[0].longitude));
  await expect(page.getByRole('region',{name:'Choose a location on the map'}).locator('.leaflet-overlay-pane path.leaflet-interactive')).toHaveCount(1);
  await expect(page.getByRole('checkbox',{name:'I’ve checked this map location.'})).not.toBeChecked();
- await expect(page.getByText('Typed searches are sent to Photon')).toBeVisible();
+ await expect(page.getByText('Typed searches are sent through Paris Pulse to Photon', { exact: false })).toBeVisible();
 });
