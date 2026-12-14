@@ -100,6 +100,7 @@
 
 /* Home line (area context) under the nameplate */
 .resident-edition .area-context {
+  width: min(calc(100% - 2 * var(--edition-gutter)), var(--edition-width));
   max-width: var(--edition-width);
   margin-inline: auto;
   padding-block: 8px;
@@ -241,19 +242,47 @@
 }
 .resident-edition .status-checked a {
   color: var(--river);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (min-width: 641px) and (max-width: 860px) {
+  .resident-edition .status-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .resident-edition .status-lane:nth-child(even) {
+    border-right: 0;
+    margin-right: 0;
+    padding-right: 0;
+  }
+  .resident-edition .status-lane:nth-child(-n+2) {
+    border-bottom: 1px solid var(--line);
+  }
+  .resident-edition .status-strip:not(:has(.status-lane:nth-child(3))) .status-lane {
+    border-bottom: 0;
+  }
+  .resident-edition .status-lane:only-child {
+    grid-column: 1 / -1;
+  }
 }
 @media (max-width: 640px) {
   .resident-edition .status-strip {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .resident-edition .status-lane {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    column-gap: 10px;
     border-right: 0;
     margin-right: 0;
-    padding: 10px 0 12px;
+    padding: 10px 0;
     border-bottom: 1px solid var(--line);
   }
   .resident-edition .status-lane:last-child {
     border-bottom: 0;
+  }
+  .resident-edition .status-label {
+    grid-row: span 2;
+    margin-top: 3px;
   }
 }
 /* Tracked-out labels in the label font must not use the font's kerning:

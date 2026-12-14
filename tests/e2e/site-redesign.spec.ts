@@ -48,8 +48,15 @@ test("the resident edition stays readable across public, account and trust pages
 test("the home search is before the briefing and keeps results on Paris Pulse", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
   await page.goto("/");
   const search = page.getByRole("searchbox", { name: "Search Paris Pulse" });
+  const navigation = page.getByRole("navigation", { name: "Mobile navigation" });
+  await expect(search).toBeInViewport({ ratio: 1 });
+  const searchBottom = (await search.boundingBox())!.y +
+    (await search.boundingBox())!.height;
+  const navigationBounds = await navigation.boundingBox();
+  if (navigationBounds) expect(searchBottom).toBeLessThan(navigationBounds.y);
   const searchPosition = (await search.boundingBox())?.y ?? Infinity;
   // The Morning Edition renamed the home briefing heading; the
   // stories section is "Town briefing" without a home set and "Near

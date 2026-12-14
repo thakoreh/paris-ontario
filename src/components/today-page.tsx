@@ -9,7 +9,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import type { Deadline, Match, Notice, Source } from "@/types";
-import { essentials, quickTasks, todayContent } from "@/lib/today";
+import { essentials, formatBriefingDate, quickTasks, todayContent } from "@/lib/today";
 import { rankMatches, relevantDeadline, scoreNotice } from "@/lib/relevance";
 import { changedSinceVisit } from "@/lib/resident-experience";
 import { contentFreshness, formatSourceCheck } from "@/lib/site";
@@ -73,26 +73,13 @@ export function TodayPage({
   const stories = matches.filter((m) => !weekendIds.has(m.notice.id));
   const townHall = stories.filter((m) => m.notice.category === "planning");
   const briefing = stories.filter((m) => m.notice.category !== "planning");
-  const nextDeadline = [...content.deadlines].sort(
-    (a, b) => +new Date(a.deadline_at) - +new Date(b.deadline_at),
-  )[0];
-  const deadlineDays = nextDeadline
-    ? Math.max(
-        0,
-        Math.ceil((+new Date(nextDeadline.deadline_at) - +now) / 86400000),
-      )
-    : null;
-  const statusSummary = [
-    nearby
-      ? `Near your home: ${stories.length} update${stories.length === 1 ? "" : "s"}`
-      : `Town briefing: ${stories.length} update${stories.length === 1 ? "" : "s"}`,
-    nextDeadline
-      ? `Dates: ${nextDeadline.title} in ${deadlineDays} day${deadlineDays === 1 ? "" : "s"}`
-      : "Dates: nothing due soon",
-    content.weekend.length
-      ? `This weekend: ${content.weekend.length} event${content.weekend.length === 1 ? "" : "s"}`
-      : "This weekend: nothing listed yet",
-  ].join(" · ");
+  const [nextDeadline] = content.deadlines;
+  const updateSummary = nearby
+    ? `Near your home: ${stories.length} update${stories.length === 1 ? "" : "s"}`
+    : `Town briefing: ${stories.length} update${stories.length === 1 ? "" : "s"}`;
+  const weekendSummary = content.weekend.length
+    ? `This weekend: ${content.weekend.length} event${content.weekend.length === 1 ? "" : "s"}`
+    : "This weekend: nothing listed yet";
   const leadWithRoads = !nearby && !stories.length && hasRoadProjects;
   const showEmpty =
     !stories.length &&
@@ -125,10 +112,23 @@ export function TodayPage({
           </p>
           <h1>The Paris briefing</h1>
           <p>What’s changed, what’s coming up, and what matters near you.</p>
-          <p className="status-summary">{statusSummary}</p>
+          <p className="status-summary">
+            {updateSummary} ·{" "}
+            {nextDeadline ? (
+              <>
+                Next date:{" "}
+                <time dateTime={nextDeadline.deadline_at}>
+                  {formatBriefingDate(nextDeadline.deadline_at)}
+                </time>
+                {" · "}{nextDeadline.title}
+              </>
+            ) : "Dates: nothing due soon"}
+            {" · "}{weekendSummary}
+          </p>
         </div>
         <BriefingRefresh />
       </header>
+      <SiteSearch notices={feedNotices} />
       {lanes.length > 0 ? (
         <section className="status-strip" aria-label="Paris status">
           {lanes.map((lane) => (
@@ -147,14 +147,15 @@ export function TodayPage({
                   minute: "2-digit",
                 }).format(new Date(lane.checkedAt))}
                 {" · "}
-                <a href={lane.href}>Official source</a>
+                <a href={lane.href} aria-label={`Official source for ${lane.label.toLowerCase()}`}>
+                  Official source
+                </a>
               </p>
             </div>
           ))}
         </section>
       ) : null}
       <PushSubscribe publicKey={pushPublicKey} />
-      <SiteSearch notices={feedNotices} />
       <nav className="essentials-strip" aria-label="Today essentials">
         {essentials.map((tile, i) => {
           const Icon = icons[i];

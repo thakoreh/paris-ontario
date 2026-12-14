@@ -1,3 +1,4 @@
+import { formatBriefingDate } from "@/lib/today";
 import { describe, expect, it } from "vitest";
 import type { Notice } from "@/types";
 import { isQuietWeek, todayContent } from "@/lib/today";
@@ -45,5 +46,13 @@ describe("Today quiet week", () => {
     expect(content.deadlines).toEqual([]);
     expect(content.notices).toEqual([notice]);
     expect(isQuietWeek(content)).toBe(false);
+  });
+});
+
+describe("briefing date label", () => {
+  it("uses the Toronto calendar date even when UTC is already tomorrow", () => {
+    expect(formatBriefingDate("2026-12-18T02:00:00.000Z")).toBe("Dec 17");
+    expect(formatBriefingDate("2026-07-02T03:30:00.000Z")).toBe("Jul 1");
+    expect(formatBriefingDate("2026-12-17")).toBe("Dec 17");
   });
 });
