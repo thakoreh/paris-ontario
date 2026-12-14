@@ -381,6 +381,19 @@ class PublisherTests(unittest.TestCase):
         </channel></rss>'''
         self.assertEqual(publisher.collect_feed(feed, NOW), {URL: 'County paving update'})
 
+    def test_feed_title_whitespace_normalized_like_article_title(self):
+        # County RSS carried "Road Closure Update -  Bethel Road Closure
+        # Extension" (double space) while review() cleans the article H1
+        # to single spaces; the exact compare rejected it daily from
+        # Dec 10, 2026 and froze the source freshness stamp.
+        feed = f'''<rss><channel>
+          <item><title>Paris  paving   update</title><link>{URL}</link><pubDate>Mon, 28 Sep 2026 12:00:00 GMT</pubDate></item>
+        </channel></rss>'''
+        self.assertEqual(publisher.collect_feed(feed, NOW), {URL: 'Paris paving update'})
+        row = publisher.review(URL, lambda u: ARTICLE, NOW,
+                               expected_title=publisher.collect_feed(feed, NOW)[URL])
+        self.assertEqual(row['title'], 'Paris paving update')
+
     def test_allowed_supports_canonical_and_legacy_article_paths_only(self):
         for url in (URL, LEGACY_URL):
             with self.subTest(url=url):

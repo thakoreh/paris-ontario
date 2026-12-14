@@ -229,7 +229,10 @@ def collect_feed(xml, now):
     selected = {}
     for item in items:
         url = (item.findtext('link') or '').strip()
-        title = (item.findtext('title') or '').strip()
+        # Normalize like the article H1 in review(): County RSS titles can
+        # carry double spaces ("Update -  Bethel") that clean() collapses
+        # on the article side, which otherwise fails the exact title check.
+        title = clean(item.findtext('title') or '')
         raw_date = item.findtext('pubDate') or ''
         if not allowed(url): continue
         try: published = parse_feed_date(raw_date)

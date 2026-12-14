@@ -54,8 +54,16 @@ def mentions_brant_county(text):
     return re.search(r'\b(county of brant|brant county)\b', text, re.I) is not None
 
 
+# Owner decision (Dec 14, 2026): Bethel Road and Folsetter Drive are
+# Paris-area roads, so an official item naming either counts as local even
+# when the article never says Paris or County of Brant. Deliberately an
+# explicit list, not a general relaxation of the locality gate.
+PARIS_AREA_ROADS = re.compile(r'\b(bethel\s+road|folsetter\s+drive)\b', re.I)
+
+
 def mentions_locality(text):
-    return mentions_paris(text) or mentions_brant_county(text)
+    return (mentions_paris(text) or mentions_brant_county(text)
+            or PARIS_AREA_ROADS.search(text) is not None)
 
 
 class Decision(NamedTuple):

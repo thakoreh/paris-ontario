@@ -54,6 +54,16 @@ class EditorialRulesTests(unittest.TestCase):
     def test_uncertain_locality(self):
         self.hold('uncertain_locality', locality_text='Brantford')
 
+    def test_paris_area_roads_are_local(self):
+        # Owner decision Dec 14, 2026: Bethel Road / Folsetter Drive count
+        # as Paris-area even without a Paris or County of Brant mention.
+        for text in ['Bethel Road closure extension, 436 m west of Folsetter Drive.',
+                     'Work on Folsetter Drive this week.']:
+            with self.subTest(text=text):
+                candidate = self.candidate()
+                candidate.update(locality_text=text)
+                self.assertEqual(rules.decide(candidate), ('publish', []))
+
     def test_france_is_not_local(self):
         self.hold('uncertain_locality', locality_text='Paris, France')
 
