@@ -7,8 +7,8 @@ const now = new Date("2026-10-14T16:00:00Z");
 const event = { ...createSeed(now).notices[0], id: "event-test", category: "event" as const, is_sample: false, verification_status: "verified" as const, published_at: "2026-10-13T12:00:00Z", verified_at: "2026-10-14T12:00:00Z", start_at: "2026-10-17T14:00:00Z", end_at: "2026-10-17T16:00:00Z", expires_at: null, official_url: "https://www.parisfairgrounds.com/events", tags_json: ["free", "family"], address_text: "Test venue" };
 describe("event filters", () => {
   it("defaults and ignores invalid or duplicate filters", () => {
-    expect(parseEventFilters(new URLSearchParams())).toEqual({ when: "weekend", tags: [] });
-    expect(parseEventFilters(new URLSearchParams("when=invalid&tag=free&tag=free&tag=invalid"))).toEqual({ when: "weekend", tags: ["free"] });
+    expect(parseEventFilters(new URLSearchParams())).toEqual({ when: "week", tags: [] });
+    expect(parseEventFilters(new URLSearchParams("when=invalid&tag=free&tag=free&tag=invalid"))).toEqual({ when: "week", tags: ["free"] });
   });
   it("serializes multiple tags, preserves unrelated state and restores on load/back", () => {
     const url = eventFilterUrl("/events", new URLSearchParams("q=music&tag=arts"), { when: "week", tags: ["free", "family"] });

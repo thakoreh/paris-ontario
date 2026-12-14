@@ -1,3 +1,5 @@
+import { loadRoadworks } from "@/lib/load-roadworks";
+import { liveRoadNoticeDisplays, roadNoticeDisplay, roadNoticeId } from "@/lib/resident-road-notices";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import {
@@ -235,8 +237,8 @@ export default async function Page({
     );
   if (!isKnownContentRoute(path)) notFound();
   if (route === "onboarding" || route === "app/area") {
-    const data = await publicData();
-    return <AccountGate><MyArea notices={data.notices} unavailable={!!data.error} /></AccountGate>;
+    const [data, roads] = await Promise.all([publicData(), loadRoadworks()]);
+    return <AccountGate><MyArea notices={liveRoadNoticeDisplays(data.notices, roads)} unavailable={!!data.error} /></AccountGate>;
   }
 
   if (route === "paris-ontario") return <ParisOntarioResourceHub />;
@@ -246,10 +248,12 @@ export default async function Page({
     const archived = notice ? null : await noticeBySlugArchived(path[1]);
     const found = notice || archived;
     if (!found) notFound();
-    const data = await publicData();
+    const [data, roads] = await Promise.all([
+      publicData(), roadNoticeId(found) ? loadRoadworks() : Promise.resolve(null),
+    ]);
     const detail = (
       <NoticeDetail
-        notice={found}
+        notice={roadNoticeDisplay(found, roads)}
         source={data.sources.find((s) => s.id === found.source_id)}
       />
     );
@@ -257,7 +261,7 @@ export default async function Page({
     return (
       <>
         <div className="archive-banner" role="note">
-          Archived notice: this event has already taken place.
+          Archived notice: the original listing is no longer current.
         </div>
         {detail}
       </>
@@ -279,7 +283,7 @@ export default async function Page({
       </>
     );
   }
-  const data = await publicData();
+  const [data, roads] = await Promise.all([publicData(), route === "app/map" ? loadRoadworks() : Promise.resolve(null)]);
   if (data.error)
     return (
       <div className="page-wrap">
@@ -315,6 +319,6 @@ export default async function Page({
     "app/map": "personal-map",
     "app/saved": "saved",
   };
-  const feed = <Feed {...data} mode={modes[route]} />;
+  const feed = <Feed {...data} notices={liveRoadNoticeDisplays(data.notices, roads)} mode={modes[route]} />;
   return path[0] === "app" ? <AccountGate>{feed}</AccountGate> : feed;
 }

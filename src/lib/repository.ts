@@ -1,6 +1,7 @@
 import { serverClient } from "./supabase/server";
 import type { Notice, Deadline, Source } from "@/types";
 import { verifiedPreview } from "@/data/verified-preview";
+import { loadParisEventById } from "./load-paris-events";
 import {
   isArchivedDeadline,
   isArchivedNotice,
@@ -169,6 +170,5 @@ export async function deadlineByIdArchived(id: string, nowDate = new Date()) {
 
 // Read-only lookup through the same public-content gates as the events page.
 export async function eventById(id: string, now = new Date()) {
-  const { notices } = await publicData(now);
-  return notices.find(n => n.id === id && n.category === "event" && n.verified_at && n.start_at && Number.isFinite(Date.parse(n.start_at))) || null;
+  return loadParisEventById(id, now);
 }

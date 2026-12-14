@@ -1,3 +1,5 @@
+import { householdLinks } from "@/data/household-actions";
+
 export type ResidentService = {
   id: string;
   title: string;
@@ -8,6 +10,7 @@ export type ResidentService = {
   organization: string;
   checkedAt: string;
   keywords: string;
+  relatedLinks?: ReadonlyArray<{ label: string; url: string }>;
 };
 
 // Editorial review of the linked pages, not a live service-status timestamp.
@@ -17,11 +20,12 @@ export const residentServices: ResidentService[] = [
     title: "Garbage, recycling & yard waste",
     category: "Home & property",
     description:
-      "Find your address-specific collection schedule and look up where an item belongs. Check eligibility before arranging large-item pickup.",
+      "The County points to Recycle Coach for garbage and Circular Materials for blue-box recycling. Enter your address in the official lookup; Paris Pulse does not send your saved address.",
     action: "Find my collection information",
     organization: "County of Brant",
-    url: "https://www.brant.ca/garbage-and-recycling/garbage-and-recycling-in-brant/",
-    checkedAt: "2026-09-15",
+    url: householdLinks.wasteApps,
+    relatedLinks: [{ label: "Check blue-box recycling", url: householdLinks.recycling }],
+    checkedAt: "2026-12-14",
     keywords:
       "trash rubbish bins collection pickup bulky leaves disposal transfer station",
   },
@@ -33,8 +37,12 @@ export const residentServices: ResidentService[] = [
       "Brant Transit is a pre-booked, shared-ride service. Check booking rules, service area and accessibility information before planning your trip.",
     action: "See booking options",
     organization: "County of Brant",
-    url: "https://www.brant.ca/roads-parking-and-public-transit/brant-transit/",
-    checkedAt: "2026-09-15",
+    url: householdLinks.transit,
+    relatedLinks: [
+      { label: "Check transit service notices", url: householdLinks.transitNotices },
+      { label: "Check holiday service hours", url: householdLinks.transitHoliday },
+    ],
+    checkedAt: "2026-12-14",
     keywords: "bus transportation travel ride wheelchair accessible",
   },
   {
@@ -118,11 +126,11 @@ export const residentServices: ResidentService[] = [
     title: "Waste: holiday shifts, yard waste & tree collection",
     category: "Home & property",
     description:
-      "Collection runs on every holiday except Christmas Day and New Year's Day; in those two weeks, pickup shifts one day later than your usual day. Yard waste is collected curbside in urban areas in scheduled weeks, in paper bags, set out by 7:00 am. Christmas trees are collected on your regular day during the weeks of January 4 to 8 and January 11 to 15, 2027. From 2027, yard waste collections drop from nine weeks to six.",
+      "The County posts exceptions around Christmas Day and New Year's Day. Do not assume every route shifts. Use the official holiday schedule and your address lookup. Yard waste and Christmas tree collection have separate rules and dates.",
     action: "See collection rules and schedules",
     organization: "County of Brant",
-    url: "https://www.brant.ca/garbage-and-recycling/garbage-and-recycling-in-brant/",
-    checkedAt: "2026-12-09",
+    url: householdLinks.wasteSchedule,
+    checkedAt: "2026-12-14",
     keywords:
       "garbage holiday shift christmas new year yard waste leaves tree collection pickup missed",
   },
@@ -188,6 +196,31 @@ export const residentServices: ResidentService[] = [
     url: "https://www.brant.ca/dog",
     checkedAt: "2026-12-09",
     keywords: "dog licence license pet renewal tag animal",
+  },
+  {
+    id: "food-support",
+    title: "Food banks and pantries in Paris",
+    category: "Health & support",
+    description:
+      "Find Cedarview Church Food Pantry on Cedar Street, the Little Free Pantry on Elm Street, and the Salvation Army Food Bank on Dundas Street West. Check the listing for hours, contact details and eligibility before going.",
+    action: "Find Paris food supports",
+    organization: "County of Brant",
+    url: householdLinks.food,
+    checkedAt: "2026-12-14",
+    keywords: "food bank groceries pantry meals Cedarview donations food assistance",
+  },
+  {
+    id: "community-support",
+    title: "Find community and housing support with 211",
+    category: "Health & support",
+    description:
+      "Call 211 for confidential help finding community services such as food, housing, income supports and programs for seniors. Online search is available from 211 Ontario.",
+    action: "Find help with 211 Ontario",
+    organization: "211 Ontario",
+    url: householdLinks.help,
+    relatedLinks: [{ label: "Call 211", url: "tel:211" }],
+    checkedAt: "2026-12-14",
+    keywords: "social services housing shelter food income senior support newcomer disability",
   },
   {
     id: "health",

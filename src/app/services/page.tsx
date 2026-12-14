@@ -4,7 +4,12 @@ import { normalizePublicUrl } from "@/lib/site";
 import Link from "next/link";
 import { publicRouteMetadata } from "@/lib/seo";
 import { ServicesDirectory } from "@/components/services-directory";
+import { HouseholdAgenda } from "@/components/household-agenda";
+import { householdActions } from "@/data/household-actions";
 import "@/components/resident-guide.css";
+// Roll the seven-day household window as Toronto dates change.
+export const revalidate = 900;
+
 export const metadata = publicRouteMetadata({
   title: "Paris Ontario resident services",
   description:
@@ -15,10 +20,11 @@ export default function Page() {
   return (
     <div className="page-wrap revamp-page edition-services">
       <PageIntro section="Services" title="Services" action={<ShareButton base={normalizePublicUrl()?.toString() || ""} publicPath="/services" title="Paris Ontario resident services" />}>Quick access to waste pickup, transit, the library, council and other everyday services.</PageIntro>
+      <HouseholdAgenda actions={householdActions()} />
       <Link className="panel service-entry" href="/services/council">
         <strong>Council & elections ›</strong>
         <span>
-          Meeting information, councillors and wards · County of Brant
+          Local projects, public consultations, agendas, councillors and wards · County of Brant
         </span>
       </Link>
       <section>

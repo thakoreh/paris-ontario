@@ -121,7 +121,9 @@ describe("address autocomplete UI", () => {
       }),
     );
 
-    expect(html).toContain('aria-label="Search home address"');
-    expect(html).toContain("Typed searches are sent to Photon");
+    expect(html).toContain('aria-label="Search address, street or landmark"');
+    expect(html).toContain("Typed searches are sent through Paris Pulse to Photon");
+    expect(html.indexOf("Typed searches are sent")).toBeLessThan(html.indexOf("<input"));
+    expect(html).toContain('aria-describedby="home-address-privacy"');
   });
 });

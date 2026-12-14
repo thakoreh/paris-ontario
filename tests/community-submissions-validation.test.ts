@@ -25,6 +25,7 @@ const origin = "https://parispulse.ca";
 beforeEach(() => {
   vi.stubEnv("NEXT_PUBLIC_APP_URL", origin);
   vi.stubEnv("COMMUNITY_SUBMISSIONS_ENABLED", "true");
+  vi.stubEnv("COMMUNITY_PILOT_OPERATIONS_CONFIRMED", "true");
   vi.stubEnv("SUBMISSION_TRUSTED_IP_HEADER", "x-real-ip");
   vi.stubEnv("SUBMISSION_RATE_LIMIT_SALT", "private-test-salt-".repeat(4));
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://database.supabase.co");
@@ -148,6 +149,7 @@ describe("fail-closed deployment and trusted ingress", () => {
     expect(submissionConfig().ready).toBe(true);
     for (const key of [
       "COMMUNITY_SUBMISSIONS_ENABLED",
+      "COMMUNITY_PILOT_OPERATIONS_CONFIRMED",
       "NEXT_PUBLIC_APP_URL",
       "SUBMISSION_TRUSTED_IP_HEADER",
       "SUBMISSION_RATE_LIMIT_SALT",

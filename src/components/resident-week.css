@@ -1,0 +1,21 @@
+.resident-week{margin:24px 0 25px;border-top:2px solid var(--ink,#29251e);padding:16px 0 0;scroll-margin-top:20px}
+.resident-week-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:14px}
+.resident-week-heading h2{font:600 clamp(1.65rem,3vw,2.25rem)/1.06 var(--edition-serif,Georgia,serif);letter-spacing:-.028em;margin:3px 0 6px}
+.resident-week-heading p:not(.section-kicker){font-size:.92rem;margin:0}
+.resident-week-heading time{color:#53554a;font-size:.78rem;white-space:nowrap}
+.resident-week-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #ccc4b0;background:#fbf8ef}
+.week-panel{min-width:0;padding:16px 17px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;overflow-wrap:anywhere}
+.week-panel+.week-panel{border-inline-start:1px solid #d8d1c0}
+.week-panel h3{margin:0;display:flex;align-items:center;gap:8px;font-size:.85rem;color:#304d3e;font-weight:750}
+.week-panel h3 svg{flex-shrink:0}
+.week-panel p,.week-panel li,.week-panel summary,.week-panel a{font-size:.85rem;line-height:1.5;margin:0}
+.week-panel .week-item-title{font-weight:750;color:#272620}
+.week-panel a,.week-panel summary{text-decoration:underline;text-underline-offset:.16em}
+.week-panel a:focus-visible,.week-panel summary:focus-visible{outline:2px solid #216853;outline-offset:4px}
+.week-events{display:grid;gap:6px;list-style:none;margin:0;padding:0}
+.week-events time,.week-events li>span{display:block;color:#53554a;font-size:.77rem}
+.week-action{display:grid;gap:3px}
+.week-action+.week-action{border-top:1px solid #d8d1c0;margin-top:3px;padding-top:7px}
+.today-outside{color:#53554a}
+@media(max-width:980px){.resident-week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.week-panel:nth-child(3){border-inline-start:0}.week-panel:nth-child(n+3){border-top:1px solid #d8d1c0}}
+@media(max-width:560px){.resident-week-heading{align-items:flex-start;flex-direction:column;gap:4px}.resident-week-grid{grid-template-columns:minmax(0,1fr)}.week-panel+.week-panel{border-inline-start:0;border-top:1px solid #d8d1c0}.week-panel{padding:14px}.week-panel a,.week-panel summary{padding-block:3px}}

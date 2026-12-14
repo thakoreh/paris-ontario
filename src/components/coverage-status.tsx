@@ -56,6 +56,14 @@ export function CoverageStatus({
           may be incomplete.
         </p>
       </>
+    ) : freshness.state === "attention" && freshness.failedSources > 0 ? (
+      <>
+        <strong>Source coverage needs attention</strong>
+        <p>
+          {sourceCount(freshness.failedSources)} did not have a confirmed successful
+          result for the latest check. Updates may be incomplete.
+        </p>
+      </>
     ) : freshness.state === "attention" ? (
       <>
         <strong>Source coverage needs attention</strong>

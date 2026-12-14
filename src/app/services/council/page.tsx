@@ -7,6 +7,9 @@ import {
 } from "@/lib/explore-content";
 import { publicData } from "@/lib/repository";
 import { publicRouteMetadata } from "@/lib/seo";
+import { civicLinks, residentDeadlineAction } from "@/data/civic-actions";
+import { formatBriefingDate } from "@/lib/today";
+import { isPublicDeadline } from "@/lib/public-content";
 export const dynamic = "force-dynamic";
 export const metadata = publicRouteMetadata({
   title: "Council & elections — Paris, Ontario",
@@ -50,7 +53,13 @@ function Meeting({ meeting }: { meeting: CouncilMeeting }) {
 export default async function Page() {
   const data = await publicData();
   const decisions = data.error ? [] : councilDecisions(data.notices);
-  const now = new Date().getTime();
+  const asOf = new Date();
+  const now = asOf.getTime();
+  const civicDates = data.error
+    ? []
+    : data.deadlines
+        .filter((d) => d.category === "planning" && isPublicDeadline(d, asOf))
+        .slice(0, 3);
   const next =
     councilConfig.nextMeeting &&
     Date.parse(councilConfig.nextMeeting.starts_at) > now
@@ -62,6 +71,33 @@ export default async function Page() {
   return (
     <div className="page-wrap revamp-page">
       <h1>Council & elections</h1>
+      <p>See what’s being decided, check where it affects Paris and find the official way to have your say.</p>
+      <section aria-labelledby="civic-actions-heading">
+        <h2 id="civic-actions-heading">Have your say</h2>
+        {civicDates.length > 0 && (
+          <ul className="panel">
+            {civicDates.map((deadline) => {
+              const action = residentDeadlineAction(deadline);
+              return (
+                <li key={deadline.id}>
+                  <Link className="text-link" href={`/deadline/${deadline.id}`}>{deadline.title}</Link>{" "}
+                  · <time dateTime={deadline.deadline_at}>{formatBriefingDate(deadline.deadline_at)}</time>
+                  {action && <> · <a className="text-link" href={action.href}>{action.label}</a></>}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        <div className="panel service-rows">
+          {civicLinks.map((link) => (
+            <article className="service-row" key={link.href}>
+              <h3>{link.title}</h3>
+              <p>{link.description}</p>
+              <a className="text-link" href={link.href}>{link.action}</a>
+            </article>
+          ))}
+        </div>
+      </section>
       {next && (
         <section>
           <h2>Next council meeting</h2>

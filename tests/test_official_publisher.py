@@ -574,6 +574,27 @@ class PublisherTests(unittest.TestCase):
         self.assertIsNone(publisher.stated_end_date('Road work is scheduled this week in Paris.', published))
         self.assertIsNone(publisher.stated_end_date('The December 17 meeting covers the budget.', published))
 
+    def test_explicit_parade_date_uses_toronto_end_and_does_not_republish(self):
+        page = ARTICLE.replace("Paris paving update", "Road Closure Notice - Paris Santa Claus Parade")
+        page = page.replace("Sep 28, 2026", "Dec 2, 2026")
+        page = page.replace("Road work on Paris Main Street is scheduled this week.",
+                            "The Paris Santa Claus parade will take place this Saturday, December 5th at 6:00 pm.")
+        before = dt.datetime(2026, 12, 5, 15, tzinfo=dt.timezone.utc)
+        self.assertEqual(publisher.review(URL, lambda _: page, before)["expires_at"],
+                         "2026-12-06T00:00:00-05:00")
+        with self.assertRaisesRegex(publisher.EditorialHold, "already ended"):
+            publisher.review(URL, lambda _: page, dt.datetime(2026, 12, 6, 5, tzinfo=dt.timezone.utc))
+
+    def test_parade_parser_does_not_infer_from_an_inconsistent_or_unrelated_date(self):
+        date = dt.date(2026, 12, 2)
+        title = "Road Closure Notice - Paris Santa Claus Parade"
+        self.assertIsNone(publisher.parade_closure_day(
+            title, "The parade will take place this Friday, December 5th.", date))
+        self.assertIsNone(publisher.parade_closure_day(
+            "Paris area roundup", "The parade takes place Saturday, December 5th.", date))
+        self.assertIsNone(publisher.parade_closure_day(
+            title, "The parade is mentioned in the December 5th newsletter.", date))
+
     def test_reviewer_verifies_independent_fetch_and_keeps_exact_excerpt(self):
         candidates = publisher.collect(LIST)
         self.assertEqual(candidates, [URL])

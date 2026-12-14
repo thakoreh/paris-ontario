@@ -64,7 +64,7 @@ test("manual location and access protection", async ({ page, request }) => {
   await page.goto("/app/locations/new");
   await page.getByLabel("Place label").fill("Test Home");
   await page
-    .getByRole("textbox", { name: "Search home address" })
+    .getByRole("textbox", { name: "Search address, street or landmark" })
     .fill("10 Grand River Street North");
   await page.getByLabel("I’ve checked this map location.").check();
   await page

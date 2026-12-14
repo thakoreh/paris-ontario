@@ -13,6 +13,7 @@ import {
   type ReviewChecks,
 } from "@/lib/community-submissions";
 import { usePersonal } from "./provider";
+import { contributionKinds, useContributionAvailability } from "./contribution-link";
 import "./contributions.css";
 
 type Draft = {
@@ -33,33 +34,62 @@ const emptyDraft: Draft = {
   public_details_only: false,
   website: "",
 };
-export function CommunitySubmissionForm() {
-  const [accepting, setAccepting] = useState<boolean | null>(null);
+function ContributionUnavailable({
+  kind,
+}: {
+  kind: keyof typeof contributionKinds;
+}) {
+  const event = kind === "event";
+  const correction = kind === "correction";
+  return (
+    <div className="page-wrap contribution-page">
+      <div className="contribution-heading">
+        <span className="eyebrow">COMMUNITY CONTRIBUTIONS</span>
+        <h1>{contributionKinds[kind].title}</h1>
+      </div>
+      <section className="panel contribution-form" aria-label="Submission availability">
+        <p role="status">{contributionKinds[kind].closed}</p>
+        <p>
+          {event
+            ? "If you’re organizing an event, keep the date, venue, cost and registration details up to date on your public event page."
+            : correction
+              ? "Check the original source linked from the notice for the current details. There’s no correction or email form open right now."
+              : "The private editor queue isn’t open. There’s no form or email intake available right now."}
+        </p>
+        <div className="action-row">
+          <Link className="button outline" href={event ? "/events" : "/"}>
+            {event ? "Browse local events" : "Back to Today"}
+          </Link>
+          <Link className="text-link" href={event ? "/editorial-policy" : "/sources"}>
+            {event ? "Read our editorial policy" : "Check our sources"}
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export function CommunitySubmissionForm({ correction = false }: { correction?: boolean }) {
+  const kind = correction ? "correction" : "update";
+  const title = contributionKinds[kind].title;
+  const accepting = useContributionAvailability();
   const [draft, setDraft] = useState(emptyDraft);
   const [preview, setPreview] = useState(false);
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const inFlight = useRef(false);
-  useEffect(() => {
-    let active = true;
-    fetch("/api/community-submissions", { cache: "no-store" })
-      .then(async (response) => {
-        const data = await response.json();
-        if (active) setAccepting(response.ok && data.accepting === true);
-      })
-      .catch(() => {
-        if (active) setAccepting(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
   const field = (name: keyof Draft, value: string | boolean) =>
     setDraft((current) => ({ ...current, [name]: value }));
+  const payload = () => ({
+    ...draft,
+    title: correction && draft.title.trim().length >= 8
+      ? `Correction: ${draft.title.trim()}`
+      : draft.title,
+  });
   async function submit() {
     if (inFlight.current || !accepting || sent) return;
-    const parsed = communitySubmissionSchema.safeParse(draft);
+    const parsed = communitySubmissionSchema.safeParse(payload());
     if (!parsed.success) {
       setError(
         parsed.error.issues[0]?.message || "Check the details and retry.",
@@ -97,30 +127,32 @@ export function CommunitySubmissionForm() {
   if (accepting === null)
     return (
       <div className="page-wrap contribution-page">
-        <h1>Share a local update</h1>
+        <h1>{title}</h1>
         <p role="status">Checking whether submissions are available…</p>
-        <Link className="button" href="/contact">Contact Paris Pulse</Link>
+        <Link className="button" href="/">Back to Today</Link>
       </div>
     );
+  if (!accepting) return <ContributionUnavailable kind={kind} />;
   return (
     <div className="page-wrap contribution-page">
       <div className="contribution-heading">
         <span className="eyebrow">FROM NEIGHBOURS · CHECKED BY EDITORS</span>
-        <h1>Share a local update</h1>
+        <h1>{title}</h1>
         <p>
-          A new business, an event, a useful change. Help us find the original
-          source so an editor can check it.
+          {correction
+            ? "Tell us which notice or listing needs a correction and link to an up-to-date public source. An editor checks the details."
+            : "A new business, an event, a useful change. Help us find the original source so an editor can check it."}
         </p>
       </div>
       <div className="contribution-layout">
         <section
           className="panel contribution-form"
-          aria-label="Share a local update"
+          aria-label={title}
         >
           {sent ? (
             <div className="submission-receipt" role="status">
               <CheckCircle2 size={34} />
-              <h2>Thanks. Your update is pending editor review.</h2>
+              <h2>{correction ? "Thanks. Your correction is pending editor review." : "Thanks. Your update is pending editor review."}</h2>
               <p>
                 It has not been published or sent as an alert. Editors verify
                 the source, details and local relevance before deciding what to
@@ -132,15 +164,12 @@ export function CommunitySubmissionForm() {
             </div>
           ) : (
             <>
-              {accepting === false && (
-                <p role="status">Private submissions are not available in this environment yet. You can preview your update, but cannot send it to the editor queue. Email contributions are currently unavailable.</p>
-              )}
               {!preview ? (
                 <form
                   onSubmit={(event) => {
                     event.preventDefault();
                     setError("");
-                    const parsed = communitySubmissionSchema.safeParse(draft);
+                    const parsed = communitySubmissionSchema.safeParse(payload());
                     if (!parsed.success) {
                       setError(
                         parsed.error.issues[0]?.message || "Check your update.",
@@ -151,18 +180,18 @@ export function CommunitySubmissionForm() {
                   }}
                 >
                   <label>
-                    Update title
+                    {correction ? "Notice or listing title" : "Update title"}
                     <input
                       value={draft.title}
                       onChange={(e) => field("title", e.target.value)}
                       minLength={8}
-                      maxLength={140}
+                      maxLength={correction ? 128 : 140}
                       required
                       placeholder="A short, factual description"
                     />
                   </label>
                   <label>
-                    What should neighbours know?
+                    {correction ? "What needs to be corrected?" : "What should neighbours know?"}
                     <textarea
                       value={draft.body}
                       onChange={(e) => field("body", e.target.value)}
@@ -170,7 +199,7 @@ export function CommunitySubmissionForm() {
                       maxLength={2000}
                       rows={6}
                       required
-                      placeholder="What is changing, where and when? Include only details supported by your source."
+                      placeholder={correction ? "What does the original source now say? Include a link to the Paris Pulse page if useful." : "What is changing, where and when? Include only details supported by your source."}
                     />
                   </label>
                   <div className="two-grid">
@@ -242,14 +271,14 @@ export function CommunitySubmissionForm() {
                     data.
                   </label>
                   <button className="button primary" type="submit">
-                    Review my update
+                    {correction ? "Review my correction" : "Review my update"}
                     <ArrowRight size={16} />
                   </button>
                 </form>
               ) : (
                 <div className="submission-preview">
                   <span className="eyebrow">YOUR PREVIEW · NOT PUBLISHED</span>
-                  <h2>{draft.title}</h2>
+                  <h2>{payload().title}</h2>
                   <p className="submission-body">{draft.body}</p>
                   <dl>
                     <div>
@@ -282,7 +311,8 @@ export function CommunitySubmissionForm() {
                     Check original source
                   </a>
                   <p>
-                    {accepting === true ? "Sending adds this update to a private editor queue. An editor must check the facts before any separate publication decision." : "The private queue is unavailable, so nothing will be submitted here."}
+                    Sending adds these details to a private editor queue.
+                    An editor checks the facts before making a separate decision about publication.
                   </p>
                   <div className="action-row">
                     <button
@@ -298,7 +328,7 @@ export function CommunitySubmissionForm() {
                     </button>
                     <button
                       className="button primary"
-                      disabled={busy || accepting !== true}
+                      disabled={busy}
                       onClick={() => void submit()}
                     >
                       {busy ? "Sending…" : "Send for editor review"}
@@ -325,8 +355,7 @@ export function CommunitySubmissionForm() {
           </ol>
           <p>
             No account or contact information is needed. The private queue uses
-            only the public details you provide. If the queue is unavailable,
-            you can preview your update, but nothing can be submitted.
+            only the public details you provide.
           </p>
           <Link href="/editorial-policy">Our editorial policy</Link>
           <Link href="/privacy">Privacy details</Link>
@@ -366,26 +395,12 @@ const emptyEventDraft: EventDraft = {
 // neighbour updates, with the category fixed to Event and the date,
 // time and venue composed into the body in a fixed shape.
 export function EventSubmissionForm() {
-  const [accepting, setAccepting] = useState<boolean | null>(null);
+  const accepting = useContributionAvailability();
   const [draft, setDraft] = useState(emptyEventDraft);
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const inFlight = useRef(false);
-  useEffect(() => {
-    let active = true;
-    fetch("/api/community-submissions", { cache: "no-store" })
-      .then(async (response) => {
-        const data = await response.json();
-        if (active) setAccepting(response.ok && data.accepting === true);
-      })
-      .catch(() => {
-        if (active) setAccepting(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
   const field = (name: keyof EventDraft, value: string | boolean) =>
     setDraft((current) => ({ ...current, [name]: value }));
   async function submit() {
@@ -439,9 +454,10 @@ export function EventSubmissionForm() {
       <div className="page-wrap contribution-page">
         <h1>Submit an event</h1>
         <p role="status">Checking whether submissions are available…</p>
-        <Link className="button" href="/contact">Contact Paris Pulse</Link>
+        <Link className="button" href="/events">Browse local events</Link>
       </div>
     );
+  if (!accepting) return <ContributionUnavailable kind="event" />;
   return (
     <div className="page-wrap contribution-page">
       <div className="contribution-heading">
@@ -476,11 +492,6 @@ export function EventSubmissionForm() {
                 void submit();
               }}
             >
-              {accepting === false && (
-                <p role="status">
-                  Event submissions are not open in this environment yet.
-                </p>
-              )}
               <label>
                 Event name
                 <input
@@ -511,6 +522,7 @@ export function EventSubmissionForm() {
                   />
                 </label>
               </div>
+              <p className="form-help">Use the local time in Paris, Ontario.</p>
               <div className="two-grid">
                 <label>
                   Venue
@@ -537,12 +549,12 @@ export function EventSubmissionForm() {
                 </label>
               </div>
               <label>
-                Cost (leave blank if free)
+                Cost (if known)
                 <input
                   value={draft.cost}
                   onChange={(e) => field("cost", e.target.value)}
                   maxLength={80}
-                  placeholder="$10 at the door, free with a food donation…"
+                  placeholder="Free, $10 at the door, or by donation…"
                 />
               </label>
               <label>
@@ -596,7 +608,7 @@ export function EventSubmissionForm() {
               <div className="action-row">
                 <button
                   className="button primary"
-                  disabled={busy || accepting !== true}
+                  disabled={busy}
                   type="submit"
                 >
                   {busy ? "Sending…" : "Send for editor review"}

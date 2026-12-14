@@ -76,7 +76,7 @@ test("area setup goes from a confirmed place through preview and interests witho
   ).toBeVisible();
   await page.getByLabel("Place label", { exact: true }).fill("Public landmark");
   await page
-    .getByRole("textbox", { name: "Search home address", exact: true })
+    .getByRole("textbox", { name: "Search address, street or landmark", exact: true })
     .fill("Grand River Street North, Paris");
   await page
     .getByRole("checkbox", { name: "I’ve checked this map location." })

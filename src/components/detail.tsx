@@ -18,6 +18,7 @@ import { usePersonal } from "./provider";
 import { SampleBadge, DeadlineCard, EmptyState } from "./cards";
 import { MapPanel } from "./map-panel";
 import { ShareButton } from "./share-button";
+import { ContributionLink } from "./contribution-link";
 export function NoticeDetail({
   notice: n,
   source,
@@ -135,10 +136,10 @@ export function NoticeDetail({
       <section className="panel" aria-label="Suggest a correction">
         <h2>Suggest a correction</h2>
         <p>
-          Correction requests are currently unavailable. If something here
-          looks wrong, contact us and we will check it. Corrections are noted
-          in The Record.
+          For the current details, check the original source below.
+          Corrections are noted in The Record.
         </p>
+        <p><ContributionLink kind="correction" className="text-link" /></p>
       </section>
       <p className="source-attribution">
         Source:{" "}

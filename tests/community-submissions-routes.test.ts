@@ -66,6 +66,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   vi.stubEnv("NEXT_PUBLIC_APP_URL", origin);
   vi.stubEnv("COMMUNITY_SUBMISSIONS_ENABLED", "true");
+  vi.stubEnv("COMMUNITY_PILOT_OPERATIONS_CONFIRMED", "true");
   vi.stubEnv("SUBMISSION_TRUSTED_IP_HEADER", "x-real-ip");
   vi.stubEnv("SUBMISSION_RATE_LIMIT_SALT", "test-secret-".repeat(4));
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://database.supabase.co");
@@ -138,6 +139,12 @@ describe("anonymous intake route", () => {
   });
   it("does not access the database or accept submissions without activation", async () => {
     vi.stubEnv("COMMUNITY_SUBMISSIONS_ENABLED", "false");
+    expect(await (await GET()).json()).toEqual({ accepting: false });
+    expect((await POST(request())).status).toBe(503);
+    expect(mocks.service).not.toHaveBeenCalled();
+  });
+  it("also stays closed without the operator's retention and staffing confirmation", async () => {
+    vi.stubEnv("COMMUNITY_PILOT_OPERATIONS_CONFIRMED", "false");
     expect(await (await GET()).json()).toEqual({ accepting: false });
     expect((await POST(request())).status).toBe(503);
     expect(mocks.service).not.toHaveBeenCalled();

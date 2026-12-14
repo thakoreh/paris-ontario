@@ -7,11 +7,13 @@ const read = (file: string) => fs.readFileSync(path.join(root, file), "utf8");
 
 describe("live-content route quality", () => {
   it("rejects an unknown content route before querying public data", () => {
-    const page = read("src/app/[...path]/page.tsx");
+    const routeCode = read("src/app/[...path]/page.tsx");
+    const page = routeCode.slice(routeCode.indexOf("export default async function Page"));
     const guard = page.indexOf("if (!isKnownContentRoute(path)) notFound();");
-    const publicData = page.indexOf("const data = await publicData();");
+    const publicData = page.search(/\bpublicData\s*\(/);
 
     expect(guard).toBeGreaterThanOrEqual(0);
+    expect(publicData).toBeGreaterThanOrEqual(0);
     expect(guard).toBeLessThan(publicData);
   });
 

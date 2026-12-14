@@ -149,3 +149,25 @@ test("320px screens and reduced motion preserve all five resident destinations",
   await page.getByRole("link", { name: "Your profile", exact: true }).click();
   await expectNoHorizontalOverflow(page);
 });
+
+test("My Paris this week remains useful without a home address", async ({ page }) => {
+  await page.goto("/");
+  const week = page.getByRole("region", { name: "My Paris this week" });
+  await expect(week.getByRole("heading", { name: "Across Paris" })).toBeVisible();
+  await expect(week.getByRole("heading", { name: "Things to do" })).toBeVisible();
+  await expect(week.locator('a[href^="https://www.brant.ca/garbage-and-recycling/"]').first()).toBeVisible();
+  await expect(week.getByRole("link", { name: /this week’s events and calendars/i })).toBeVisible();
+  await week.getByRole("link", { name: "Choose my neighbourhood" }).click();
+  let searched = 0;
+  page.on("request", request => { if (new URL(request.url()).pathname === "/api/address") searched++; });
+  await page.getByRole("button", { name: "North Paris", exact: true }).click();
+  await page.getByRole("button", { name: "Save neighbourhood & preview" }).click();
+  await expect(page.getByRole("heading", { name: "Your local preview" })).toBeVisible();
+  await expect(page.getByText(/1 km around your saved places/)).toBeVisible();
+  await page.getByRole("link", { name: "Back to Today" }).click();
+  await expect(page.getByRole("region", { name: "Your feed area" })).toContainText("North Paris");
+  await expect(page.getByRole("region", { name: "My Paris this week" })
+    .getByRole("heading", { name: "Across Paris" })).toBeVisible();
+  expect(searched).toBe(0);
+  await expectNoHorizontalOverflow(page);
+});

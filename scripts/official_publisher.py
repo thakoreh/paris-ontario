@@ -21,6 +21,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
+from zoneinfo import ZoneInfo
 
 try:
     from scripts.editorial_rules import BLOCK, mentions_paris, decide, hold_record, ROUTINE_COUNTY_CATEGORIES, EDITOR_REQUIRED_CATEGORIES
@@ -28,6 +29,7 @@ except ModuleNotFoundError:  # Direct execution: python3 scripts/official_publis
     from editorial_rules import BLOCK, mentions_paris, decide, hold_record, ROUTINE_COUNTY_CATEGORIES, EDITOR_REQUIRED_CATEGORIES
 
 UTC = dt.timezone.utc
+TORONTO = ZoneInfo("America/Toronto")
 LIST_URL = 'https://www.brant.ca/news/'
 CANONICAL_LIST_URL = 'https://www.brant.ca/news-and-notices/'
 LEGACY_FEED_URL = 'https://www.brant.ca/news/rss'
@@ -128,6 +130,34 @@ def stated_end_date(body, published):
         if published <= day <= published + dt.timedelta(days=120):
             found.append(day)
     return max(found) if found else None
+
+
+PARADE_DAY = re.compile(
+    r"\bparade\s+(?:will take place|takes place|is scheduled to take place)\s+"
+    r"(?:(?:on|this)\s+)?"
+    r"(?:(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+)?"
+    r"(January|February|March|April|May|June|July|August|September|October|November|December)"
+    r"\s+(\d{1,2})(?:st|nd|rd|th)?(?:,\s*(\d{4}))?\b", re.I)
+
+
+def parade_closure_day(title, body, published):
+    """Read an explicitly dated one-day parade closure, never a calendar guess."""
+    if not re.search(r"^road closure notice\b.*\bparade\b", title, re.I):
+        return None
+    found = set()
+    for match in PARADE_DAY.finditer(body):
+        weekday, month, day, year = match.groups()
+        years = [int(year)] if year else [published.year - 1, published.year, published.year + 1]
+        for value in years:
+            try:
+                date = dt.datetime.strptime(f"{month} {day} {value}", "%B %d %Y").date()
+            except ValueError:
+                continue
+            if (abs((date - published).days) > 14 or
+                    (weekday and date.strftime("%A").lower() != weekday.lower())):
+                continue
+            found.add(date)
+    return next(iter(found)) if len(found) == 1 else None
 
 
 def clean(text):
@@ -501,9 +531,19 @@ def review(url, independent_fetch, now, expected_title=None, max_age_days=None,
     canonical = canonical_article_url(url)
     slug = article_slug(canonical)
     if slug is None: raise ValueError('Source URL outside fixed allowlist')
+    parade_day = parade_closure_day(title, body, published)
     end = stated_end_date(body, published)
-    expires_at = (dt.datetime(end.year, end.month, end.day, 23, 59, tzinfo=UTC)
-                  if end else now + dt.timedelta(days=30))
+    if parade_day:
+        # Use the end of the Toronto day, not UTC midnight or an invented
+        # precise reopening time. Do not re-publish a known ended parade.
+        expires_at = dt.datetime.combine(parade_day + dt.timedelta(days=1), dt.time.min, TORONTO)
+        if now >= expires_at:
+            error = EditorialHold("Dated parade closure has already ended")
+            error.reasons = ["ended_event_closure"]
+            raise error
+    else:
+        expires_at = (dt.datetime(end.year, end.month, end.day, 23, 59, tzinfo=UTC)
+                      if end else now + dt.timedelta(days=30))
     row = {
         'community_id': COMMUNITY_ID, 'source_id': SOURCE_ID,
         'external_id': 'brant-news:' + slug,

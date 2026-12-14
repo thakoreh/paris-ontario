@@ -5,8 +5,8 @@ export const eventPeriods = { weekend: "This weekend", today: "Today", week: "Ne
 export const eventTags = ["family", "free", "markets", "outdoors", "arts"] as const;
 export type EventFilters = { when: keyof typeof eventPeriods; tags: string[] };
 export function parseEventFilters(params: URLSearchParams): EventFilters {
-  const when = params.get("when") || "weekend";
-  return { when: Object.hasOwn(eventPeriods, when) ? when as EventFilters["when"] : "weekend", tags: eventTags.filter(tag => params.getAll("tag").includes(tag)) };
+  const when = params.get("when") || "week";
+  return { when: Object.hasOwn(eventPeriods, when) ? when as EventFilters["when"] : "week", tags: eventTags.filter(tag => params.getAll("tag").includes(tag)) };
 }
 export function eventFilterUrl(path: string, params: URLSearchParams, filters: EventFilters) {
   const next = new URLSearchParams(params);

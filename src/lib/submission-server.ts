@@ -35,6 +35,7 @@ export function submissionConfig() {
   const origin = submissionOrigin();
   const ready =
     process.env.COMMUNITY_SUBMISSIONS_ENABLED === "true" &&
+    process.env.COMMUNITY_PILOT_OPERATIONS_CONFIRMED === "true" &&
     ["x-real-ip", "cf-connecting-ip"].includes(header) &&
     salt.length >= 32 &&
     !!origin &&

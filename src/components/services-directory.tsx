@@ -55,6 +55,18 @@ export function ServicesDirectory() {
               >
                 {service.action}
               </a>
+              {service.relatedLinks?.map((link) => (
+                <a
+                  className="brief-link"
+                  key={link.url}
+                  href={link.url}
+                  {...(link.url.startsWith("https://")
+                    ? { target: "_blank", rel: "noreferrer" }
+                    : {})}
+                >
+                  {link.label}
+                </a>
+              ))}
               <span>
                 Source: {service.organization} · Checked{" "}
                 <time dateTime={service.checkedAt}>{service.checkedAt}</time>
