@@ -18,7 +18,7 @@ test('address selection previews real coordinates and requires pin confirmation'
  }
  await page.goto('/app/locations/new');
  const responsePromise=page.waitForResponse(r=>r.url().includes('/api/address?q=') && r.status()===200);
- await page.getByRole('textbox',{name:'Search home address'}).fill('Grand River Street');
+ await page.getByRole('textbox',{name:'Search address, street or landmark'}).fill('Grand River Street');
  const response=await responsePromise;
  const {suggestions}=await response.json();
  expect(suggestions.length).toBeGreaterThan(0);

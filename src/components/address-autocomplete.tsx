@@ -73,20 +73,20 @@ export function AddressAutocomplete({
 
   return (
     <div className="address-autocomplete">
-      <label htmlFor="home-address-search">Address or street</label>
+      <label htmlFor="home-address-search">Address, street or landmark</label>
+      <p id="home-address-privacy" className="address-privacy">
+        Typed searches are sent through Paris Pulse to Photon (Komoot). Suggestions may point to a street rather than a specific building.
+      </p>
       <input
         id="home-address-search"
-        aria-label="Search home address"
-        autoComplete="street-address"
+        aria-label="Search address, street or landmark"
+        aria-describedby="home-address-privacy"
+        autoComplete="off"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        placeholder="e.g. 10 Grand River Street North"
+        placeholder="e.g. 12 William Street"
         required
       />
-      <p className="address-privacy">
-        Typed searches are sent to Photon (Komoot), a public geocoder using OpenStreetMap.
-        Suggestions may identify a street rather than a house. Check the pin before saving.
-      </p>
       {loading && <small className="address-status">Searching…</small>}
       {error && (
         <small className="error" role="alert">

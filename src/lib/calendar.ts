@@ -1,4 +1,5 @@
 import type { Deadline, Notice } from "@/types";
+import { residentDeadlineAction } from "@/data/civic-actions";
 export function calendarEvent(d: Deadline | Notice) {
   const escape = (s: string) =>
     s
@@ -28,6 +29,11 @@ export function calendarEvent(d: Deadline | Notice) {
   // range: sources give only an overall start and end, not daily hours.
   const multiDay = !allDay && !("deadline_at" in d) && !!d.end_at &&
     local(start).slice(0, 8) !== local(end).slice(0, 8);
+  // The County gave a calendar day for these deadlines, not an opening or
+  // closing clock time. The stored timestamp is only for expiry and sorting.
+  const dateOnlyDeadline =
+    "deadline_at" in d && residentDeadlineAction(d)?.dateOnly === true;
+  const calendarDay = allDay ? dateOnly(start) : local(start).slice(0, 8);
   const nextDay = (ymd: string) => {
     const d = new Date(Date.UTC(+ymd.slice(0, 4), +ymd.slice(4, 6) - 1, +ymd.slice(6, 8) + 1));
     return d.toISOString().slice(0, 10).replace(/-/g, "");
@@ -40,7 +46,9 @@ export function calendarEvent(d: Deadline | Notice) {
   const baseDescription = "description" in d ? d.description : d.summary;
   const description = multiDay
     ? `${baseDescription}\n\nListed as starting ${human(start)} and ending ${human(end)} (Toronto time). Check the official listing for daily hours.`
-    : baseDescription;
+    : dateOnlyDeadline
+      ? `${baseDescription}\n\nThe source lists a date but does not state a time.`
+      : baseDescription;
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -66,10 +74,10 @@ export function calendarEvent(d: Deadline | Notice) {
     "BEGIN:VEVENT",
     `UID:${d.id}@parispulse.local`,
     `DTSTAMP:${date(new Date().toISOString())}`,
-    allDay ? `DTSTART;VALUE=DATE:${dateOnly(start)}`
+    allDay || dateOnlyDeadline ? `DTSTART;VALUE=DATE:${calendarDay}`
       : multiDay ? `DTSTART;VALUE=DATE:${local(start).slice(0, 8)}`
       : `DTSTART;TZID=America/Toronto:${local(start)}`,
-    allDay ? `DTEND;VALUE=DATE:${dateOnly(end)}`
+    allDay || dateOnlyDeadline ? `DTEND;VALUE=DATE:${nextDay(calendarDay)}`
       : multiDay ? `DTEND;VALUE=DATE:${nextDay(local(end).slice(0, 8))}`
       : `DTEND;TZID=America/Toronto:${local(end)}`,
     ...(!("deadline_at" in d) && d.address_text ? [`LOCATION:${escape(d.address_text)}`] : []),

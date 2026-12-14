@@ -46,11 +46,15 @@ class StandingDeadlinesTest(unittest.TestCase):
         self.assertEqual(by_slug['woodslee-linear-park-survey-closes-2026']['deadline_at'],
                          '2026-12-18T23:59:00-05:00')
         self.assertEqual(by_slug['winter-guide-release-2026']['deadline_at'],
-                         '2026-12-17T09:00:00-05:00')
+                         '2026-12-17T23:59:59-05:00')
         self.assertEqual(by_slug['winter-program-registration-2027']['deadline_at'],
                          '2027-01-04T18:00:00-05:00')
         self.assertEqual(by_slug['summer-camp-registration-2027']['deadline_at'],
                          '2027-01-11T18:00:00-05:00')
+        self.assertEqual(
+            by_slug['woodslee-linear-park-survey-closes-2026']['official_url'],
+            'https://engagebrant.ca/woodsleepark/surveys/park-expansion-survey',
+        )
         self.assertEqual(len(sd.TAX_DATES_2026), 4)
 
     def test_upsert_inserts_then_updates(self):

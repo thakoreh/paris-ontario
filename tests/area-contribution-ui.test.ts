@@ -35,8 +35,9 @@ describe("progressive area setup and private contribution UI", () => {
     const html = renderToString(React.createElement(MyArea, { notices: [] }));
     expect(html).toContain("Make Paris feel local.");
     expect(html).toContain("Save radius &amp; preview");
-    expect(html).toContain("No account, nothing uploaded.");
-    expect(html).toContain("You do not need to save your exact home address.");
+    expect(html).toContain("Guest saved places and preferences stay in this browser.");
+    expect(html).toContain("You can choose a neighbourhood without sending an address.");
+    expect(html).toContain("Typed searches are sent through Paris Pulse to Photon (Komoot).");
     expect(html).not.toContain("Enable on this browser");
     expect(html).not.toContain("No matching updates right now");
   });
@@ -49,7 +50,9 @@ describe("progressive area setup and private contribution UI", () => {
   });
   it("hides intake until availability is confirmed", () => {
     const html = renderToString(React.createElement(CommunitySubmissionForm));
-    expect(html).toContain('href="/contact"');
+    expect(html).toContain("Checking whether submissions are available");
+    expect(html).toContain('href="/"');
+    expect(html).not.toContain('href="/contact"');
     expect(html).not.toContain("Review my update");
     expect(html).not.toContain("not available in this environment");
     expect(html).not.toContain('type="email"');

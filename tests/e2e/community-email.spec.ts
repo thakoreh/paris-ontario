@@ -46,18 +46,14 @@ async function expectNoPublicRecipient(page: Page) {
   expect(await page.content()).not.toContain("editor%40example.org");
 }
 
-test("disabled intake keeps a preview without exposing a recipient or claiming receipt", async ({ page }) => {
+test("closed intake hides the form without exposing a recipient or claiming receipt", async ({ page }) => {
   const posts = await mockIntake(page, false);
   await page.goto("/share-update");
-  await expect(page.getByRole("status")).toContainText("Private submissions are not available");
-  await fillDraft(page);
-  await page.getByRole("button", { name: "Review my update", exact: true }).click();
-
-  await expect(page.getByRole("status")).toContainText("Email contributions are currently unavailable");
+  await expect(page.getByRole("status")).toContainText("Local update submissions are currently closed.");
   await expectNoPublicRecipient(page);
-  await expect(page.getByRole("button", { name: "Send for editor review", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Send for editor review", exact: true })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Thanks. Your update is pending editor review.", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: draft.title, exact: true })).toBeVisible();
+  await expect(page.getByRole("main").locator("form, input, textarea")).toHaveCount(0);
   expect(posts).toEqual([]);
   await expectNoHorizontalOverflow(page);
 });
@@ -73,6 +69,7 @@ test("enabled private intake keeps its database review action and does not show 
 });
 
 test("notice corrections stay honestly unavailable with the legacy public email configured", async ({ page }, testInfo) => {
+  await mockIntake(page, false);
   await page.goto("/notice/street-lighting-installation-on-powerline-road");
   const correction = page.getByRole("region", { name: "Suggest a correction", exact: true });
   await expect(correction).toBeVisible();

@@ -60,3 +60,12 @@ it("keeps same-day timed events with their Toronto times", () => {
   expect(ics).toContain("DTSTART;TZID=America/Toronto:20261024T110000");
   expect(ics).toContain("DTEND;TZID=America/Toronto:20261024T160000");
 });
+it.each([
+  ["6ff4c7ac-8d0a-53b3-acd6-d6ba998e6a82", "2026-12-19T04:59:00Z", "20261218", "20261219"],
+  ["05f29dbc-533d-5bce-972a-cc62e780d5fe", "2026-12-17T14:00:00Z", "20261217", "20261218"],
+])("exports date-only County deadline %s without its internal timestamp", (id, deadline_at, start, end) => {
+  const ics = calendarEvent({ ...createSeed().deadlines[0], id, deadline_at });
+  expect(ics).toContain(`DTSTART;VALUE=DATE:${start}`);
+  expect(ics).toContain(`DTEND;VALUE=DATE:${end}`);
+  expect(ics).not.toContain("DTSTART;TZID");
+});

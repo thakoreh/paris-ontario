@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
+import { ContributionLink } from "./contribution-link";
 export type TrustPageKind =
   "editorial-policy" | "privacy" | "terms" | "contact";
 
@@ -54,8 +55,8 @@ export function TrustPage({ kind }: { kind: TrustPageKind }) {
           <h2>Service providers</h2>
           <p>
             Map tiles are served by OpenStreetMap. Authentication and private
-            storage use Supabase when configured. Correction requests and email
-            contributions are currently unavailable.
+            storage use Supabase when configured. Email contributions are
+            currently unavailable.
           </p>
           <h2>Address search</h2>
           <p>
@@ -89,7 +90,7 @@ export function TrustPage({ kind }: { kind: TrustPageKind }) {
             </Link>
           </p>
           <h2>Community submissions and visit history</h2>
-          <p>When enabled, anonymous database tips go to a private editor queue. We ask only for public details, coarse area and a public source, not your name, contact information or home location. A deployment-specific keyed fingerprint of your network address limits spam; neither the raw address nor its fingerprint is stored with submissions. Rate counters are cleaned after their windows expire as new updates arrive. Private submissions are retained for editorial review and are not automatically deleted; an operator must establish a retention policy before enabling intake. Submitting does not publish an update or send notifications. If the queue is unavailable, you can preview an update, but nothing can be submitted. Email contributions are currently unavailable.
+          <p>When enabled, public-source tips, event details and corrections go to a private editor queue. We ask only for public details, coarse area and a public source, not your name, contact information or home location. A deployment-specific keyed fingerprint of your network address limits spam; neither the raw address nor its fingerprint is stored with submissions. Rate counters are cleaned after their windows expire as new updates arrive. An operator must agree to an editorial review and retention process before opening the queue. Sending a submission does not publish an update or send notifications. The forms are hidden when the intake is closed. Email contributions are currently unavailable.
           </p>
           <p>Your area-scope choice and last-visit timestamp stay in this browser. New-since-last-visit labels compare source update or publication times, not the time an editor last checked a source. Clear browser data in Settings to remove guest data and browser history.</p>
           <h2>Newcomer checklist</h2>
@@ -139,15 +140,16 @@ export function TrustPage({ kind }: { kind: TrustPageKind }) {
         <>
           <h2>Report a correction</h2>
           <p>
-            Correction requests are currently unavailable. Please check the
-            original source linked from each notice for current information.
+            Check the original source linked from each notice for current
+            information. If the private intake is open, you can send an editor
+            a source-backed correction.
           </p>
+          <p><ContributionLink kind="correction" className="text-link" /></p>
           <h2>Local contributions</h2>
           <p>
-            Email contributions are currently unavailable. The Share a local
-            update page checks whether private submissions are open. When they
-            are unavailable, you can preview an update, but cannot submit it.
+            Email contributions are currently unavailable.
           </p>
+          <p><ContributionLink className="text-link" /></p>
           <h2>Account and privacy requests</h2>
           <p>
             Support requests are currently unavailable, including account-access,

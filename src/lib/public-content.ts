@@ -41,7 +41,7 @@ export function isArchivedNotice(notice: Notice, now = new Date()): boolean {
 
 export function isArchivedDeadline(
   deadline: Deadline,
-  now = new Date(),
+  _now = new Date(),
 ): boolean {
   const deadlineAt = new Date(deadline.deadline_at).getTime();
   return (

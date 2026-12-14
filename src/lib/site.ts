@@ -78,6 +78,7 @@ export type ContentFreshness = {
   checkedSources: number;
   staleSources: number;
   newestCheck: string | null;
+  failedSources: number;
 };
 
 export function contentFreshness(
@@ -91,17 +92,25 @@ export function contentFreshness(
       checkedSources: 0,
       staleSources: 0,
       newestCheck: null,
+      failedSources: 0,
     };
 
-  const checks = active
-    .map((source) => {
-      const checked = source.last_checked_at ? new Date(source.last_checked_at) : null;
-      const validCheck = checked && !Number.isNaN(checked.getTime())
-        && checked.getTime() <= now.getTime() + CLOCK_SKEW_MS ? checked : null;
-      const intervalMs = Math.max(source.refresh_interval_minutes, 15) * 60_000;
-      const overdue = !validCheck || now.getTime() - validCheck.getTime() > intervalMs;
-      return { validCheck, overdue };
-    });
+  const validTime = (value: string | null) => {
+    if (!value) return null;
+    const date = new Date(value);
+    return Number.isFinite(+date) && +date <= now.getTime() + CLOCK_SKEW_MS ? date : null;
+  };
+  const checks = active.map((source) => {
+    const validCheck = validTime(source.last_checked_at);
+    const success = validTime(source.last_success_at);
+    // Both the scheduled ingester and reference-link checker record attempts
+    // separately from successful checks. A recent attempt is not fresh data.
+    const failed = Boolean(validCheck && (!success || +validCheck > +success));
+    const reliable = success;
+    const intervalMs = Math.max(source.refresh_interval_minutes, 15) * 60_000;
+    const overdue = failed || !reliable || now.getTime() - +reliable > intervalMs;
+    return { validCheck, overdue, failed };
+  });
   const currentChecks = checks.filter((check) => check.validCheck && !check.overdue);
   const newest = checks
     .flatMap((check) => (check.validCheck ? [check.validCheck] : []))
@@ -112,5 +121,6 @@ export function contentFreshness(
     checkedSources: checks.filter((check) => check.validCheck).length,
     staleSources: checks.filter((check) => check.overdue).length,
     newestCheck: newest?.toISOString() || null,
+    failedSources: checks.filter((check) => check.failed).length,
   };
 }

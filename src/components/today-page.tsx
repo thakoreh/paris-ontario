@@ -8,7 +8,11 @@ import {
   CloudSun,
   ArrowUpRight,
 } from "lucide-react";
-import type { Deadline, Match, Notice, Source } from "@/types";
+import type { Deadline, Location, Match, Notice, Source } from "@/types";
+import type { RoadImpact } from "@/lib/road-impact";
+import { householdActions } from "@/data/household-actions";
+import { filterParisEventListings } from "@/lib/paris-events";
+import { civicThisWeek, nearbyTown, splitParisMatches, withinResidentWeek } from "@/lib/resident-week";
 import { essentials, formatBriefingDate, quickTasks, todayContent } from "@/lib/today";
 import { rankMatches, relevantDeadline, scoreNotice } from "@/lib/relevance";
 import { changedSinceVisit } from "@/lib/resident-experience";
@@ -20,6 +24,8 @@ import { NoticeCard, DeadlineCard } from "./cards";
 import { BriefingRefresh } from "./briefing-refresh";
 import { PushSubscribe } from "./push-subscribe";
 import { SiteSearch } from "./site-search";
+import { ResidentWeek } from "./resident-week";
+import { ContributionLink } from "./contribution-link";
 
 const icons = [Construction, CalendarDays, Waves, CloudSun];
 
@@ -31,6 +37,8 @@ export function TodayPage({
   now = new Date(),
   roadSchedule,
   hasRoadProjects = false,
+  roadImpacts = [],
+  eventNotices,
   pushPublicKey = null,
 }: {
   notices: Notice[];
@@ -40,51 +48,53 @@ export function TodayPage({
   now?: Date;
   roadSchedule?: React.ReactNode;
   hasRoadProjects?: boolean;
+  roadImpacts?: RoadImpact[];
+  eventNotices?: Notice[];
   pushPublicKey?: string | null;
 }) {
   const p = usePersonal();
   const [limit, setLimit] = useState(6);
-  const places = p.areaScope === "nearby" ? p.locations : [];
+  const savedPlaces = p.preferences.radius_km > 0 ? p.locations : [];
+  const places = p.areaScope === "nearby" ? savedPlaces : [];
   const nearby = places.length > 0;
   const sourceById = new Map(sources.map((source) => [source.id, source]));
   const publicNow = notices.filter((notice) => isPublicNotice(notice, now));
-  const lanes = statusLanes(publicNow);
+  const lanes = statusLanes(publicNow, now, roadImpacts);
   const feedNotices = publicNow.filter((notice) => !isStatusNotice(notice));
-  const matches = rankMatches(
-    feedNotices.flatMap((notice) => {
-      if (!isPublicNotice(notice, now) || p.dismissed.includes(notice.id))
-        return [];
-      const match = scoreNotice(notice, places, p.preferences, now, deadlines);
-      return match ? [match] : [];
-    }),
-    (id) => sourceById.get(id)?.authority_level || "",
-  );
+  const activeNotices = feedNotices.filter((notice) =>
+    notice.category !== "event" && !p.dismissed.includes(notice.id));
+  const rankFor = (locations: Location[]) => rankMatches(activeNotices.flatMap((notice) => {
+    const match = scoreNotice(notice, locations, p.preferences, now, deadlines);
+    return match ? [match] : [];
+  }), (id) => sourceById.get(id)?.authority_level || "");
+  const townMatches = splitParisMatches(rankFor([]));
+  const savedMatches = savedPlaces.length ? splitParisMatches(rankFor(savedPlaces)).nearbyPlaces : [];
+  const stories = nearby ? savedMatches : townMatches.paris;
+  const townHall = stories.filter((m) => m.notice.category === "planning");
+  const briefing = stories.filter((m) => m.notice.category !== "planning");
   const deadlineList = nearby
     ? deadlines.filter((d) => relevantDeadline(d, places, p.preferences))
     : deadlines;
-  const content = todayContent(
-    matches.map((m) => m.notice),
-    deadlineList,
-    now,
-  );
-  // Weekend events retain a dedicated calendar section. Other verified events
-  // still belong in the local briefing, including weekday and upcoming listings.
-  const weekendIds = new Set(content.weekend.map((n) => n.id));
-  const stories = matches.filter((m) => !weekendIds.has(m.notice.id));
-  const townHall = stories.filter((m) => m.notice.category === "planning");
-  const briefing = stories.filter((m) => m.notice.category !== "planning");
+  const content = todayContent([], deadlineList, now);
   const [nextDeadline] = content.deadlines;
+  const combinedEventNotices = eventNotices || publicNow;
+  const weekEvents = filterParisEventListings(combinedEventNotices, { when: "week", tags: [] }, now);
+  const weekendEvents = filterParisEventListings(combinedEventNotices, { when: "weekend", tags: [] }, now);
   const updateSummary = nearby
     ? `Near your home: ${stories.length} update${stories.length === 1 ? "" : "s"}`
     : `Town briefing: ${stories.length} update${stories.length === 1 ? "" : "s"}`;
-  const weekendSummary = content.weekend.length
-    ? `This weekend: ${content.weekend.length} event${content.weekend.length === 1 ? "" : "s"}`
-    : "This weekend: nothing listed yet";
+  const weekendSummary = weekendEvents.length
+    ? `This weekend: ${weekendEvents.length} listed event${weekendEvents.length === 1 ? "" : "s"}`
+    : "Weekend listings are being updated";
   const leadWithRoads = !nearby && !stories.length && hasRoadProjects;
-  const showEmpty =
-    !stories.length &&
-    (nearby || (!hasRoadProjects && !content.weekend.length));
+  const showEmpty = !stories.length && (nearby || !hasRoadProjects);
   const fresh = contentFreshness(sources, now);
+  const incomplete = unavailable || fresh.state !== "current";
+  const roadsOfWeek = roadImpacts.filter((impact) =>
+    impact.status === "active" ||
+    (["upcoming", "tentative"].includes(impact.status) && withinResidentWeek(impact.startOn, now))).slice(0, 2);
+  const townHeadline = townMatches.paris.find((match) =>
+    match.notice.id !== savedMatches[0]?.notice.id);
   const renderCard = (m: Match) => (
     <div key={m.notice.id}>
       {changedSinceVisit(m.notice, p.lastVisitAt, now) && (
@@ -155,6 +165,18 @@ export function TodayPage({
           ))}
         </section>
       ) : null}
+      <ResidentWeek
+        now={now}
+        hasPlace={savedPlaces.length > 0}
+        incomplete={incomplete}
+        near={savedMatches[0]}
+        town={townHeadline}
+        roads={roadsOfWeek}
+        events={weekEvents}
+        household={householdActions(now)[0]}
+        civic={civicThisWeek(deadlines, now)}
+        sourceById={sourceById}
+      />
       <PushSubscribe publicKey={pushPublicKey} />
       <nav className="essentials-strip" aria-label="Today essentials">
         {essentials.map((tile, i) => {
@@ -185,7 +207,9 @@ export function TodayPage({
                 {unavailable
                   ? "Some notice data is unavailable."
                   : fresh.state === "attention"
-                    ? "Some sources are overdue."
+                    ? fresh.failedSources
+                      ? "Some source checks could not be verified."
+                      : "Some sources are overdue."
                     : fresh.state === "unknown"
                       ? "Source check history unavailable."
                       : "Sources checked on schedule."}
@@ -216,8 +240,10 @@ export function TodayPage({
                 </strong>
                 <p>
                   {nearby
-                    ? "Widen your view to include notices across town."
-                    : "Check the roadwork schedule and upcoming events below."}
+                    ? incomplete
+                      ? "We couldn’t verify all sources for this area. Check the town briefing or original sources."
+                      : "A quiet feed isn’t a guarantee there are no disruptions. You can still browse across Paris."
+                    : "Check roadwork, this week’s events, and original sources."}
                 </p>
                 {nearby && (
                   <button
@@ -237,18 +263,12 @@ export function TodayPage({
               {townHall.map(renderCard)}
             </section>
           )}
-          {content.weekend.length > 0 && (
-            <section>
-              <div className="section-heading">
-                <h2>This weekend</h2>
-                <Link href="/events">All events</Link>
-              </div>
-              {content.weekend.map((n) => (
-                <NoticeCard
-                  key={n.id}
-                  notice={n}
-                  source={sourceById.get(n.source_id)}
-                />
+          {!nearby && townMatches.nearbyTowns.length > 0 && (
+            <section className="brief-stories today-outside" aria-label="Nearby towns">
+              <p className="section-kicker">Outside Paris</p>
+              <h2>Nearby towns</h2>
+              {townMatches.nearbyTowns.slice(0, 3).map(({ notice }) => (
+                <p key={notice.id}><Link href={`/notice/${notice.slug}`}>{notice.title}</Link> · {nearbyTown(notice)}</p>
               ))}
             </section>
           )}
@@ -275,6 +295,11 @@ export function TodayPage({
                 </Link>
               ))}
             </nav>
+          </section>
+          <section className="brief-tasks" aria-label="Contribute to Paris Pulse">
+            <h2>From neighbours</h2>
+            <ContributionLink />
+            <Link href="/contact">Contact the team</Link>
           </section>
         </aside>
       </div>

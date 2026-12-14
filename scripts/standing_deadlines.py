@@ -38,7 +38,7 @@ NAMESPACE = uuid.UUID('7c1e5a20-9b8f-4e6d-a3c1-2f4b5d6e7a80')
 
 TAX_URL = 'https://www.brant.ca/property-taxes/paying-your-tax-bill/'
 GUIDE_URL = 'https://www.brant.ca/guide'
-ENGAGE_URL = 'https://engagebrant.ca/'
+WOODSLEE_SURVEY_URL = 'https://engagebrant.ca/woodsleepark/surveys/park-expansion-survey'
 
 # Verified on the County tax page for 2026 (gap audit item 1). The page
 # does not label interim versus final instalments. Re-verify each January.
@@ -71,12 +71,11 @@ ROWS = _tax_rows() + [
         'description': (
             'Last day to answer the County survey on the Woodslee Linear '
             'Park Expansion in Paris, the park near Hartley Avenue. The '
-            'survey is on EngageBrant, the County consultation platform; '
-            'open the Woodslee Linear Park Expansion project there.'
+            'survey asks about play equipment, seating, shade and other amenities.'
         ),
         'category': 'planning',
         'deadline_at': '2026-12-18T23:59:00-05:00',
-        'official_url': ENGAGE_URL,
+        'official_url': WOODSLEE_SURVEY_URL,
     },
     {
         'slug': 'winter-guide-release-2026',
@@ -87,7 +86,9 @@ ROWS = _tax_rows() + [
             'ahead of registration in January.'
         ),
         'category': 'recreation',
-        'deadline_at': '2026-12-17T09:00:00-05:00',
+        # The source gives a date, not a release time. Retain the row for
+        # the local day; the UI and calendar export show a date without a clock.
+        'deadline_at': '2026-12-17T23:59:59-05:00',
         'official_url': GUIDE_URL,
     },
     {
@@ -95,8 +96,8 @@ ROWS = _tax_rows() + [
         'title': 'Winter program registration opens',
         'description': (
             'Registration for County of Brant winter programs opens at '
-            '6:00 pm, through COB Connect (ActiveNet). Popular Paris '
-            'programs fill on the first night.'
+            '6:00 pm, through COB Connect (ActiveNet). Check your account '
+            'and find activity numbers in the guide before registration opens.'
         ),
         'category': 'recreation',
         'deadline_at': '2027-01-04T18:00:00-05:00',

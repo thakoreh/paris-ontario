@@ -142,7 +142,7 @@ RLS is enabled for every table. Locations, interests, matches, preferences and r
 
 With no Supabase configuration, the app enters explicitly labelled local demo mode. With Supabase configured, errors are displayed instead of silently substituting fictional production data. Email fallback returns `not_configured`, never a false delivery success. AI fallback returns original text. Generated summaries, if a provider is supplied, require editorial review.
 
-Correction requests, email contributions and support contact links are currently unavailable. The former public support-email setting is ignored; remove it from deployment build/runtime settings during an authorized rollout. Existing private community intake remains separately gated. See [private correction intake](docs/private-correction-intake.md) for the infrastructure assessment, setup requirements and cache/history limitations.
+Email contributions and support contact links are unavailable. The former public support-email setting stays ignored. The [private community pilot](docs/community-intake-pilot.md) prepares a source-backed tip, event and correction queue, but both intake flags default to off. See [private correction intake](docs/private-correction-intake.md) for the original mitigation and cache/history limitations.
 
 ## Editorial workflow
 

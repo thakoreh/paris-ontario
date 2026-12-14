@@ -27,6 +27,7 @@ import { calendarEvent, countdown } from "@/lib/calendar";
 import { usePersonal } from "./provider";
 import { ShareButton } from "./share-button";
 import { noticeSharePath } from "@/lib/share-link";
+import { residentDeadlineAction } from "@/data/civic-actions";
 const categoryIcons = {
   roads: Construction,
   construction: Construction,
@@ -64,6 +65,9 @@ export function NoticeCard({
     kind === "event" && n.start_at && localDateKey(n.start_at)
       ? new Date(n.start_at)
       : null;
+  const scopedArea = n.affected_area_text?.trim();
+  const namedArea = scopedArea && !/^paris(?:, ontario)?$/i.test(scopedArea)
+    ? scopedArea : null;
   const publicChange = latestPublicChangeAt(n);
   const updated =
     publicChange &&
@@ -127,9 +131,9 @@ export function NoticeCard({
               : "Event date not listed"}
           </p>
         )}
-        {kind === "change" && n.affected_area_text && !compact && (
+        {kind === "change" && namedArea && !compact && (
           <p className="notice-impact">
-            <strong>Affected area</strong> {n.affected_area_text}
+            <strong>Affected area</strong> {namedArea}
           </p>
         )}
         {kind === "business" && !compact && (
@@ -148,7 +152,7 @@ export function NoticeCard({
         <div className="notice-meta">
           <span>
             <MapPin size={13} />
-            {match?.match_reasons_json[0] || n.address_text || "All Paris"}
+            {match?.match_reasons_json[0] || n.address_text || namedArea || "Area not specified"}
           </span>
           {n.severity === "important" && (
             <span className="importance">Important</span>
@@ -240,6 +244,16 @@ export function DeadlineCard({
   full?: boolean;
 }) {
   const date = new Date(d.deadline_at);
+  const action = residentDeadlineAction(d);
+  const dateOnly = action?.dateOnly === true;
+  const dateLabel = dateOnly
+    ? date.toLocaleDateString("en-CA", {
+        timeZone: "America/Toronto",
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      })
+    : `${formatDate(d.deadline_at)} ET`;
   return (
     <article className="deadline-card">
       <div className="deadline-date">
@@ -265,9 +279,16 @@ export function DeadlineCard({
           {d.title}
         </Link>
         <div className="deadline-meta">
-          <span>{formatDate(d.deadline_at)} ET</span>
-          <DeadlineCountdown date={d.deadline_at} />
+          <time dateTime={dateOnly ? localDateKey(d.deadline_at) : d.deadline_at}>
+            {dateLabel}
+          </time>
+          {!dateOnly && <DeadlineCountdown date={d.deadline_at} />}
         </div>
+        {!full && action && action.label !== "Open the official source" && (
+          <a className="brief-link" href={action.href}>
+            {action.label}
+          </a>
+        )}
         {full && (
           <>
             <p>{d.description}</p>
@@ -278,12 +299,19 @@ export function DeadlineCard({
               >
                 <Download size={15} /> Add to calendar
               </button>
+              {action && (
+                <a className="button outline small" href={action.href}>
+                  {action.label}
+                </a>
+              )}
             </div>
-            <p className="card-source">
-              <a href={d.official_url} target="_blank" rel="noreferrer">
-                Official source
-              </a>
-            </p>
+            {action && action.label !== "Open the official source" && action.href !== d.official_url && (
+              <p className="card-source">
+                <a href={d.official_url} target="_blank" rel="noreferrer">
+                  Official source
+                </a>
+              </p>
+            )}
           </>
         )}
       </div>

@@ -57,33 +57,81 @@ async function mockIntake(
   return posts;
 }
 
-test("unavailable intake still offers a truthful preview but cannot send", async ({
+test("unavailable intake shows the reason and no dead-end form", async ({
   page,
 }, testInfo) => {
   const posts = await mockIntake(page, false);
   await page.goto("/share-update");
   await expect(page.getByRole("status")).toContainText(
-    "Private submissions are not available in this environment yet",
+    "Local update submissions are currently closed.",
   );
-  await fillDraft(page);
-  await page
-    .getByRole("button", { name: "Review my update", exact: true })
-    .click();
-  await expect(
-    page.getByRole("heading", { name: draft.title, exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByText("YOUR PREVIEW · NOT PUBLISHED", { exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Send for editor review", exact: true }),
-  ).toBeDisabled();
+  await expect(page.getByRole("main").locator("form, input, textarea")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Back to Today", exact: true })).toBeVisible();
   expect(posts).toEqual([]);
   await expectNoHorizontalOverflow(page);
   await page.screenshot({
     path: testInfo.outputPath("neighbourhood-share-unavailable.png"),
     fullPage: true,
   });
+});
+
+test("event and correction pages also hide their forms when intake is closed", async ({ page }) => {
+  const posts = await mockIntake(page, false);
+  for (const [route, state, next] of [
+    ["/submit-event", "Event submissions are currently closed.", "Browse local events"],
+    ["/suggest-correction", "Correction requests are currently unavailable.", "Check our sources"],
+  ]) {
+    const response = await page.goto(route);
+    expect(response?.status()).toBe(200);
+    await expect(page.getByRole("main").getByRole("status")).toContainText(state);
+    await expect(page.getByRole("main").locator("form, input, textarea")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: next, exact: true })).toBeVisible();
+  }
+  expect(posts).toEqual([]);
+});
+
+test("a source-backed correction joins the same private queue and remains unpublished", async ({ page }) => {
+  const posts = await mockIntake(page, true);
+  await page.goto("/notice/street-lighting-installation-on-powerline-road");
+  const correction = page.getByRole("region", { name: "Suggest a correction", exact: true });
+  await correction.getByRole("link", { name: "Suggest a correction", exact: true }).click();
+  await expect(page).toHaveURL(/\/suggest-correction$/);
+  await page.getByRole("textbox", { name: "Notice or listing title", exact: true }).fill("Street lighting work");
+  await page.getByRole("textbox", { name: "What needs to be corrected?", exact: true }).fill("The updated County page clarifies the work hours.");
+  await page.getByRole("textbox", { name: "Original source URL", exact: true }).fill(draft.source_url);
+  await page.getByRole("checkbox", { name: publicDetails, exact: true }).check();
+  await page.getByRole("button", { name: "Review my correction", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Correction: Street lighting work", exact: true })).toBeVisible();
+  expect(posts).toEqual([]);
+  await page.getByRole("button", { name: "Send for editor review", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Thanks. Your correction is pending editor review.", exact: true })).toBeVisible();
+  expect(posts).toEqual([{
+    ...draft,
+    title: "Correction: Street lighting work",
+    body: "The updated County page clarifies the work hours.",
+    category: "public_notice",
+    area: "all-paris",
+  }]);
+});
+
+test("an organizer event sends structured public details for private review only", async ({ page }) => {
+  const posts = await mockIntake(page, true);
+  await page.goto("/submit-event");
+  await page.getByRole("textbox", { name: "Event name", exact: true }).fill("Paris community skate");
+  await page.getByLabel("Date", { exact: true }).fill("2027-01-16");
+  await page.getByLabel("Start time", { exact: true }).fill("19:00");
+  await page.getByRole("textbox", { name: "Venue", exact: true }).fill("Syl Apps Community Centre");
+  await page.getByRole("textbox", { name: "What should neighbours know?", exact: true }).fill("A community drop-in skate open to neighbours.");
+  await page.getByRole("textbox", { name: "Your event link", exact: true }).fill(draft.source_url);
+  await page.getByRole("checkbox", { name: "These details are public and contain no private information.", exact: true }).check();
+  await page.getByRole("button", { name: "Send for editor review", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Thanks. Your event is pending editor review.", exact: true })).toBeVisible();
+  expect(posts).toEqual([expect.objectContaining({
+    category: "event",
+    title: "Paris community skate",
+    body: expect.stringContaining("Where: Syl Apps Community Centre."),
+    source_url: draft.source_url,
+  })]);
 });
 
 test("Share review can be edited and sends only public draft fields once for pending review", async ({

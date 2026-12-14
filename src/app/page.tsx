@@ -4,6 +4,8 @@ import { getPushConfig } from "@/lib/push";
 import { TodayPage } from "@/components/today-page";
 import { publicData } from "@/lib/repository";
 import { publicRouteMetadata } from "@/lib/seo";
+import { loadParisEventData } from "@/lib/load-paris-events";
+import { liveRoadNoticeDisplays } from "@/lib/resident-road-notices";
 
 export const dynamic = "force-dynamic";
 export const metadata = publicRouteMetadata({
@@ -17,15 +19,18 @@ export const metadata = publicRouteMetadata({
 // with the complete feed, rather than below a short streaming fallback.
 export default async function HomePage() {
   const now = new Date();
-  const [data, roads] = await Promise.all([publicData(now), loadRoadworks()]);
+  const [data, roads, events] = await Promise.all([publicData(now), loadRoadworks(now), loadParisEventData(now)]);
   return (
     <TodayPage
       {...data}
+      notices={liveRoadNoticeDisplays(data.notices, roads)}
       unavailable={!!data.error}
       now={now}
-      hasRoadProjects={Boolean(roads?.projects.length)}
+      hasRoadProjects={Boolean(roads && (roads.projects.length || roads.impacts.length))}
+      roadImpacts={roads?.impacts}
+      eventNotices={events.notices}
       pushPublicKey={getPushConfig().publicKey || null}
-      roadSchedule={<RoadSchedule report={roads} compact />}
+      roadSchedule={<RoadSchedule report={roads} now={now} compact />}
     />
   );
 }

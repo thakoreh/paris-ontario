@@ -43,10 +43,11 @@ function expectNoRecipient(html: string) {
 }
 
 describe("public contact privacy with a populated legacy setting", () => {
-  it("renders an honest unavailable correction state and preserves the original source", () => {
+  it("waits for private intake readiness and preserves the original source", () => {
     const html = renderToStaticMarkup(<NoticeDetail notice={notice} />);
     expect(html).toContain('aria-label="Suggest a correction"');
-    expect(html).toContain("Correction requests are currently unavailable");
+    expect(html).toContain("Checking submission availability");
+    expect(html).not.toContain('href="/suggest-correction"');
     expect(html).toContain(`href="${notice.official_url}"`);
     // The source survives as a quiet attribution line, never a showcased
     // call to leave the site.
@@ -57,7 +58,7 @@ describe("public contact privacy with a populated legacy setting", () => {
 
   it.each(["contact", "privacy"] as const)("keeps %s copy consistent without a contact recipient", (kind) => {
     const html = renderToStaticMarkup(<TrustPage kind={kind} />);
-    expect(html).toContain("Correction requests");
+    expect(html).toContain("correction");
     expect(html).toContain("currently unavailable");
     expect(html).toContain("Support requests are currently unavailable");
     expectNoRecipient(html);

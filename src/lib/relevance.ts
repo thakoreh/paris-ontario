@@ -1,5 +1,6 @@
 import type { Notice, Location, Preferences, Match, Deadline } from "@/types";
 import { categoryLabels } from "@/types";
+import { editorialEnd } from "@/data/editorial-notice-dates";
 export const severityRank = { info: 0, useful: 1, important: 2, urgent: 3 };
 export function haversine(
   a: { latitude: number; longitude: number },
@@ -16,7 +17,7 @@ export function haversine(
 export function isExpired(n: Notice, now = new Date()) {
   return (
     n.verification_status === "expired" ||
-    [n.expires_at, n.end_at].some(
+    [n.expires_at, n.end_at, editorialEnd(n)].some(
       (d) => d && new Date(d).getTime() <= now.getTime(),
     )
   );

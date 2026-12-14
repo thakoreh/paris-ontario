@@ -86,13 +86,13 @@ describe("content freshness", () => {
     for (const value of ["2099-01-01T00:00:00Z", "2026-10-18T19:05:00.001Z"]) {
       expect(formatSourceCheck(value, now)).toBe("Check time unavailable");
       expect(contentFreshness([source(value)], now)).toEqual({
-        state: "attention", checkedSources: 0, staleSources: 1, newestCheck: null,
+        state: "attention", checkedSources: 0, staleSources: 1, newestCheck: null, failedSources: 0,
       });
     }
     const tolerated = "2026-10-18T19:05:00.000Z";
     expect(formatSourceCheck(tolerated, now)).toMatch(/^Last checked /);
     expect(contentFreshness([source(tolerated)], now)).toEqual({
-      state: "current", checkedSources: 1, staleSources: 0, newestCheck: tolerated,
+      state: "current", checkedSources: 1, staleSources: 0, newestCheck: tolerated, failedSources: 0,
     });
     expect(formatSourceCheck(null, now)).toBe("Not checked yet");
     expect(formatSourceCheck("invalid", now)).toBe("Not checked yet");
@@ -118,7 +118,7 @@ describe("content freshness", () => {
       state: "attention", staleSources: 1,
     });
     expect(contentFreshness([source(null)], now)).toMatchObject({
-      state: "attention", checkedSources: 0, staleSources: 1, newestCheck: null,
+      state: "attention", checkedSources: 0, staleSources: 1, newestCheck: null, failedSources: 0,
     });
   });
 
