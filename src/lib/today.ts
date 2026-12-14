@@ -1,6 +1,18 @@
 import type { Deadline, Notice } from "@/types";
 import { filterEvents } from "./events";
 import { isPublicDeadline, isPublicNotice } from "./public-content";
+const briefingDate = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Toronto",
+  month: "short",
+  day: "numeric",
+});
+
+export function formatBriefingDate(date: string) {
+  // An all-day date is a local calendar label, not UTC midnight.
+  const value = /^\d{4}-\d{2}-\d{2}$/.test(date) ? `${date}T12:00:00Z` : date;
+  return briefingDate.format(new Date(value));
+}
+
 export const essentials = [
   { title: "Roadwork", url: "/roads" },
   { title: "Local events", url: "/events" },
