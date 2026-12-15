@@ -39,6 +39,9 @@ const reviewed = {
   status: "scheduled",
 } as const;
 
+// Recheck organizer cancellations before the current review cutoff.
+const holidayReviewed = { ...reviewed, checkedAt: "2026-12-15T08:58:00-05:00" } as const;
+
 export const reviewedParisEvents: readonly ParisReviewedEvent[] = [
   { ...reviewed, organizer: "library", key: "english-conversation-circle", title: "English Conversation Circle",
     start: "2026-12-15T10:30:00-05:00", end: "2026-12-15T12:00:00-05:00",
@@ -68,4 +71,16 @@ export const reviewedParisEvents: readonly ParisReviewedEvent[] = [
     start: "2026-12-22T18:30:00-05:00", end: "2026-12-22T19:30:00-05:00",
     details: "An evening public skate at the Brant Sports Complex, sponsored by the Lions Club of Paris. Check the County schedule before leaving.",
     url: "https://www.brant.ca/recreation-and-parks/explore-popular-programs/ice-skating/", tags: ["family", "free"] },
+  { ...holidayReviewed, organizer: "countySkating", key: "free-holiday-beginner-skate", title: "Free New Year's Eve beginner skate",
+    start: "2026-12-31T09:00:00-05:00", end: "2026-12-31T10:00:00-05:00",
+    details: "A beginner session at the Brant Sports Complex, sponsored by the Paris Optimist Club. Check the County's holiday schedule before heading out.",
+    url: parisEventOrganizers.countySkating.calendar, tags: ["family", "free"] },
+  { ...holidayReviewed, organizer: "countySkating", key: "free-holiday-skate", title: "Free New Year's Eve public skate",
+    start: "2026-12-31T10:30:00-05:00", end: "2026-12-31T11:30:00-05:00",
+    details: "A public skate at the Brant Sports Complex, sponsored by the Paris Optimist Club. This is a separate session from the earlier beginner skate.",
+    url: parisEventOrganizers.countySkating.calendar, tags: ["family", "free"] },
+  { ...holidayReviewed, organizer: "countySkating", key: "free-holiday-skate", title: "Free January 2 public skate",
+    start: "2027-01-02T18:00:00-05:00", end: "2027-01-02T19:00:00-05:00",
+    details: "An evening public skate at the Brant Sports Complex, sponsored by Forward Church. Check the County's holiday schedule before heading out.",
+    url: parisEventOrganizers.countySkating.calendar, tags: ["family", "free"] },
 ];
