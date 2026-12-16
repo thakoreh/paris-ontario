@@ -101,6 +101,19 @@ const dated: readonly DatedAction[] = [
       checkedAt,
     },
   },
+  {
+    startsOn: "2026-12-24",
+    through: "2027-01-01",
+    action: {
+      id: "syl-apps-turf-winter-break-2026",
+      title: "Syl Apps drop-in turf pauses Dec 24 to Jan 1",
+      description: "There are no drop-in turf programs at the Syl Apps Community Centre during winter break. This is a program pause, not a closure of the entire centre.",
+      action: "Check the County’s turf program schedule",
+      href: "https://www.brant.ca/recreation-and-parks/explore-popular-programs/turf-programs/",
+      source,
+      checkedAt: "2026-12-16",
+    },
+  },
   ...[
     ["2027-01-04", "2027-01-08", "Jan 4–8"],
     ["2027-01-11", "2027-01-15", "Jan 11–15"],
