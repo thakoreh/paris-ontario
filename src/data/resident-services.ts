@@ -62,11 +62,12 @@ export const residentServices: ResidentService[] = [
     title: "Find recreation programs",
     category: "Learning & recreation",
     description:
-      "Browse the County's seasonal guide for registered and drop-in activities, including fitness, sports, youth and 55+ programs. Confirm availability with the registration provider.",
-    action: "Open the recreation guide",
+      "Find the current recreation guide and activity numbers on the County page. Use COB Connect to confirm registration dates and availability.",
+    action: "Browse the County recreation guides",
     organization: "County of Brant",
     url: "https://www.brant.ca/recreation-and-parks/community-services-guides/",
-    checkedAt: "2026-09-15",
+    relatedLinks: [{ label: "Check registration in COB Connect", url: "https://www.brant.ca/COBConnect" }],
+    checkedAt: "2026-12-17",
     keywords:
       "swimming lessons sports kids family seniors camp fitness registration COB Connect",
   },

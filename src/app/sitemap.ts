@@ -24,6 +24,7 @@ const routes: SitemapEntry[] = [
   ["/explore", "daily", 0.7],
   ["/explore/trails", "monthly", 0.7],
   ["/explore/visiting", "monthly", 0.7],
+  ["/community", "monthly", 0.6],
   ["/services/council", "weekly", 0.7],
   ["/sources", "weekly", 0.8],
   ["/paris-ontario", "monthly", 0.9, "2026-09-15"],

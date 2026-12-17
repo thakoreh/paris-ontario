@@ -18,6 +18,7 @@ function pngDimensions(file: string) {
 describe("favicon assets", () => {
   it("ships square raster fallbacks at crawl-friendly sizes", () => {
     expect(pngDimensions("icon-192.png")).toEqual({ width: 192, height: 192 });
+    expect(pngDimensions("icon-512.png")).toEqual({ width: 512, height: 512 });
     expect(pngDimensions("apple-touch-icon.png")).toEqual({ width: 180, height: 180 });
   });
 
@@ -60,6 +61,7 @@ describe("favicon assets", () => {
       "favicon.ico",
       "icon.svg",
       "icon-192.png",
+      "icon-512.png",
       "apple-touch-icon.png",
       "manifest.webmanifest",
     ]) {

@@ -33,7 +33,7 @@ beforeEach(() => {
 });
 
 describe("profile navigation", () => {
-  it("renders exactly five destinations in each navigation and seven footer links", () => {
+  it("renders exactly five destinations in each navigation and eight footer links", () => {
     const html = renderToStaticMarkup(
       React.createElement(Shell, null, "Content"),
     );
@@ -56,6 +56,7 @@ describe("profile navigation", () => {
       "/privacy",
       "/terms",
       "/contact",
+      "/community",
       "/share-update",
     ]);
     // The Morning Edition shell carries the device home line under the
