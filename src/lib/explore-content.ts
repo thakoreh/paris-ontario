@@ -17,6 +17,16 @@ const trailsUrl =
 // review only the linked destination; no distances, hours or live status are asserted.
 export const trailEntries: ExploreEntry[] = [
   {
+    id: "paris-lions-park-winter-walk",
+    title: "Paris Lions Park winter walking loop",
+    description:
+      "The County maintains this loop in winter. Start at the playground, follow the Nith River around the baseball diamonds, and return to the playground. Check conditions before you go.",
+    category: "trails",
+    source_url: "https://www.brant.ca/recreation-and-parks/outdoor-courts-sports-and-trails/winter-outdoor-activities/",
+    reviewed_at: "2026-12-17",
+    organization: "County of Brant",
+  },
+  {
     id: "cambridge",
     title: "Cambridge to Paris Rail Trail",
     description:
