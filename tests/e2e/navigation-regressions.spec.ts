@@ -116,7 +116,7 @@ test("public tools remain within two taps and trust links appear once in the foo
   await page.goto("/explore");
   await expect(page.locator('main a[href="/paris-ontario"]')).toBeVisible();
   const footer = page.locator("footer");
-  await expect(footer.getByRole("link")).toHaveCount(7);
+  await expect(footer.getByRole("link")).toHaveCount(8);
   await expect(footer.locator('a[href="/about"]')).toHaveCount(1);
 });
 
