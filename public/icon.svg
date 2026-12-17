@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#214f43"/><path d="M10 33h12l6-15 9 29 6-14h11" stroke="#fff" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Paris Pulse</title>
+  <rect width="64" height="64" rx="15" fill="#214f43"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 22h38M15 36a8.5 8.5 0 0 1 17 0 8.5 8.5 0 0 1 17 0" stroke="#fff7e5" stroke-width="4.5"/>
+    <path d="M14 45c6 0 7-4 13-4s7 5 13 5c4 0 7-2 10-3" stroke="#f1c482" stroke-width="4.5"/>
+  </g>
+</svg>

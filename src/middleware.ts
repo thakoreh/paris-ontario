@@ -13,6 +13,7 @@ const staticRoutes = new Set([
   "/favicon.ico",
   "/icon.svg",
   "/icon-192.png",
+  "/icon-512.png",
   "/apple-touch-icon.png",
   "/today",
   "/roads",
@@ -23,6 +24,7 @@ const staticRoutes = new Set([
   "/explore",
   "/explore/trails",
   "/explore/visiting",
+  "/community",
   "/services/council",
   "/profile",
   "/paris-ontario",
@@ -187,6 +189,6 @@ export const middleware = createMiddleware();
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|icon.svg|icon-192.png|apple-touch-icon.png).*)",
+    "/((?!_next/static|_next/image|favicon.ico|icon.svg|icon-192.png|icon-512.png|apple-touch-icon.png).*)",
   ],
 };

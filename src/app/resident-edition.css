@@ -39,6 +39,12 @@
   color: var(--ink);
   text-decoration: none;
 }
+.edition-brand-mark {
+  flex: 0 0 auto;
+  width: clamp(32px, 4.8vw, 48px);
+  aspect-ratio: 1;
+  background: url("/icon.svg") center / contain no-repeat;
+}
 .edition-wordmark { display: grid; gap: 3px; min-width: 0; }
 .edition-wordmark strong {
   font: 700 clamp(30px, 4.6vw, 44px)/1 var(--edition-serif);
@@ -641,4 +647,20 @@
   .resident-edition .area-privacy { grid-column: 1 / -1; }
 
   .resident-edition .today-page .essentials-strip a { min-height: 44px; }
+}
+
+.resident-edition .edition-town-links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 1rem;
+}
+.resident-edition .edition-town-links a {
+  text-decoration: none;
+}
+.resident-edition .edition-town-links a:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+}
+@media (max-width: 560px) {
+  .resident-edition .edition-town-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

@@ -1,0 +1,16 @@
+.trivia summary {
+  cursor: pointer;
+  font-weight: 650;
+  min-block-size: 44px;
+  align-content: center;
+}
+.trivia[open] summary {
+  margin-block-end: 0.5rem;
+}
+.actions {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

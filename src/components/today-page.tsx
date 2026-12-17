@@ -177,6 +177,16 @@ export function TodayPage({
         civic={civicThisWeek(deadlines, now)}
         sourceById={sourceById}
       />
+      <nav className="explore-grid edition-town-links" aria-label="Discover more in Paris">
+        <Link className="panel explore-entry" href="/explore/visiting">
+          <strong>Plan a visit</strong>
+          <span>Downtown, a rainy-day outing, or a walk and a weekend event.</span>
+        </Link>
+        <Link className="panel explore-entry" href="/community">
+          <strong>Paris community</strong>
+          <span>Local trivia, conversation starters and ways to share a tip.</span>
+        </Link>
+      </nav>
       <PushSubscribe publicKey={pushPublicKey} />
       <nav className="essentials-strip" aria-label="Today essentials">
         {essentials.map((tile, i) => {

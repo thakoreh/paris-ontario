@@ -119,3 +119,44 @@ test("public tools remain within two taps and trust links appear once in the foo
   await expect(footer.getByRole("link")).toHaveCount(7);
   await expect(footer.locator('a[href="/about"]')).toHaveCount(1);
 });
+
+
+test("residents can reach visitor plans and the community quiz on any viewport", async ({ page, request }) => {
+  await page.goto("/");
+  const main = page.getByRole("main");
+  await expect(main.getByRole("heading", { name: "My Paris this week" })).toBeVisible();
+  const links = main.getByRole("navigation", { name: "Discover more in Paris" });
+  await links.getByRole("link", { name: /Plan a visit/ }).click();
+  await expect(page).toHaveURL(/\/explore\/visiting$/);
+  await expect(main.getByRole("heading", { level: 1 })).toHaveText("Plan a visit to Paris, Ontario");
+  for (const name of ["First time downtown", "Rainy-day outing", "A weekend walk and an event"]) {
+    await expect(main.getByRole("heading", { name })).toBeVisible();
+  }
+  await expect(main.getByRole("link", { name: "Browse weekend events" })).toHaveAttribute("href", "/events?when=weekend");
+  const noHorizontalOverflow = () => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
+  expect(await noHorizontalOverflow()).toBe(true);
+  await page.getByRole("contentinfo").getByRole("link", { name: "Community", exact: true }).click();
+  await expect(page).toHaveURL(/\/community$/);
+  await expect(main.getByRole("heading", { level: 1 })).toHaveText("Paris community");
+  const question = main.getByText("Which river does the Lions Park winter walking loop follow?", { exact: true });
+  const answer = main.getByText(/The Nith River. The loop starts/);
+  await expect(answer).toBeHidden();
+  await question.focus();
+  await question.press("Enter");
+  await expect(answer).toBeVisible();
+  await expect(main.getByText(/Public replies aren’t open/)).toBeVisible();
+  await expect(main.locator("form")).toHaveCount(0);
+  expect(await noHorizontalOverflow()).toBe(true);
+  for (const path of ["/share-update", "/submit-event", "/suggest-correction"]) {
+    const response = await request.get(path);
+    expect(response.ok(), path).toBe(true);
+  }
+  const icon = await request.get("/icon.svg");
+  expect(icon.ok()).toBe(true);
+  expect(icon.headers()["content-type"]).toContain("image/svg+xml");
+  expect(await icon.text()).toContain("Paris Pulse");
+  const manifest = await request.get("/manifest.webmanifest");
+  expect(manifest.ok()).toBe(true);
+  const { icons } = await manifest.json();
+  expect(icons).toEqual(expect.arrayContaining([expect.objectContaining({ src: "/icon-512.png", purpose: "maskable" })]));
+});

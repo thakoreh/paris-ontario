@@ -118,6 +118,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <header className="topbar neighbourhood-topbar">
           <div className="edition-header-inner">
             <Link className="brand" href="/" aria-label="Paris Pulse home">
+              <span className="edition-brand-mark" aria-hidden="true" />
               <span className="edition-wordmark">
                 <strong>Paris Pulse</strong>
                 <small>PARIS, ONTARIO</small>
@@ -183,6 +184,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
             <Link href="/contact">Contact</Link>
+            <Link href="/community">Community</Link>
             <Link href="/share-update">Share an update</Link>
           </div>
           <p>
