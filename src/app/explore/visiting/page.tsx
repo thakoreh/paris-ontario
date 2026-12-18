@@ -20,7 +20,8 @@ export default function Page() {
         <div className="explore-grid">
           <article className="panel explore-entry">
             <h3>First time downtown</h3>
-            <p>Start with a wander along Grand River Street North. Pick a coffee, lunch or shopping stop from the downtown directory, then leave time to explore the side streets.</p>
+            <p>Start with a wander along Grand River Street North. Pick a coffee, lunch or shopping stop from our local places guide, then leave time to explore the side streets.</p>
+            <Link className="text-link" href="/explore/places">Where to eat and shop</Link>
             <p>Driving in? Check the BIA parking map and follow posted signs.</p>
             <a className="text-link" href="https://downtownparis.ca/visiting-us/">Downtown BIA visitor guide and parking map</a>
           </article>

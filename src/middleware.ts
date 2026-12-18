@@ -24,6 +24,7 @@ const staticRoutes = new Set([
   "/explore",
   "/explore/trails",
   "/explore/visiting",
+  "/explore/places",
   "/community",
   "/services/council",
   "/profile",
