@@ -71,6 +71,7 @@ test("Explore and the visitor guide lead to named Paris restaurants and shops", 
   await expect(page).toHaveURL(/\/explore\/places$/);
   await expect(page.getByRole("heading", { name: "Where to eat and shop in Paris" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Juniper Dining Co." })).toBeVisible();
+  await expect(page.getByText("Grand opening: May 2026", { exact: false })).toBeVisible();
   const coffee = page.getByRole("navigation", { name: "Places by category" });
   await coffee.getByRole("link", { name: "Coffee & bakeries" }).click();
   await expect(page).toHaveURL(/#coffee-and-bakeries$/);
@@ -86,5 +87,10 @@ test("Explore and the visitor guide lead to named Paris restaurants and shops", 
 
   await page.goto("/explore/visiting");
   await page.getByRole("link", { name: "Where to eat and shop" }).click();
+  await expect(page).toHaveURL(/\/explore\/places$/);
+
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Discover more in Paris" })
+    .getByRole("link", { name: /Places to try/ }).click();
   await expect(page).toHaveURL(/\/explore\/places$/);
 });

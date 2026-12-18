@@ -8,7 +8,15 @@ export const metadata = publicRouteMetadata({
   path: "/explore/places",
 });
 
-const sections = [
+type Place = {
+  name: string;
+  address: string;
+  note: string;
+  url: string;
+  opening?: { label: string; source: string };
+};
+
+const sections: readonly { id: string; title: string; places: readonly Place[] }[] = [
   {
     id: "restaurants",
     title: "Sit-down meals",
@@ -17,18 +25,22 @@ const sections = [
         name: "Juniper Dining Co.",
         address: "7 Grand River St N",
         note: "A French-inspired dinner spot, with a menu drawing on Lyon’s cooking.",
-        url: "https://www.juniperdiningco.ca/contact/",
+        url: "https://www.juniperdiningco.ca/",
       },
       {
         name: "Il Posto Giusto Ristorante e Bakeria",
         address: "91 Grand River St N",
         note: "Go for an Italian dinner, or stop in for cannoli and baked treats.",
         url: "https://ilpostogiusto.ca/",
+        opening: {
+          label: "Grand opening: May 2026",
+          source: "https://www.granthaven.com/post/new-italian-eatery-brings-more-flavour-to-downtown-paris",
+        },
       },
       {
         name: "Tora Sushi",
         address: "3 Elm St, Unit 4",
-        note: "A Japanese and Korean menu when you want something other than a downtown café.",
+        note: "Sushi and Japanese and Korean dishes.",
         url: "https://www.torasushi.ca/",
       },
     ],
@@ -81,7 +93,7 @@ const sections = [
       },
     ],
   },
-] as const;
+];
 
 function directions(address: string) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -111,11 +123,14 @@ export default function Page() {
         <section key={id} aria-labelledby={id}>
           <h2 id={id}>{title}</h2>
           <div className="explore-grid">
-            {places.map(({ name, address, note, url }) => (
+            {places.map(({ name, address, note, url, opening }) => (
               <article key={name} className="panel explore-entry">
                 <h3>{name}</h3>
                 <p>{address} · Paris, Ontario</p>
                 <p>{note}</p>
+                {opening && (
+                  <p>{opening.label} · <a className="text-link" href={opening.source}>Paris Independent</a></p>
+                )}
                 <div className="action-row">
                   <a className="text-link" href={url} aria-label={`Official site for ${name}`}>Official site</a>
                   <a className="text-link" href={directions(address)} aria-label={`Directions to ${name}`}>Directions</a>

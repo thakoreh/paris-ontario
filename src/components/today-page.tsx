@@ -182,6 +182,10 @@ export function TodayPage({
           <strong>Plan a visit</strong>
           <span>Downtown, a rainy-day outing, or a walk and a weekend event.</span>
         </Link>
+        <Link className="panel explore-entry" href="/explore/places">
+          <strong>Places to try</strong>
+          <span>Find a dinner spot, a good coffee or a local shop.</span>
+        </Link>
         <Link className="panel explore-entry" href="/community">
           <strong>Paris community</strong>
           <span>Local trivia, conversation starters and ways to share a tip.</span>

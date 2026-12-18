@@ -653,6 +653,11 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-block: 1rem;
 }
+@media (min-width: 761px) {
+  .resident-edition .edition-town-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 .resident-edition .edition-town-links a {
   text-decoration: none;
 }
