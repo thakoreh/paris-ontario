@@ -592,7 +592,7 @@ small {
   background: transparent !important;
   width: 100%;
   padding: 9px 0 !important;
-  font-size: 11px !important;
+  font-size: 16px !important;
   min-width: 0;
 }
 .search-field input::placeholder {
@@ -968,8 +968,8 @@ small {
   font-size: 7px;
 }
 .deadline-card .icon-button {
-  width: 18px;
-  height: 24px;
+  width: 40px;
+  height: 40px;
 }
 .storm-link {
   display: flex;
@@ -1091,6 +1091,7 @@ small {
   color: var(--muted);
   font-size: 12px;
   font-weight: 500;
+  min-height: 44px;
 }
 .page-intro {
   font-size: 14px;
@@ -1166,6 +1167,7 @@ small {
   color: var(--muted);
   font-size: 11px;
   margin-bottom: 30px;
+  min-height: 44px;
 }
 .sample-callout,
 .message-box {
@@ -1322,7 +1324,8 @@ textarea {
   color: #4a453c;
   min-width: 0;
   width: 100%;
-  font-size: 13px;
+  /* 16px minimum: iOS Safari auto-zooms focused fields below this size. */
+  font-size: 16px;
 }
 textarea {
   min-height: 110px;
@@ -2106,7 +2109,7 @@ footer p {
     padding: 0 10px;
   }
   .search-field input {
-    font-size: 10px !important;
+    font-size: 16px !important;
   }
   .feed-toolbar {
     gap: 8px;
@@ -2420,7 +2423,7 @@ footer p {
     font-size: 10px;
   }
   .search-field input {
-    font-size: 12px !important;
+    font-size: 16px !important;
   }
   .filter-tabs button {
     font-size: 11px;
@@ -2552,7 +2555,7 @@ h3 { font-size: 16px; font-weight: 700; }
 .explore-grid.explore-trails { grid-template-columns: minmax(0, 1fr); }
 .explore-entry-compact { padding: 10px; }
 .explore-page .explore-entry-trail-preview { margin: 0; padding: 10px 12px; }
-.explore-entry-trail-preview > a { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 3px; width: 100%; color: var(--ink); }
+.explore-entry-trail-preview > a { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 3px; width: 100%; min-height: 44px; color: var(--ink); }
 .explore-entry-trail-preview h3 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.4; }
 .explore-trail-meta { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
 .explore-trail-source { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

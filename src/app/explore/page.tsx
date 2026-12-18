@@ -2,9 +2,9 @@ import Link from "next/link";
 import { ExplorePage } from "@/components/explore-page";
 import { publicRouteMetadata } from "@/lib/seo";
 export const metadata = publicRouteMetadata({
-  title: "Explore Paris, Ontario",
+  title: "Explore Paris, Ontario: trails, river, downtown and places to eat",
   description:
-    "Find official trail, river, downtown and visitor information for Paris, Ontario, alongside the local notice map.",
+    "Explore Paris, Ontario: the Cambridge to Paris Rail Trail, Grand River access, Penman's Dam, downtown shops and restaurants, and the local notice map.",
   path: "/explore",
 });
 export default function Page() {

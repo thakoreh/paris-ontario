@@ -122,6 +122,11 @@
   text-underline-offset: 3px;
   font-weight: 600;
 }
+.brief-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .brief-source a {
   min-height: 44px;
 }

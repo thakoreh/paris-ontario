@@ -33,9 +33,9 @@ describe("public-site configuration", () => {
       path.join(process.cwd(), "src/app/page.tsx"),
       "utf8",
     );
-    expect(page).toContain('"Paris, Ontario local updates and resources"');
+    expect(page).toContain('"Paris Pulse: Paris, Ontario events, things to do, news and local updates"');
     expect(page).toContain(
-      '"Source-linked local updates, practical resources and community information for Paris, Ontario."',
+      '"Paris, Ontario on one page: events and things to do, Penman\'s Dam and downtown dining for visitors, plus source-linked local news, road closures, power outage updates and deadlines for residents."',
     );
   });
 

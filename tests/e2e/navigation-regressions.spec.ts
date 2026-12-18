@@ -29,7 +29,8 @@ test("five destinations remain current through navigation and browser history", 
     const link = navigation.getByRole("link", { name, exact: true });
     await expect(link).toHaveAttribute("href", href);
     await link.click();
-    await expect(page).toHaveURL(new RegExp(`${href === "/" ? "/" : href}$`));
+    // First hit on a route compiles it in the dev server; allow for that.
+    await expect(page).toHaveURL(new RegExp(`${href === "/" ? "/" : href}$`), { timeout: 30_000 });
     await expect(link).toHaveAttribute("aria-current", "page");
     await expect(navigation.locator('[aria-current="page"]')).toHaveCount(1);
   }
@@ -127,16 +128,17 @@ test("residents can reach visitor plans and the community quiz on any viewport",
   await expect(main.getByRole("heading", { name: "My Paris this week" })).toBeVisible();
   const links = main.getByRole("navigation", { name: "Discover more in Paris" });
   await links.getByRole("link", { name: /Plan a visit/ }).click();
-  await expect(page).toHaveURL(/\/explore\/visiting$/);
+  // First hit on a route compiles it in the dev server; allow for that.
+  await expect(page).toHaveURL(/\/explore\/visiting$/, { timeout: 30_000 });
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Plan a visit to Paris, Ontario");
-  for (const name of ["First time downtown", "Rainy-day outing", "A weekend walk and an event"]) {
+  for (const name of ["A half day (about 3 hours)", "A full day"]) {
     await expect(main.getByRole("heading", { name })).toBeVisible();
   }
   await expect(main.getByRole("link", { name: "Browse weekend events" })).toHaveAttribute("href", "/events?when=weekend");
   const noHorizontalOverflow = () => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
   expect(await noHorizontalOverflow()).toBe(true);
   await page.getByRole("contentinfo").getByRole("link", { name: "Community", exact: true }).click();
-  await expect(page).toHaveURL(/\/community$/);
+  await expect(page).toHaveURL(/\/community$/, { timeout: 30_000 });
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Paris community");
   const question = main.getByText("Which river does the Lions Park winter walking loop follow?", { exact: true });
   const answer = main.getByText(/The Nith River. The loop starts/);

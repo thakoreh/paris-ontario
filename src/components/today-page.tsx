@@ -180,7 +180,11 @@ export function TodayPage({
       <nav className="explore-grid edition-town-links" aria-label="Discover more in Paris">
         <Link className="panel explore-entry" href="/explore/visiting">
           <strong>Plan a visit</strong>
-          <span>Downtown, a rainy-day outing, or a walk and a weekend event.</span>
+          <span>Penman&apos;s Dam, downtown dining, parking and a half or full day plan.</span>
+        </Link>
+        <Link className="panel explore-entry" href="/explore/places">
+          <strong>Places to try</strong>
+          <span>Find a dinner spot, a good coffee or a local shop.</span>
         </Link>
         <Link className="panel explore-entry" href="/community">
           <strong>Paris community</strong>
