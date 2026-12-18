@@ -48,7 +48,7 @@ export default async function VisitingPage() {
     <div className="page-wrap revamp-page">
       <FaqStructuredData />
       <p className="section-kicker">Visiting Paris</p>
-      <h1>Visiting Paris, Ontario</h1>
+      <h1>Plan a visit to Paris, Ontario</h1>
       <p>
         Paris is a small town where the Nith River meets the Grand, about 20
         minutes from Brantford and 30 from Cambridge. Most people spend 3 to

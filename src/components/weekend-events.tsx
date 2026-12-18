@@ -70,7 +70,7 @@ export function WeekendEvents({
           </div>
           <p>
             <Link className="text-link" href="/events?when=weekend">
-              See everything on this weekend
+              Browse weekend events
             </Link>
           </p>
         </>
@@ -78,11 +78,13 @@ export function WeekendEvents({
         <>
           <p>
             No dated events are listed for this Friday through Sunday yet.
-            Weekends fill in as organizers publish, so check the{" "}
-            <Link className="text-link" href="/events">
-              events page
-            </Link>{" "}
-            again before you come.
+            Weekends fill in as organizers publish, so check again before
+            you come.
+          </p>
+          <p>
+            <Link className="text-link" href="/events?when=weekend">
+              Browse weekend events
+            </Link>
           </p>
           <div className="explore-grid">
             <article className="panel explore-entry">
@@ -102,7 +104,7 @@ export function WeekendEvents({
                 shops and patios do not need a ticket or a date.
               </p>
               <Link className="text-link" href="/explore/places">
-                Where to eat and shop
+                Market and downtown listings
               </Link>
             </article>
             <article className="panel explore-entry">

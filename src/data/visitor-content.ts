@@ -26,7 +26,7 @@ export const visitorHighlights: VisitorHighlight[] = [
     description:
       "The downtown strip: independent shops, riverside restaurant patios and the Cobblestone Common river viewpoint, all within a few walkable blocks between the William Street bridge and Mechanic Street.",
     href: "/explore/places",
-    linkLabel: "Where to eat and shop",
+    linkLabel: "Places on the strip",
   },
   {
     id: "wincey-mills",
