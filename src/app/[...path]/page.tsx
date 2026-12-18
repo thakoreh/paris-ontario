@@ -86,9 +86,9 @@ export async function generateMetadata({
   let type: "website" | "article" = "website";
 
   if (homepage) {
-    title = "Paris, Ontario local updates and resources";
+    title = "Paris Pulse: Paris, Ontario events, things to do, news and local updates";
     description =
-      "Source-linked local updates, practical resources and community information for Paris, Ontario.";
+      "Paris, Ontario on one page: events and things to do, Penman's Dam and downtown dining for visitors, plus source-linked local news, road closures, power outage updates and deadlines for residents.";
   } else if (path[0] === "notice" && path.length === 2) {
     const notice =
       (await noticeBySlug(path[1])) || (await noticeBySlugArchived(path[1]));

@@ -86,11 +86,11 @@ describe("public sitemap coverage", () => {
     }) => ReturnType<typeof sitemap>;
 
     await expect(nextMetadataExport({ id: undefined })).resolves.toHaveLength(
-      20,
+      22,
     );
     expect(mocks.publicData).toHaveBeenCalledWith(expect.any(Date));
   });
-  it("preserves all 20 static routes and adds only eligible dynamic records", async () => {
+  it("preserves all 22 static routes and adds only eligible dynamic records", async () => {
     mocks.publicData.mockResolvedValue({
       notices: [
         notice(),
@@ -166,13 +166,17 @@ describe("public sitemap coverage", () => {
       "/roads",
       "/explore/trails",
       "/explore/visiting",
+      "/explore/visiting/penmans-dam",
+      "/explore/places",
       "/community",
       "/services/council",
       "/lost-pet",
     ])
       expect(staticUrls).toContain(`https://parispulse.ca${addedRoute}`);
-    expect(staticUrls).toHaveLength(20);
-    expect(new Set(staticUrls).size).toBe(20);
+    expect(staticUrls).toHaveLength(22);
+    expect(new Set(staticUrls).size).toBe(22);
+    expect(entries.find((entry) => entry.url.endsWith("/explore/places"))?.lastModified)
+      .toEqual(new Date("2026-12-17T00:00:00.000Z"));
     expect(urls).toEqual(
       expect.arrayContaining([
         "https://parispulse.ca/notice/verified-road-update",
@@ -237,7 +241,7 @@ describe("public sitemap coverage", () => {
     });
 
     const entries = await buildSitemap(fixedNow);
-    expect(entries).toHaveLength(20);
+    expect(entries).toHaveLength(22);
     expect(
       entries.every(
         (entry) =>

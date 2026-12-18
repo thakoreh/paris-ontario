@@ -9,9 +9,9 @@ import { liveRoadNoticeDisplays } from "@/lib/resident-road-notices";
 
 export const dynamic = "force-dynamic";
 export const metadata = publicRouteMetadata({
-  title: "Paris, Ontario local updates and resources",
+  title: "Paris Pulse: Paris, Ontario events, things to do, news and local updates",
   description:
-    "Source-linked local updates, practical resources and community information for Paris, Ontario.",
+    "Paris, Ontario on one page: events and things to do, Penman's Dam and downtown dining for visitors, plus source-linked local news, road closures, power outage updates and deadlines for residents.",
   path: "/",
 });
 

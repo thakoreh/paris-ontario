@@ -101,6 +101,27 @@ export function parisEventListings(notices: Notice[], now = new Date(), review: 
   }).sort((a, b) => Date.parse(a.notice.start_at!) - Date.parse(b.notice.start_at!));
 }
 
+function addDays(day: string, count: number) {
+  return new Date(Date.parse(`${day}T12:00:00Z`) + count * 86400000).toISOString().slice(0, 10);
+}
+
+/**
+ * Listings for the Friday to Sunday weekend: the weekend containing today
+ * when today is Friday, Saturday or Sunday, otherwise the coming weekend.
+ * Days are Toronto calendar days, matching eventDay.
+ */
+export function weekendEventListings(notices: Notice[], now = new Date()): ParisEventListing[] {
+  const today = eventDay(now);
+  const weekday = new Date(`${today}T12:00:00Z`).getUTCDay();
+  const offset = weekday === 6 ? -1 : weekday === 0 ? -2 : (5 - weekday + 7) % 7;
+  const friday = addDays(today, offset);
+  const end = addDays(friday, 3);
+  return parisEventListings(notices, now).filter(({ notice }) => {
+    const day = eventDay(notice.start_at!);
+    return day >= friday && day < end;
+  });
+}
+
 export function filterParisEventListings(notices: Notice[], filters: EventFilters, now = new Date()) {
   const entries = parisEventListings(notices, now);
   const visible = new Set(filterEvents(entries.map(item => item.notice), filters, now).map(item => item.id));

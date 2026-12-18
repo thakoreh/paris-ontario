@@ -276,7 +276,9 @@
   }
   .resident-edition .status-lane {
     display: grid;
-    grid-template-columns: 60px minmax(0, 1fr);
+    /* 76px fits the longest lane label (WEATHER) at 11px with 0.14em
+       tracking; at 60px it overflowed into the lane text. */
+    grid-template-columns: 76px minmax(0, 1fr);
     column-gap: 10px;
     border-right: 0;
     margin-right: 0;
@@ -415,6 +417,10 @@
   font: 600 20px/1.18 var(--edition-serif);
   letter-spacing: -.01em;
   text-decoration: none;
+  /* Grow the tap target to about 44px tall without moving the layout:
+     the negative margins cancel the padding in the card flow. */
+  padding-block: 10px;
+  margin-block: -10px;
 }
 .resident-edition .notice-card .notice-title:hover { text-decoration: underline; text-underline-offset: 3px; }
 .resident-edition .notice-card .notice-summary {
@@ -652,6 +658,11 @@
 .resident-edition .edition-town-links {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-block: 1rem;
+}
+@media (min-width: 761px) {
+  .resident-edition .edition-town-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 .resident-edition .edition-town-links a {
   text-decoration: none;

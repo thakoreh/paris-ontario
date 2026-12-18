@@ -1,5 +1,6 @@
 import localFont from "next/font/local";
 import { Newsreader, Libre_Franklin } from "next/font/google";
+import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "@/components/local-briefing.css";
@@ -86,6 +87,8 @@ export const viewport: Viewport = {
   themeColor: "#FAF6EC",
 };
 
+const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+
 export default function RootLayout({
   children,
 }: {
@@ -98,6 +101,20 @@ export default function RootLayout({
         <Provider>
           <Shell>{children}</Shell>
         </Provider>
+        {gaMeasurementId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${gaMeasurementId}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

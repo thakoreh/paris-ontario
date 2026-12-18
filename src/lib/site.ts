@@ -2,7 +2,7 @@ import type { Source } from "@/types";
 
 export const SITE_NAME = "Paris Pulse";
 export const SITE_DESCRIPTION =
-  "Source-linked local updates, deadlines and disruption information for Paris, Ontario.";
+  "Paris, Ontario events, things to do, places to eat and source-linked local updates: Penman's Dam, downtown, road closures, outages and deadlines.";
 
 export function normalizePublicUrl(value = process.env.NEXT_PUBLIC_APP_URL): URL | null {
   if (!value) return null;

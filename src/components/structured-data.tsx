@@ -27,6 +27,17 @@ export function StructuredData({ base }: { base: URL | null }) {
       inLanguage: "en-CA",
       areaServed: "Paris, Ontario, Canada",
     },
+    {
+      "@context": "https://schema.org",
+      "@type": "City",
+      "@id": `${url}#paris-ontario`,
+      name: "Paris, Ontario",
+      url: sitePath(base, "/paris-ontario"),
+      containedInPlace: {
+        "@type": "AdministrativeArea",
+        name: "County of Brant, Ontario, Canada",
+      },
+    },
   ];
 
   return (

@@ -44,6 +44,9 @@ export function ExplorePage() {
   return (
     <div className="page-wrap revamp-page explore-page">
       <PageIntro section="Explore" title="Explore Paris">Find a trail, plan a visit or see what’s nearby on the map.</PageIntro>
+      <div className="action-row">
+        <Link className="button outline" href="/explore/places">Where to eat and shop</Link>
+      </div>
       <div className="action-row explore-chips" aria-label="Explore categories">
         {exploreCategories.map((c) => (
           <button
