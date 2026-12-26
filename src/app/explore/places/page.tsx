@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ArrowUpRight, MapPin, Navigation } from "lucide-react";
+import { PageIntro } from "@/components/page-intro";
 import { publicRouteMetadata } from "@/lib/seo";
 
 export const metadata = publicRouteMetadata({
@@ -18,7 +20,11 @@ type Place = {
   opening?: { label: string; source: string };
 };
 
-const sections: readonly { id: string; title: string; places: readonly Place[] }[] = [
+const sections: readonly {
+  id: string;
+  title: string;
+  places: readonly Place[];
+}[] = [
   {
     id: "restaurants",
     title: "Sit-down meals",
@@ -39,7 +45,8 @@ const sections: readonly { id: string; title: string; places: readonly Place[] }
         cuisine: "Italian restaurant and bakery",
         opening: {
           label: "Grand opening: May 2026",
-          source: "https://www.granthaven.com/post/new-italian-eatery-brings-more-flavour-to-downtown-paris",
+          source:
+            "https://www.granthaven.com/post/new-italian-eatery-brings-more-flavour-to-downtown-paris",
         },
       },
       {
@@ -191,17 +198,17 @@ function directions(address: string) {
 
 export default function Page() {
   return (
-    <div className="page-wrap revamp-page">
+    <div className="page-wrap revamp-page companion-places">
       <PlacesStructuredData />
-      <p className="section-kicker">Places to try</p>
-      <h1>Where to eat and shop in Paris</h1>
-      <p>
+      <PageIntro section="Places to try" title="Where to eat and shop in Paris">
         Find a dinner spot, a coffee break or a local shop to browse. These are
         a few editorial picks, not rankings or a complete directory.
-      </p>
+      </PageIntro>
       <nav aria-label="Places by category" className="action-row explore-chips">
         {sections.map(({ id, title }) => (
-          <a key={id} className="button outline" href={`#${id}`}>{title}</a>
+          <a key={id} className="button outline" href={`#${id}`}>
+            {title}
+          </a>
         ))}
       </nav>
       <p>
@@ -212,30 +219,60 @@ export default function Page() {
         <section key={id} aria-labelledby={id}>
           <h2 id={id}>{title}</h2>
           <div className="explore-grid">
-            {places.map(({ name, address, note, url, cuisine, setting, opening }) => (
-              <article key={name} className="panel explore-entry">
-                <h3>{name}</h3>
-                <p>{address} · Paris, Ontario</p>
-                <p>{note}</p>
-                {cuisine && <p>{cuisine}</p>}
-                {setting && <p>{setting}</p>}
-                {opening && (
-                  <p>{opening.label} · <a className="text-link" href={opening.source}>Paris Independent</a></p>
-                )}
-                <div className="action-row">
-                  <a className="text-link" href={url} aria-label={`Official site for ${name}`}>Official site</a>
-                  <a className="text-link" href={directions(address)} aria-label={`Directions to ${name}`}>Directions</a>
-                </div>
-              </article>
-            ))}
+            {places.map(
+              ({ name, address, note, url, cuisine, setting, opening }) => (
+                <article key={name} className="panel explore-entry">
+                  <h3>{name}</h3>
+                  <p className="companion-place-address">
+                    <MapPin size={16} aria-hidden="true" /> {address} · Paris,
+                    Ontario
+                  </p>
+                  <p>{note}</p>
+                  {cuisine && <p>{cuisine}</p>}
+                  {setting && <p>{setting}</p>}
+                  {opening && (
+                    <p>
+                      {opening.label} ·{" "}
+                      <a className="text-link" href={opening.source}>
+                        Paris Independent
+                      </a>
+                    </p>
+                  )}
+                  <div className="action-row companion-place-actions">
+                    <a
+                      className="button outline"
+                      href={url}
+                      aria-label={`Official site for ${name}`}
+                    >
+                      Official site{" "}
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                    <a
+                      className="button outline"
+                      href={directions(address)}
+                      aria-label={`Directions to ${name}`}
+                    >
+                      Directions <Navigation size={16} aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+              ),
+            )}
           </div>
         </section>
       ))}
       <section aria-labelledby="more-places">
         <h2 id="more-places">Keep exploring</h2>
         <div className="action-row">
-          <Link className="button outline" href="/explore/visiting">Plan a visit</Link>
-          <a className="button outline" href="https://downtownparis.ca/visiting-us/">Downtown Paris BIA directory and parking</a>
+          <Link className="button outline" href="/explore/visiting">
+            Plan a visit
+          </Link>
+          <a
+            className="button outline"
+            href="https://downtownparis.ca/visiting-us/"
+          >
+            Downtown Paris BIA directory and parking
+          </a>
         </div>
       </section>
     </div>

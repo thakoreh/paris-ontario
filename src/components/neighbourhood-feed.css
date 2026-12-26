@@ -14,12 +14,12 @@
   color: var(--pp-accent);
 }
 .coverage-status-attention {
-  border-color: #e4d5ad;
-  background: #fbf6e9;
-  color: #664e29;
+  border-color: var(--pp-line);
+  background: var(--pp-alert-bg);
+  color: var(--pp-alert);
 }
 .coverage-status-attention > svg {
-  color: #a36e2c;
+  color: var(--pp-alert);
 }
 .coverage-status-unknown {
   border-color: var(--pp-line);

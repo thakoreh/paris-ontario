@@ -26,7 +26,9 @@ test("the resident edition stays readable across public, account and trust pages
         page.getByRole("link", { name: "Paris Pulse home" }),
       ).toBeVisible();
       if (width <= 540 && path === "/") {
-        const location = await page.locator(".area-context-label").boundingBox();
+        const location = await page
+          .locator(".area-context-label")
+          .boundingBox();
         const edit = await page.locator(".area-edit").boundingBox();
         const privacy = await page.locator(".area-privacy").boundingBox();
         expect(location && edit && privacy).toBeTruthy();
@@ -51,10 +53,12 @@ test("the home search is before the briefing and keeps results on Paris Pulse", 
   await page.setViewportSize({ width: 320, height: 780 });
   await page.goto("/");
   const search = page.getByRole("searchbox", { name: "Search Paris Pulse" });
-  const navigation = page.getByRole("navigation", { name: "Mobile navigation" });
+  const navigation = page.getByRole("navigation", {
+    name: "Mobile navigation",
+  });
   await expect(search).toBeInViewport({ ratio: 1 });
-  const searchBottom = (await search.boundingBox())!.y +
-    (await search.boundingBox())!.height;
+  const searchBottom =
+    (await search.boundingBox())!.y + (await search.boundingBox())!.height;
   const navigationBounds = await navigation.boundingBox();
   if (navigationBounds) expect(searchBottom).toBeLessThan(navigationBounds.y);
   const searchPosition = (await search.boundingBox())?.y ?? Infinity;
@@ -62,8 +66,11 @@ test("the home search is before the briefing and keeps results on Paris Pulse", 
   // stories section is "Town briefing" without a home set and "Near
   // your home" with one, and the search sits above both.
   const sectionPosition =
-    (await page.getByRole("heading", { name: /Near your home|Town briefing/ }).boundingBox())
-      ?.y ?? -1;
+    (
+      await page
+        .getByRole("heading", { name: /Near your home|Town briefing/ })
+        .boundingBox()
+    )?.y ?? -1;
   expect(searchPosition).toBeLessThan(sectionPosition);
   await search.fill("garbage");
   const results = page.getByRole("region", { name: "Site search" });
@@ -73,12 +80,17 @@ test("the home search is before the briefing and keeps results on Paris Pulse", 
   await expect(results.locator('h3 a[href^="/"]').first()).toBeVisible();
 });
 
-test("design foundations align the edition and keep key actions reachable", async ({ page, isMobile }) => {
+test("design foundations align the edition and keep key actions reachable", async ({
+  page,
+  isMobile,
+}) => {
   const width = isMobile ? 390 : 1440;
   await page.setViewportSize({ width, height: 900 });
   await page.goto("/");
   await expect(page.locator("main h1")).toBeVisible();
-  await expect(page.locator(".area-context-label strong")).not.toHaveText("Loading your area…");
+  await expect(page.locator(".area-context-label strong")).not.toHaveText(
+    "Loading your area…",
+  );
   const header = await page.locator(".edition-header-inner").boundingBox();
   const content = await page.locator(".today-page").boundingBox();
   const footer = await page.locator("footer").boundingBox();
@@ -87,10 +99,14 @@ test("design foundations align the edition and keep key actions reachable", asyn
   expect(Math.abs(header!.width - content!.width)).toBeLessThanOrEqual(1);
   expect(Math.abs(header!.x - footer!.x)).toBeLessThanOrEqual(1);
 
-  const nav = page.getByRole("navigation", { name: isMobile ? "Mobile navigation" : "Main navigation" });
+  const nav = page.getByRole("navigation", {
+    name: isMobile ? "Mobile navigation" : "Main navigation",
+  });
   await expect(nav).toBeVisible();
   for (const name of ["Today", "Roads", "Events", "Explore", "Services"]) {
-    const box = await nav.getByRole("link", { name, exact: true }).boundingBox();
+    const box = await nav
+      .getByRole("link", { name, exact: true })
+      .boundingBox();
     expect(box?.height, name).toBeGreaterThanOrEqual(44);
     expect(box?.width, name).toBeGreaterThanOrEqual(44);
   }
@@ -102,12 +118,60 @@ test("design foundations align the edition and keep key actions reachable", asyn
 
   // The same CSS focus ring is visible on the keyboard skip destination.
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  await expect(
+    page.getByRole("link", { name: "Skip to content" }),
+  ).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
 
   // Emulate a reader choosing a larger root text size, not a device pixel ratio.
-  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
-  await expect(page.getByRole("searchbox", { name: "Search Paris Pulse" })).toBeVisible();
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+  });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - innerWidth,
+    ),
+  ).toBeLessThanOrEqual(1);
+  await expect(
+    page.getByRole("searchbox", { name: "Search Paris Pulse" }),
+  ).toBeVisible();
+});
+
+test("the companion keeps discovery and event controls upfront", async ({
+  page,
+}) => {
+  await page.goto("/events");
+  const heading = page.getByRole("heading", { name: "What’s on", exact: true });
+  const search = page.getByRole("searchbox", { name: "Search events" });
+  const weekend = page.getByRole("heading", { name: "This weekend in Paris" });
+  await expect(heading).toBeVisible();
+  await expect(search).toBeVisible();
+  await expect(weekend).toBeVisible();
+  expect((await heading.boundingBox())!.y).toBeLessThan(
+    (await search.boundingBox())!.y,
+  );
+  expect((await search.boundingBox())!.y).toBeLessThan(
+    (await weekend.boundingBox())!.y,
+  );
+  await page.goto("/explore/places");
+  await expect(
+    page.getByRole("heading", { name: "Where to eat and shop in Paris" }),
+  ).toBeVisible();
+  const official = page.getByRole("link", {
+    name: "Official site for Juniper Dining Co.",
+  });
+  const directions = page.getByRole("link", {
+    name: "Directions to Juniper Dining Co.",
+  });
+  await expect(official).toHaveAttribute(
+    "href",
+    "https://www.juniperdiningco.ca/",
+  );
+  await expect(directions).toHaveAttribute(
+    "href",
+    /^https:\/\/www\.google\.com\/maps\/search/,
+  );
+  for (const link of [official, directions])
+    expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
 });

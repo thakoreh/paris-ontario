@@ -4,7 +4,7 @@ test("public notices, filters, map and quiet source attribution", async ({ page 
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "The Paris briefing" }),
+    page.getByRole("heading", { name: "What’s happening near you?" }),
   ).toBeVisible();
   await expect(page.locator(".demo-banner")).toHaveCount(0);
   await page.goto("/app/map");
@@ -33,7 +33,7 @@ test("guest preferences, saved notices and reminders persist without sign-in", a
 }) => {
   await page.goto("/app");
   await expect(
-    page.getByRole("heading", { name: "The Paris briefing" }),
+    page.getByRole("heading", { name: "What’s happening near you?" }),
   ).toBeVisible();
   await page.goto("/app/map");
   await page.locator(".notice-card .bookmark").first().click();
@@ -122,7 +122,7 @@ test("readers need no sign-in and guest data can be cleared", async ({ page }) =
   await page.goto("/login");
   await page.getByRole("link", { name: "Continue to the front page" }).click();
   await expect(
-    page.getByRole("heading", { name: "The Paris briefing" }),
+    page.getByRole("heading", { name: "What’s happening near you?" }),
   ).toBeVisible();
   await page.goto("/app/map");
   await page.locator(".notice-card .bookmark").first().click();

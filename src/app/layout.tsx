@@ -1,5 +1,4 @@
 import localFont from "next/font/local";
-import { Newsreader, Libre_Franklin } from "next/font/google";
 import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import "./design-tokens.css";
@@ -7,6 +6,7 @@ import "./globals.css";
 import "@/components/local-briefing.css";
 import "./resident-edition.css";
 import "./design-system.css";
+import "./town-companion.css";
 import { Provider } from "@/components/provider";
 import { Shell } from "@/components/shell";
 import { StructuredData } from "@/components/structured-data";
@@ -19,31 +19,13 @@ import {
 } from "@/lib/site";
 import { SOCIAL_IMAGE_ALT, SOCIAL_IMAGE_PATH } from "@/lib/seo";
 
-const inter = localFont({
-  src: "./fonts/inter-latin-variable.woff2",
-  weight: "100 900",
+// Locally hosted variable font: no third-party request from a resident's browser.
+const dmSans = localFont({
+  src: "./fonts/dm-sans-latin-variable.woff2",
+  weight: "100 1000",
   display: "swap",
   fallback: ["system-ui"],
-  variable: "--font-inter",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: "variable",
-  axes: ["opsz"],
-  display: "swap",
-  fallback: ["Georgia", "serif"],
-  variable: "--font-newsreader",
-});
-
-const franklin = Libre_Franklin({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: "variable",
-  display: "swap",
-  fallback: ["system-ui", "sans-serif"],
-  variable: "--font-franklin",
+  variable: "--font-companion",
 });
 
 const siteUrl = normalizePublicUrl();
@@ -86,7 +68,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#FAF6EC",
+  themeColor: "#F5F8F7",
 };
 
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
@@ -98,7 +80,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en-CA">
-      <body className={`${inter.variable} ${newsreader.variable} ${franklin.variable}`}>
+      <body className={`${dmSans.variable}`}>
         <StructuredData base={siteUrl} />
         <Provider>
           <Shell>{children}</Shell>

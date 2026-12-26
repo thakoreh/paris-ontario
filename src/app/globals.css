@@ -23,8 +23,9 @@
    defined there too; at :root they would resolve against an unset variable
    and invalidate every font shorthand that uses them. */
 body {
-  --edition-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
-  --edition-label: var(--font-franklin), system-ui, sans-serif;
+  --edition-serif: var(--font-companion), system-ui, sans-serif;
+  --font-inter: var(--font-companion);
+  --edition-label: var(--font-companion), system-ui, sans-serif;
 }
 * {
   box-sizing: border-box;
@@ -338,14 +339,14 @@ small {
 }
 .demo-banner {
   min-height: var(--pp-target);
-  background: #f0efdf;
+  background: var(--pp-tint);
   color: var(--muted);
   display: flex;
   justify-content: space-between;
   gap: var(--pp-space-12);
   padding: var(--pp-space-8) var(--pp-space-40);
   font-size: var(--pp-type-12);
-  border-bottom: 1px solid #e7e5d2;
+  border-bottom: 1px solid var(--pp-line);
 }
 .demo-banner strong {
   font-size: var(--pp-type-12);
@@ -360,12 +361,12 @@ small {
   white-space: nowrap;
 }
 .archive-banner {
-  background: #f0efdf;
+  background: var(--pp-tint);
   color: var(--muted);
   padding: var(--pp-space-8) var(--pp-space-40);
   font-size: var(--pp-type-12);
   text-align: center;
-  border-bottom: 1px solid #e7e5d2;
+  border-bottom: 1px solid var(--pp-line);
 }
 .page-wrap {
   max-width: 1470px;
@@ -450,7 +451,7 @@ small {
   border-radius: var(--pp-radius-8);
 }
 .stat-icon.amber {
-  background: #faf4e7;
+  background: var(--pp-alert-bg);
   color: var(--muted);
 }
 .stat-icon.blue {
@@ -513,8 +514,8 @@ small {
   min-width: 0;
 }
 .attention-card.warm {
-  background: #f6f0e5;
-  border-color: #e8e0d1;
+  background: var(--pp-alert-bg);
+  border-color: var(--pp-line);
 }
 .attention-top {
   display: flex;
@@ -877,10 +878,10 @@ small {
   box-shadow: 0 1px 7px #4a453c40;
 }
 .marker-cluster-small {
-  background: #33565e40 !important;
+  background: color-mix(in srgb, var(--pp-accent) 25%, transparent) !important;
 }
 .marker-cluster-small div {
-  background: #33565ecc !important;
+  background: color-mix(in srgb, var(--pp-accent) 80%, transparent) !important;
   color: var(--pp-white) !important;
 }
 .leaflet-control-attribution {
@@ -1171,8 +1172,8 @@ small {
 .message-box {
   padding: var(--pp-space-12) var(--pp-space-16);
   border-radius: var(--pp-radius-8);
-  background: #f2efdf;
-  border: 1px solid #e5dec4;
+  background: var(--pp-tint);
+  border: 1px solid var(--pp-line);
   color: var(--muted);
   font-size: var(--pp-type-12);
   line-height: 1.7;
@@ -1224,8 +1225,8 @@ small {
 .emergency-banner {
   display: flex;
   gap: var(--pp-space-16);
-  background: #f3eadf;
-  border: 1px solid #e8d9c9;
+  background: var(--pp-alert-bg);
+  border: 1px solid var(--pp-line);
   padding: var(--pp-space-24);
   border-radius: var(--pp-radius-8);
   color: var(--muted);

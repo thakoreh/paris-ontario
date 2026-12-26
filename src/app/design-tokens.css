@@ -1,11 +1,11 @@
-/* Paris Pulse · Morning Edition foundations
+/* Paris Pulse · Town Companion foundations
  * All component spacing derives from a single 4px (0.25rem) step.
  * See docs/FRONTEND_DESIGN_SYSTEM.md for roles, grids and exceptions.
  */
 :root {
-  --pp-space-4: .25rem;
-  --pp-space-8: .5rem;
-  --pp-space-12: .75rem;
+  --pp-space-4: 0.25rem;
+  --pp-space-8: 0.5rem;
+  --pp-space-12: 0.75rem;
   --pp-space-16: 1rem;
   --pp-space-20: 1.25rem;
   --pp-space-24: 1.5rem;
@@ -29,8 +29,8 @@
   --pp-space-120: 7.5rem;
   --pp-space-128: 8rem;
 
-  --pp-type-12: .75rem;
-  --pp-type-14: .875rem;
+  --pp-type-12: 0.75rem;
+  --pp-type-14: 0.875rem;
   --pp-type-16: 1rem;
   --pp-type-18: 1.125rem;
   --pp-type-20: 1.25rem;
@@ -49,27 +49,27 @@
   --pp-text-section: var(--pp-type-24);
   --pp-text-title: clamp(var(--pp-type-36), 5vw, var(--pp-type-56));
 
-  --pp-ink: #1c1a16;
-  --pp-ink-soft: #4a453c;
-  --pp-muted: #6e6759;
-  --pp-accent: #33565e;
-  --pp-paper: #faf6ec;
-  --pp-card: #fffdf6;
+  --pp-ink: #122b25;
+  --pp-ink-soft: #334842;
+  --pp-muted: #52675f;
+  --pp-accent: #07543f;
+  --pp-paper: #f5f8f7;
+  --pp-card: #ffffff;
   --pp-white: #ffffff;
-  --pp-line: #d8d0bc;
-  --pp-tint: #f3eddd;
-  --pp-stone: #b07d2b;
-  --pp-alert: #7a2e12;
-  --pp-alert-bg: #f7e8dc;
-  --pp-spot: #9e2b1e;
-  --pp-focus: #33565e;
+  --pp-line: #d3dfda;
+  --pp-tint: #e6f1ed;
+  --pp-stone: #8a611d;
+  --pp-alert: #75440c;
+  --pp-alert-bg: #fff2db;
+  --pp-spot: #8d291a;
+  --pp-focus: #07543f;
   --pp-focus-ring: 2px solid var(--pp-focus);
   --pp-focus-offset: var(--pp-space-4);
-  --pp-control-border: #81796a;
+  --pp-control-border: #638078;
 
-  --pp-radius-4: .25rem;
-  --pp-radius-8: .5rem;
-  --pp-radius-12: .75rem;
+  --pp-radius-4: 0.25rem;
+  --pp-radius-8: 0.5rem;
+  --pp-radius-12: 0.75rem;
   --pp-radius-16: 1rem;
   --pp-radius-24: 1.5rem;
   --pp-radius-pill: 999px;
@@ -78,7 +78,7 @@
 
   /* One content keyline; 24-column proportions, implemented with fr tracks
      so gaps don't accumulate. None of these dimensions constrain text height. */
-  --pp-content-max: 72rem;
+  --pp-content-max: 80rem;
   --pp-reading-max: 50rem;
   --pp-gutter: clamp(var(--pp-space-16), 4vw, var(--pp-space-40));
   --pp-grid-gap: var(--pp-space-24);

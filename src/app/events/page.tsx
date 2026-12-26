@@ -14,11 +14,20 @@ export default async function Page() {
   const now = new Date();
   const data = await loadParisEventData(now);
   return (
-    <>
-      <div className="page-wrap revamp-page">
-        <WeekendEvents notices={data.notices} now={now} />
-      </div>
-      <Suspense fallback={<div className="page-wrap"><h1>What&apos;s on</h1></div>}><EventsPage notices={data.notices} sources={data.sources} unavailable={data.unavailable} now={now.toISOString()} /></Suspense>
-    </>
+    <Suspense
+      fallback={
+        <div className="page-wrap">
+          <h1>What&apos;s on</h1>
+        </div>
+      }
+    >
+      <EventsPage
+        notices={data.notices}
+        sources={data.sources}
+        unavailable={data.unavailable}
+        now={now.toISOString()}
+        weekend={<WeekendEvents notices={data.notices} now={now} />}
+      />
+    </Suspense>
   );
 }

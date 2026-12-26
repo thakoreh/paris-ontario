@@ -62,13 +62,13 @@ describe("public hygiene", () => {
   });
   it("loads the specified font and keeps the theme compatibility alias", () => {
     const layout = readFileSync("src/app/layout.tsx", "utf8");
-    expect(layout).toContain('src: "./fonts/inter-latin-variable.woff2"');
-    expect(layout).toContain('weight: "100 900"');
+    expect(layout).toContain('src: "./fonts/dm-sans-latin-variable.woff2"');
+    expect(layout).toContain('weight: "100 1000"');
     expect(layout).toContain('fallback: ["system-ui"]');
     const css = readFileSync("src/app/globals.css", "utf8");
     expect(css).toContain("--green: var(--river)");
     expect(css).toContain("--ink: var(--pp-ink)");
-    expect(readFileSync("src/app/design-tokens.css", "utf8")).toContain("--pp-ink: #1c1a16");
+    expect(readFileSync("src/app/design-tokens.css", "utf8")).toContain("--pp-ink: #122b25");
     expect(layout).toContain('import "./design-tokens.css"');
     expect(layout).toContain('import "./resident-edition.css"');
   });

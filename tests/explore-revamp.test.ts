@@ -21,9 +21,17 @@ import { verifiedPreview } from "@/data/verified-preview";
 import type { Notice } from "@/types";
 import { defaultPreferences } from "@/config/community";
 vi.mock("@/components/provider", () => ({
-  usePersonal: () => ({ locations: [], dismissed: [], preferences: defaultPreferences, areaScope: "all", ready: true }),
+  usePersonal: () => ({
+    locations: [],
+    dismissed: [],
+    preferences: defaultPreferences,
+    areaScope: "all",
+    ready: true,
+  }),
 }));
-vi.mock("@/components/briefing-refresh", () => ({ BriefingRefresh: () => null }));
+vi.mock("@/components/briefing-refresh", () => ({
+  BriefingRefresh: () => null,
+}));
 vi.mock("@/components/cards", () => ({
   NoticeCard: () => null,
   DeadlineCard: () => null,
@@ -175,9 +183,14 @@ describe("Today", () => {
     expect(content.notices).toEqual([]);
   });
   it("shows current notices instead of the quiet week when there are no events or deadlines", () => {
-    const html = renderToStaticMarkup(createElement(TodayPage, {
-      notices: [notice({ category: "recreation" })], deadlines: [], sources: [], now,
-    }));
+    const html = renderToStaticMarkup(
+      createElement(TodayPage, {
+        notices: [notice({ category: "recreation" })],
+        deadlines: [],
+        sources: [],
+        now,
+      }),
+    );
     expect(html).not.toContain("Quiet week in Paris");
     expect(html).toContain("<h2>Town briefing");
   });
@@ -204,4 +217,63 @@ describe("Today", () => {
       "Good evening, Paris",
     );
   });
+});
+
+it("prioritizes fresh source-linked alerts without making missing lanes look clear", () => {
+  const status = (
+    id: string,
+    key: string,
+    summary: string,
+    severity: Notice["severity"],
+    retrieved_at: string,
+  ) =>
+    notice({
+      id,
+      slug: id,
+      category: "outage",
+      title: summary,
+      summary,
+      severity,
+      retrieved_at,
+      tags_json: ["status-strip", `status:${key}`],
+      official_url: "https://www.brant.ca/",
+    });
+  const html = renderToStaticMarkup(
+    createElement(TodayPage, {
+      notices: [
+        status(
+          "weather",
+          "weather",
+          "No weather alerts in the test fixture",
+          "info",
+          "2026-10-14T15:00:00Z",
+        ),
+        status(
+          "river",
+          "river",
+          "River test advisory",
+          "important",
+          "2026-10-14T15:00:00Z",
+        ),
+        status(
+          "stale-water",
+          "water",
+          "Stale test lane",
+          "info",
+          "2026-10-11T15:00:00Z",
+        ),
+      ],
+      deadlines: [],
+      sources: [],
+      now,
+    }),
+  );
+  expect(html).toContain("River test advisory");
+  expect(html).toContain("No weather alerts in the test fixture");
+  expect(html.indexOf("River test advisory")).toBeLessThan(
+    html.indexOf("No weather alerts in the test fixture"),
+  );
+  expect(html).not.toContain("Stale test lane");
+  expect(html).toContain("Official source for river");
+  expect(html).toContain("status-lane-alert");
 });
