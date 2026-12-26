@@ -67,7 +67,9 @@ describe("public hygiene", () => {
     expect(layout).toContain('fallback: ["system-ui"]');
     const css = readFileSync("src/app/globals.css", "utf8");
     expect(css).toContain("--green: var(--river)");
-    expect(css).toContain("--ink: #1c1a16");
+    expect(css).toContain("--ink: var(--pp-ink)");
+    expect(readFileSync("src/app/design-tokens.css", "utf8")).toContain("--pp-ink: #1c1a16");
+    expect(layout).toContain('import "./design-tokens.css"');
     expect(layout).toContain('import "./resident-edition.css"');
   });
 });

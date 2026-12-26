@@ -171,7 +171,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </aside>
         )}
         {showArea && <AreaContextBar />}
-        <main id="main">{children}</main>
+        <main id="main" tabIndex={-1}>{children}</main>
         <footer>
           <div className="footer-intro">
             <strong>Paris Pulse</strong>

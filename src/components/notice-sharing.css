@@ -1,6 +1,6 @@
 .notice-card-sharing {
   max-width: 100%;
-  margin-top: 10px;
+  margin-top: var(--pp-space-8);
 }
 
 .notice-share {
@@ -10,50 +10,50 @@
 }
 
 .notice-share-trigger {
-  min-height: 44px;
-  padding: 7px 10px;
-  gap: 8px;
-  font-size: 10px;
+  min-height: var(--pp-target);
+  padding: var(--pp-space-8) var(--pp-space-8);
+  gap: var(--pp-space-8);
+  font-size: var(--pp-type-12);
 }
 
 .notice-share-panel {
   box-sizing: border-box;
   width: 100%;
   max-width: 280px;
-  margin-top: 7px;
-  padding: 10px;
+  margin-top: var(--pp-space-8);
+  padding: var(--pp-space-8);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
+  border-radius: var(--pp-radius-8);
+  background: var(--pp-white);
   color: var(--ink);
   box-shadow: 0 5px 16px rgba(38, 62, 51, 0.1);
 }
 
 .notice-share-heading {
-  margin: 0 0 8px;
+  margin: 0 0 var(--pp-space-8);
   color: var(--green);
-  font-size: 11px;
+  font-size: var(--pp-type-12);
   font-weight: 600;
 }
 
 .notice-share-options {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--pp-space-8);
 }
 
 .notice-share-option {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 6px 8px;
+  gap: var(--pp-space-8);
+  min-height: var(--pp-target);
+  padding: var(--pp-space-4) var(--pp-space-8);
   border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #f3eddd;
+  border-radius: var(--pp-radius-4);
+  background: var(--pp-tint);
   color: var(--green);
-  font-size: 10px;
+  font-size: var(--pp-type-12);
   line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
@@ -65,13 +65,13 @@ button.notice-share-option {
 
 .notice-share-option:hover {
   border-color: var(--green);
-  background: #f3eddd;
+  background: var(--pp-tint);
 }
 
 .notice-share-option:focus-visible,
 .notice-share-trigger:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 2px;
+  outline: var(--pp-focus-ring);
+  outline-offset: var(--pp-focus-offset);
 }
 
 .notice-share-option:disabled {
@@ -81,12 +81,12 @@ button.notice-share-option {
 
 .notice-share-panel .share-status {
   display: block;
-  margin-top: 8px;
+  margin-top: var(--pp-space-8);
 }
 
 .notice-share-panel .share-manual-link {
   max-width: 100%;
-  margin-top: 8px;
+  margin-top: var(--pp-space-8);
 }
 
 @media (max-width: 390px) {

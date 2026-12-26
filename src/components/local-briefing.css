@@ -5,52 +5,52 @@
 }
 .brief-masthead {
   background: #123e43;
-  color: #fff;
-  padding: clamp(22px, 4vw, 44px);
-  border-radius: 18px 18px 0 0;
-  border-top: 5px solid #33565e;
+  color: var(--pp-white);
+  padding: clamp(var(--pp-space-20), 4vw, var(--pp-space-44));
+  border-radius: var(--pp-radius-16) var(--pp-radius-16) 0 0;
+  border-top: 5px solid var(--pp-accent);
   display: flex;
   justify-content: space-between;
   align-items: end;
-  gap: 20px;
+  gap: var(--pp-space-20);
 }
 .brief-masthead p {
-  color: #f3eddd;
-  font-size: 1rem;
+  color: var(--pp-tint);
+  font-size: var(--pp-type-16);
   max-width: 42rem;
 }
 .brief-masthead .brief-dateline {
-  color: #d8d0bc;
-  font-size: 0.875rem;
+  color: var(--pp-line);
+  font-size: var(--pp-type-14);
   font-weight: 600;
   letter-spacing: 0.03em;
 }
 .neighbourhood-shell .brief-masthead h1 {
-  color: #fff;
+  color: var(--pp-white);
   font-family: ui-serif, Cambria, serif;
   font-weight: 600;
   letter-spacing: -0.035em;
-  margin: 10px 0;
+  margin: var(--pp-space-8) 0;
   line-height: 1.12;
 }
 .brief-refresh {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 8px 14px;
-  color: #fff;
+  gap: var(--pp-space-8);
+  padding: var(--pp-space-8) var(--pp-space-12);
+  color: var(--pp-white);
   background: #205257;
   border: 1px solid #79a5a5;
-  border-radius: 999px;
+  border-radius: var(--pp-radius-pill);
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: var(--pp-type-14);
 }
 .today-page .area-context {
   background: white;
-  padding: 14px clamp(16px, 3vw, 32px);
+  padding: var(--pp-space-12) clamp(var(--pp-space-16), 3vw, var(--pp-space-32));
   border: 1px solid var(--line);
-  border-radius: 0 0 16px 16px;
+  border-radius: 0 0 var(--pp-radius-16) var(--pp-radius-16);
   min-height: 68px;
   max-width: none;
 }
@@ -58,31 +58,31 @@
   min-width: 0;
 }
 .today-page .essentials-strip {
-  gap: 8px;
-  margin: 16px 0 28px;
+  gap: var(--pp-space-8);
+  margin: var(--pp-space-16) 0 var(--pp-space-28);
 }
 .today-page .essentials-strip a {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
-  gap: 12px;
+  gap: var(--pp-space-12);
   min-height: 54px;
   margin: 0;
-  padding: 10px 14px;
+  padding: var(--pp-space-8) var(--pp-space-12);
   box-shadow: none;
-  font-size: 0.9375rem;
+  font-size: var(--pp-type-14);
 }
 .today-page .essentials-strip svg {
   color: var(--river-dark);
 }
 .today-page :is(.essentials-strip, .brief-tasks) a:hover {
-  background: #f3eddd;
+  background: var(--pp-tint);
 }
 .brief-layout {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: var(--pp-grid-16-8);
+  gap: var(--pp-space-28);
   align-items: start;
 }
 .brief-layout .today-main,
@@ -93,27 +93,27 @@
 }
 .brief-layout .brief-rail {
   display: grid;
-  gap: 16px;
+  gap: var(--pp-space-16);
 }
 .today-page .brief-layout h2,
 .roads-page h1 {
-  margin: 0 0 8px;
+  margin: 0 0 var(--pp-space-8);
 }
 .brief-layout .brief-stories > h2 {
-  font-size: 1.5rem;
+  font-size: var(--pp-type-24);
 }
 .brief-stories {
   border-top: 3px solid var(--ink);
-  padding-top: 16px;
+  padding-top: var(--pp-space-16);
 }
 .brief-source {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 8px;
+  gap: 0 var(--pp-space-8);
   color: var(--muted);
-  font-size: 0.875rem;
-  margin-bottom: 12px;
+  font-size: var(--pp-type-14);
+  margin-bottom: var(--pp-space-12);
 }
 .brief-source a,
 .brief-link {
@@ -125,29 +125,29 @@
 .brief-link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--pp-target);
 }
 .brief-source a {
-  min-height: 44px;
+  min-height: var(--pp-target);
 }
 .brief-new {
   display: inline-block;
-  margin-top: 12px;
-  font-size: 0.875rem;
+  margin-top: var(--pp-space-12);
+  font-size: var(--pp-type-14);
   font-weight: 700;
   color: var(--river-dark);
 }
 .brief-empty p {
-  margin-top: 5px;
+  margin-top: var(--pp-space-4);
 }
 .brief-empty button {
-  margin-top: 12px;
+  margin-top: var(--pp-space-12);
 }
 .road-schedule,
 .brief-tasks,
 .brief-deadlines {
-  padding: 20px;
-  border-radius: 12px;
+  padding: var(--pp-space-20);
+  border-radius: var(--pp-radius-12);
   background: white;
   border: 1px solid var(--line);
 }
@@ -156,7 +156,7 @@
 }
 .road-schedule ul {
   list-style: none;
-  margin: 4px 0;
+  margin: var(--pp-space-4) 0;
   padding: 0;
 }
 .road-schedule li,
@@ -165,11 +165,11 @@
   flex-direction: column;
   align-items: start;
   border-bottom: 1px solid var(--line);
-  padding: 10px 0;
+  padding: var(--pp-space-8) 0;
 }
 .road-schedule li span,
 .road-schedule .source-line {
-  font-size: 0.875rem;
+  font-size: var(--pp-type-14);
   color: var(--muted);
 }
 .brief-tasks a {
@@ -181,24 +181,24 @@
 }
 .today-page [aria-label="Site search"] {
   border-top: 1px solid var(--line);
-  padding-top: 20px;
-  margin-top: 32px;
+  padding-top: var(--pp-space-20);
+  margin-top: var(--pp-space-32);
 }
 .roads-page > p {
   max-width: 44rem;
-  margin: 12px 0 20px;
+  margin: var(--pp-space-12) 0 var(--pp-space-20);
 }
 .roads-page .road-schedule {
   max-width: 48rem;
 }
 .service-rows article.service-row {
   align-items: start;
-  padding: 16px 0;
+  padding: var(--pp-space-16) 0;
 }
 @media (max-width: 800px) {
   .brief-layout {
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+    gap: var(--pp-space-20);
   }
   .today-page .area-context {
     width: 100%;
@@ -208,14 +208,14 @@
   .brief-masthead {
     align-items: start;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--pp-space-12);
   }
   .today-page .essentials-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-bottom: 20px;
+    margin-bottom: var(--pp-space-20);
   }
   .today-page .essentials-strip a {
-    font-size: 0.875rem;
-    gap: 8px;
+    font-size: var(--pp-type-14);
+    gap: var(--pp-space-8);
   }
 }

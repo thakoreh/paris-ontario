@@ -1,15 +1,15 @@
 .household-agenda-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 12px;
-  margin: 0 0 24px;
+  gap: var(--pp-space-12);
+  margin: 0 0 var(--pp-space-24);
   padding: 0;
   list-style: none;
 }
 .household-action {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--pp-space-8);
   min-width: 0;
   margin: 0;
 }
@@ -22,12 +22,12 @@
 }
 .household-action > a {
   align-self: flex-start;
-  padding: 7px 0;
+  padding: var(--pp-space-8) 0;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .household-action-source {
   display: block;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: var(--pp-type-12);
 }

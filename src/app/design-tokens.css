@@ -1,0 +1,90 @@
+/* Paris Pulse · Morning Edition foundations
+ * All component spacing derives from a single 4px (0.25rem) step.
+ * See docs/FRONTEND_DESIGN_SYSTEM.md for roles, grids and exceptions.
+ */
+:root {
+  --pp-space-4: .25rem;
+  --pp-space-8: .5rem;
+  --pp-space-12: .75rem;
+  --pp-space-16: 1rem;
+  --pp-space-20: 1.25rem;
+  --pp-space-24: 1.5rem;
+  --pp-space-28: 1.75rem;
+  --pp-space-32: 2rem;
+  --pp-space-36: 2.25rem;
+  --pp-space-40: 2.5rem;
+  --pp-space-44: 2.75rem;
+  --pp-space-48: 3rem;
+  --pp-space-52: 3.25rem;
+  --pp-space-56: 3.5rem;
+  --pp-space-60: 3.75rem;
+  --pp-space-64: 4rem;
+  --pp-space-72: 4.5rem;
+  --pp-space-76: 4.75rem;
+  --pp-space-80: 5rem;
+  --pp-space-88: 5.5rem;
+  --pp-space-96: 6rem;
+  --pp-space-104: 6.5rem;
+  --pp-space-112: 7rem;
+  --pp-space-120: 7.5rem;
+  --pp-space-128: 8rem;
+
+  --pp-type-12: .75rem;
+  --pp-type-14: .875rem;
+  --pp-type-16: 1rem;
+  --pp-type-18: 1.125rem;
+  --pp-type-20: 1.25rem;
+  --pp-type-24: 1.5rem;
+  --pp-type-28: 1.75rem;
+  --pp-type-32: 2rem;
+  --pp-type-36: 2.25rem;
+  --pp-type-40: 2.5rem;
+  --pp-type-48: 3rem;
+  --pp-type-56: 3.5rem;
+  --pp-type-64: 4rem;
+  --pp-type-72: 4.5rem;
+  --pp-text-body: var(--pp-type-16);
+  --pp-text-meta: var(--pp-type-12);
+  --pp-text-control: var(--pp-type-14);
+  --pp-text-section: var(--pp-type-24);
+  --pp-text-title: clamp(var(--pp-type-36), 5vw, var(--pp-type-56));
+
+  --pp-ink: #1c1a16;
+  --pp-ink-soft: #4a453c;
+  --pp-muted: #6e6759;
+  --pp-accent: #33565e;
+  --pp-paper: #faf6ec;
+  --pp-card: #fffdf6;
+  --pp-white: #ffffff;
+  --pp-line: #d8d0bc;
+  --pp-tint: #f3eddd;
+  --pp-stone: #b07d2b;
+  --pp-alert: #7a2e12;
+  --pp-alert-bg: #f7e8dc;
+  --pp-spot: #9e2b1e;
+  --pp-focus: #33565e;
+  --pp-focus-ring: 2px solid var(--pp-focus);
+  --pp-focus-offset: var(--pp-space-4);
+  --pp-control-border: #81796a;
+
+  --pp-radius-4: .25rem;
+  --pp-radius-8: .5rem;
+  --pp-radius-12: .75rem;
+  --pp-radius-16: 1rem;
+  --pp-radius-24: 1.5rem;
+  --pp-radius-pill: 999px;
+  --pp-target: var(--pp-space-44);
+  --pp-target-comfort: var(--pp-space-48);
+
+  /* One content keyline; 24-column proportions, implemented with fr tracks
+     so gaps don't accumulate. None of these dimensions constrain text height. */
+  --pp-content-max: 72rem;
+  --pp-reading-max: 50rem;
+  --pp-gutter: clamp(var(--pp-space-16), 4vw, var(--pp-space-40));
+  --pp-grid-gap: var(--pp-space-24);
+  --pp-grid-16-8: minmax(0, 16fr) minmax(0, 8fr);
+  --pp-grid-15-9: minmax(0, 15fr) minmax(0, 9fr);
+  --pp-grid-12-12: minmax(0, 12fr) minmax(0, 12fr);
+  --pp-grid-8-8-8: repeat(3, minmax(0, 8fr));
+  --pp-grid-6-6-6-6: repeat(4, minmax(0, 6fr));
+}
