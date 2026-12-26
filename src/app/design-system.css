@@ -1,0 +1,215 @@
+/* Shared UI patterns; loaded after the historical edition/component styles.
+   Keep the paper identity but make spacing, keylines and controls predictable. */
+.neighbourhood-shell.resident-edition .neighbourhood-topbar {
+  padding-inline: var(--pp-gutter);
+}
+.neighbourhood-shell.resident-edition :is(.edition-header-inner, .edition-line) {
+  max-width: var(--pp-content-max);
+}
+.neighbourhood-shell.resident-edition .page-wrap {
+  width: min(calc(100% - 2 * var(--pp-gutter)), var(--pp-content-max));
+  max-width: var(--pp-content-max);
+  margin-inline: auto;
+  padding-inline: 0;
+  min-width: 0;
+}
+.neighbourhood-shell.resident-edition .page-wrap:is(.narrow, .prose, .detail-wrap) {
+  width: min(calc(100% - 2 * var(--pp-gutter)), var(--pp-reading-max));
+  max-width: var(--pp-reading-max);
+}
+.neighbourhood-shell.resident-edition .area-context,
+.neighbourhood-shell.resident-edition footer {
+  width: min(calc(100% - 2 * var(--pp-gutter)), var(--pp-content-max));
+  max-width: var(--pp-content-max);
+  margin-inline: auto;
+}
+.neighbourhood-shell.resident-edition .today-page .area-context {
+  width: auto;
+  max-width: none;
+  margin-inline: 0;
+}
+.neighbourhood-shell.resident-edition .edition-town-links a {
+  display: grid;
+  align-content: start;
+  gap: var(--pp-space-8);
+  padding: var(--pp-space-20);
+  min-width: 0;
+}
+.edition-town-links strong {
+  font-size: var(--pp-type-18);
+  line-height: 1.35;
+}
+.edition-town-links span {
+  color: var(--pp-ink-soft);
+  font-size: var(--pp-text-control);
+  line-height: 1.5;
+}
+.neighbourhood-shell.resident-edition :is(.guide-grid, .resource-grid, .contribution-layout) {
+  gap: var(--pp-grid-gap);
+}
+.neighbourhood-shell.resident-edition :is(.page-intro-banner, .brief-masthead) {
+  margin-block-end: var(--pp-space-24);
+}
+.neighbourhood-shell.resident-edition :is(.intro-summary, .page-intro, .brief-masthead p) {
+  max-width: 65ch;
+}
+.neighbourhood-shell.resident-edition .page-wrap:is(.prose, .detail-wrap) :is(p, li) {
+  max-width: 70ch;
+}
+.neighbourhood-shell.resident-edition :is(.button, .icon-button, .area-edit) {
+  min-block-size: var(--pp-target);
+}
+.neighbourhood-shell.resident-edition .button {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.4;
+}
+.neighbourhood-shell.resident-edition .header-tools .button {
+  border-radius: var(--pp-radius-8);
+  border-color: var(--pp-control-border);
+}
+.neighbourhood-shell.resident-edition :is(.button.outline, .event-chips button, .radius-options button) {
+  border-color: var(--pp-control-border);
+}
+.neighbourhood-shell.resident-edition :is(.edition-search-field, .resource-search > div) {
+  border-radius: var(--pp-radius-8);
+  border-color: var(--pp-control-border);
+}
+.neighbourhood-shell.resident-edition :is(.article-body, .prose, .form-help) a:not(.button) {
+  color: var(--pp-accent);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.neighbourhood-shell.resident-edition .edition-wordmark small {
+  letter-spacing: .12em;
+}
+.neighbourhood-shell.resident-edition .status-label {
+  letter-spacing: .08em;
+}
+.neighbourhood-shell.resident-edition .address-suggestions button {
+  min-block-size: var(--pp-target);
+}
+.neighbourhood-shell.resident-edition .panel {
+  border-radius: var(--pp-radius-12);
+}
+/* Tailwind's utility named "outline" must not paint a second outline
+   around the legacy outline button variant. Keep the keyboard focus ring. */
+.neighbourhood-shell.resident-edition .button.outline:not(:focus-visible) {
+  outline: none;
+}
+.neighbourhood-shell.resident-edition .button.outline:focus-visible {
+  outline: var(--pp-focus-ring);
+  outline-offset: var(--pp-focus-offset);
+}
+.neighbourhood-shell.resident-edition .page-wrap.narrow .page-intro-banner {
+  padding-inline: 0;
+}
+.neighbourhood-shell.resident-edition .explore-grid {
+  gap: var(--pp-space-16);
+}
+.neighbourhood-shell.resident-edition .explore-grid > .panel {
+  margin-block: 0;
+}
+.neighbourhood-shell.resident-edition nav.action-row.explore-chips {
+  gap: var(--pp-space-8);
+}
+/* Preserve real reading order and the existing five destinations at every size.
+   At medium widths switch to the compact nav before the desktop nameplate
+   collides. Cards continue to use the wider adaptive layout where possible. */
+@media (max-width: 959px) {
+  .neighbourhood-shell.resident-edition .edition-header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    min-height: var(--pp-space-56);
+    gap: var(--pp-space-8);
+  }
+  .neighbourhood-shell.resident-edition .edition-header-inner .brand {
+    flex: 1 1 10rem;
+    max-width: 100%;
+  }
+  .neighbourhood-shell.resident-edition .header-tools { flex: 0 0 auto; }
+  .neighbourhood-shell.resident-edition .edition-line { flex-wrap: wrap; }
+  .neighbourhood-shell.resident-edition .edition-wordmark strong {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: clamp(var(--pp-type-24), 7.7vw, var(--pp-type-36));
+  }
+  .neighbourhood-shell.resident-edition .primary-navigation {
+    display: none;
+  }
+  .neighbourhood-shell.resident-edition .header-tools .button {
+    width: var(--pp-target);
+    min-width: var(--pp-target);
+    padding: 0;
+  }
+  .neighbourhood-shell.resident-edition .header-tools .saved-entry span {
+    display: none;
+  }
+  .neighbourhood-shell.resident-edition .mobile-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: fixed;
+    inset: auto 0 0;
+    justify-content: space-around;
+    z-index: 100;
+    background: var(--pp-paper);
+    border-top: 1px solid var(--pp-ink);
+    gap: 0;
+    padding: var(--pp-space-4) var(--pp-space-4)
+      calc(var(--pp-space-4) + env(safe-area-inset-bottom, 0px));
+  }
+  .neighbourhood-shell.resident-edition .mobile-nav a {
+    min-width: 0;
+    min-height: var(--pp-target-comfort);
+    justify-content: center;
+    gap: var(--pp-space-4);
+    padding: var(--pp-space-4) 0;
+    font: 600 var(--pp-text-meta)/1.3 var(--edition-label);
+    letter-spacing: 0;
+    text-transform: none;
+    border-radius: var(--pp-radius-4);
+  }
+  .neighbourhood-shell.resident-edition .mobile-nav a span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  .neighbourhood-shell.resident-edition .mobile-nav a[aria-current="page"] {
+    color: var(--pp-ink);
+    background: var(--pp-tint);
+    box-shadow: inset 0 2px 0 var(--pp-spot);
+  }
+  .neighbourhood-shell.resident-edition footer {
+    padding-bottom: calc(var(--pp-space-96) + env(safe-area-inset-bottom, 0px));
+  }
+  html {
+    scroll-padding-block-end: calc(var(--pp-space-88) + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 640px) {
+  .neighbourhood-shell.resident-edition .status-lane {
+    grid-template-columns: minmax(5.5rem, .32fr) minmax(0, 1fr);
+  }
+  .neighbourhood-shell.resident-edition .edition-town-links a {
+    padding: var(--pp-space-16);
+  }
+}
+/* A short reading column and generously wrapping text at the user's font size
+   are more useful than trying to preserve a fixed-height newspaper cell. */
+@media (max-width: 380px) {
+  .neighbourhood-shell.resident-edition .edition-brand-mark {
+    width: var(--pp-space-28);
+  }
+  .neighbourhood-shell.resident-edition .edition-wordmark small {
+    letter-spacing: .04em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -72,3 +72,42 @@ test("the home search is before the briefing and keeps results on Paris Pulse", 
   ).toBeVisible();
   await expect(results.locator('h3 a[href^="/"]').first()).toBeVisible();
 });
+
+test("design foundations align the edition and keep key actions reachable", async ({ page, isMobile }) => {
+  const width = isMobile ? 390 : 1440;
+  await page.setViewportSize({ width, height: 900 });
+  await page.goto("/");
+  await expect(page.locator("main h1")).toBeVisible();
+  await expect(page.locator(".area-context-label strong")).not.toHaveText("Loading your area…");
+  const header = await page.locator(".edition-header-inner").boundingBox();
+  const content = await page.locator(".today-page").boundingBox();
+  const footer = await page.locator("footer").boundingBox();
+  expect(header && content && footer).toBeTruthy();
+  expect(Math.abs(header!.x - content!.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(header!.width - content!.width)).toBeLessThanOrEqual(1);
+  expect(Math.abs(header!.x - footer!.x)).toBeLessThanOrEqual(1);
+
+  const nav = page.getByRole("navigation", { name: isMobile ? "Mobile navigation" : "Main navigation" });
+  await expect(nav).toBeVisible();
+  for (const name of ["Today", "Roads", "Events", "Explore", "Services"]) {
+    const box = await nav.getByRole("link", { name, exact: true }).boundingBox();
+    expect(box?.height, name).toBeGreaterThanOrEqual(44);
+    expect(box?.width, name).toBeGreaterThanOrEqual(44);
+  }
+  const card = page.getByRole("link", { name: /Plan a visit Penman/ });
+  await expect(card).toBeVisible();
+  const title = await card.locator("strong").boundingBox();
+  const summary = await card.locator("span").boundingBox();
+  expect(summary!.y).toBeGreaterThan(title!.y + title!.height);
+
+  // The same CSS focus ring is visible on the keyboard skip destination.
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main")).toBeFocused();
+
+  // Emulate a reader choosing a larger root text size, not a device pixel ratio.
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  await expect(page.getByRole("searchbox", { name: "Search Paris Pulse" })).toBeVisible();
+});
