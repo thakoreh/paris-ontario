@@ -7,7 +7,7 @@ test.describe("resident discovery UI", () => {
     await page.goto("/");
 
     await expect(
-      page.getByRole("heading", { name: "The Paris briefing" }),
+      page.getByRole("heading", { name: "What’s happening near you?" }),
     ).toBeVisible();
     await expect(
       page.getByRole("searchbox", { name: "Search Paris Pulse" }),

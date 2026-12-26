@@ -22,13 +22,30 @@ describe("middleware public deadline eligibility", () => {
     vi.clearAllMocks();
   });
 
-  it.each(["/app/area", "/share-update", "/admin/submissions", "/explore", "/explore/trails", "/explore/visiting", "/services/council", "/profile"])("allows the new registered route %s through to its page guard", async (path) => {
-    delete process.env.NEXT_PUBLIC_SUPABASE_URL;
-    delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    const response = await createMiddleware()(new NextRequest(`http://localhost${path}`));
-    expect(response.status).toBe(200);
-    expect(response.headers.get("x-middleware-rewrite")).toBeNull();
-  });
+  it.each([
+    "/app/area",
+    "/share-update",
+    "/admin/submissions",
+    "/explore",
+    "/explore/trails",
+    "/explore/visiting",
+    "/services/council",
+    "/profile",
+    "/art/grand-river-lines.svg",
+    "/art/river-companion.webp",
+    "/art/discover-companion.webp",
+  ])(
+    "allows the new registered route %s through to its page guard",
+    async (path) => {
+      delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+      delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+      const response = await createMiddleware()(
+        new NextRequest(`http://localhost${path}`),
+      );
+      expect(response.status).toBe(200);
+      expect(response.headers.get("x-middleware-rewrite")).toBeNull();
+    },
+  );
 
   it("keeps the trust gates but no future-deadline filter for deadline details", async () => {
     const now = new Date("2099-01-01T00:00:00.000Z");
@@ -58,10 +75,7 @@ describe("middleware public deadline eligibility", () => {
     );
     expect(query.eq).toHaveBeenCalledWith("is_sample", false);
     expect(query.not).toHaveBeenCalledWith("verified_at", "is", null);
-    expect(query.gt).not.toHaveBeenCalledWith(
-      "deadline_at",
-      expect.anything(),
-    );
+    expect(query.gt).not.toHaveBeenCalledWith("deadline_at", expect.anything());
     expect(query.gte).not.toHaveBeenCalled();
   });
 
@@ -74,7 +88,9 @@ describe("middleware public deadline eligibility", () => {
       gt: vi.fn().mockReturnThis(),
       maybeSingle: vi
         .fn()
-        .mockResolvedValue({ data: { id: "da111111-1111-4111-8111-111111111111" } }),
+        .mockResolvedValue({
+          data: { id: "da111111-1111-4111-8111-111111111111" },
+        }),
     };
     mocks.createServerClient.mockReturnValue({
       from: vi.fn().mockReturnValue(query),
@@ -89,10 +105,7 @@ describe("middleware public deadline eligibility", () => {
 
     expect(response.status).toBe(200);
     expect(response.headers.get("x-middleware-rewrite")).toBeNull();
-    expect(query.gt).not.toHaveBeenCalledWith(
-      "deadline_at",
-      expect.anything(),
-    );
+    expect(query.gt).not.toHaveBeenCalledWith("deadline_at", expect.anything());
   });
 
   it("lets an expired but verified notice through without expiry filters", async () => {
@@ -104,7 +117,9 @@ describe("middleware public deadline eligibility", () => {
       or: vi.fn().mockReturnThis(),
       maybeSingle: vi
         .fn()
-        .mockResolvedValue({ data: { id: "ca111111-1111-4111-8111-111111111111" } }),
+        .mockResolvedValue({
+          data: { id: "ca111111-1111-4111-8111-111111111111" },
+        }),
     };
     mocks.createServerClient.mockReturnValue({
       from: vi.fn().mockReturnValue(query),

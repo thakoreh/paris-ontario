@@ -3,7 +3,7 @@ import { expectNoHorizontalOverflow, fixtureNoticeTitle, scopeStorageKey, seedRe
 
 test("Today offers essentials, search and quick tasks without removed shelves", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "The Paris briefing" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What’s happening near you?" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Today essentials" }).getByRole("link")).toHaveCount(4);
   await expect(page.getByRole("navigation", { name: "Quick tasks" }).getByRole("link")).toHaveCount(4);
   await expect(page.getByRole("region", { name: "Your feed area" })).toContainText("Set my area");

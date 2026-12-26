@@ -7,6 +7,9 @@ import { canonicalWwwRedirect } from "@/lib/site";
 const staticRoutes = new Set([
   "/",
   "/data/explore/sources.json",
+  "/art/grand-river-lines.svg",
+  "/art/river-companion.webp",
+  "/art/discover-companion.webp",
   "/data/explore/brant-trails.geojson",
   "/data/explore/brant-river-access.geojson",
   "/data/explore/brant-parking.geojson",
@@ -119,7 +122,9 @@ export function createMiddleware(now: Clock = () => new Date()) {
           cookies: {
             getAll: () => request.cookies.getAll(),
             setAll: (items) => {
-              items.forEach(({ name, value }) => request.cookies.set(name, value));
+              items.forEach(({ name, value }) =>
+                request.cookies.set(name, value),
+              );
               response = NextResponse.next({ request });
               items.forEach(({ name, value, options }) =>
                 response.cookies.set(name, value, options),
@@ -154,7 +159,9 @@ export function createMiddleware(now: Clock = () => new Date()) {
                   deadline.id === value &&
                   isArchivedDeadline(deadline, current),
               );
-        return exists ? NextResponse.next({ request }) : notFoundResponse(request);
+        return exists
+          ? NextResponse.next({ request })
+          : notFoundResponse(request);
       }
       return notFoundResponse(request);
     }

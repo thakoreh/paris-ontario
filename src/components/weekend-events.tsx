@@ -39,8 +39,8 @@ export function WeekendEvents({
         <>
           <p>
             Dated listings for Friday through Sunday, from the same verified
-            sources as the full events page. Confirm details with the
-            organizer before heading out.
+            sources as the full events page. Confirm details with the organizer
+            before heading out.
           </p>
           <div className="explore-grid">
             {listings.map(({ notice: n, href, sourceLabel }) => (
@@ -78,8 +78,8 @@ export function WeekendEvents({
         <>
           <p>
             No dated events are listed for this Friday through Sunday yet.
-            Weekends fill in as organizers publish, so check again before
-            you come.
+            Weekends fill in as organizers publish, so check again before you
+            come.
           </p>
           <p>
             <Link className="text-link" href="/events?when=weekend">
@@ -88,20 +88,22 @@ export function WeekendEvents({
           </p>
           <div className="explore-grid">
             <article className="panel explore-entry">
-              <h3>Always on: the dam at dusk</h3>
+              <h3>The dam at dusk</h3>
               <p>
-                Penman&apos;s Dam is lit every evening. Pair it with dinner
-                downtown and the William Street bridge view.
+                Pair a visit to Penman&apos;s Dam with dinner downtown and the
+                William Street bridge view. Check current conditions before
+                heading out.
               </p>
               <Link className="text-link" href="/explore/visiting/penmans-dam">
                 Penman&apos;s Dam guide
               </Link>
             </article>
             <article className="panel explore-entry">
-              <h3>Always on: the market and the strip</h3>
+              <h3>Market and downtown shops</h3>
               <p>
-                The Wincey Mills market hall and the Grand River Street North
-                shops and patios do not need a ticket or a date.
+                Explore the Wincey Mills market hall and Grand River Street
+                North shops. Check individual business hours, especially on
+                holidays.
               </p>
               <Link className="text-link" href="/explore/places">
                 Market and downtown listings

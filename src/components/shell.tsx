@@ -102,13 +102,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
     path.startsWith("/notice/") ||
     path.startsWith("/deadline/") ||
     ["/app/map", "/app/saved"].includes(path);
-  const editionDate = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Toronto",
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  }).format(new Date());
   return (
     <div className="neighbourhood-shell resident-edition">
       <a className="skip" href="#main">
@@ -155,11 +148,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
               </Link>
             </div>
           </div>
-          <div className="edition-line">
-            <span>Paris, Ontario</span>
-            <span className="edition-line-date">{editionDate}</span>
-            <span>Morning Edition</span>
-          </div>
         </header>
         {p.demo && process.env.NEXT_PUBLIC_PARIS_PULSE_TEST_MODE !== "1" && (
           <aside className="demo-banner" aria-label="Sample data">
@@ -170,15 +158,17 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <Link href="/about">How it works</Link>
           </aside>
         )}
-        {showArea && <AreaContextBar />}
-        <main id="main" tabIndex={-1}>{children}</main>
+        {showArea && path !== "/" && path !== "/today" && <AreaContextBar />}
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
         <footer>
           <div className="footer-intro">
             <strong>Paris Pulse</strong>
             <span>Useful local information. Original sources. Your area.</span>
           </div>
           <div>
-            <Link href="/sources">The Record</Link>
+            <Link href="/sources">Source checks</Link>
             <Link href="/about">About</Link>
             <Link href="/editorial-policy">Editorial policy</Link>
             <Link href="/privacy">Privacy</Link>
@@ -193,8 +183,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             emergency warning service.
           </p>
           <p className="colophon">
-            Set in Newsreader and Libre Franklin. Published daily in Paris,
-            Ontario.
+            Built for neighbours and visitors in Paris, Ontario.
           </p>
         </footer>
       </div>
