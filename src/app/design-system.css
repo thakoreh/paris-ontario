@@ -93,6 +93,27 @@
 .neighbourhood-shell.resident-edition .panel {
   border-radius: var(--pp-radius-12);
 }
+/* Tailwind's utility named "outline" must not paint a second outline
+   around the legacy outline button variant. Keep the keyboard focus ring. */
+.neighbourhood-shell.resident-edition .button.outline:not(:focus-visible) {
+  outline: none;
+}
+.neighbourhood-shell.resident-edition .button.outline:focus-visible {
+  outline: var(--pp-focus-ring);
+  outline-offset: var(--pp-focus-offset);
+}
+.neighbourhood-shell.resident-edition .page-wrap.narrow .page-intro-banner {
+  padding-inline: 0;
+}
+.neighbourhood-shell.resident-edition .explore-grid {
+  gap: var(--pp-space-16);
+}
+.neighbourhood-shell.resident-edition .explore-grid > .panel {
+  margin-block: 0;
+}
+.neighbourhood-shell.resident-edition nav.action-row.explore-chips {
+  gap: var(--pp-space-8);
+}
 /* Preserve real reading order and the existing five destinations at every size.
    At medium widths switch to the compact nav before the desktop nameplate
    collides. Cards continue to use the wider adaptive layout where possible. */
