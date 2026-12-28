@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { propertyIntelligenceEnabled } from "@/lib/property-feature";
 import { publicData } from "@/lib/repository";
 import {
   contentLastModified,
@@ -41,7 +42,8 @@ const routes: SitemapEntry[] = [
 ];
 
 function staticEntries(base: URL): MetadataRoute.Sitemap {
-  return routes.map(([path, changeFrequency, priority, reviewedAt]) => ({
+  const available: SitemapEntry[] = propertyIntelligenceEnabled() ? [...routes, ["/services/property", "weekly", 0.7]] : routes;
+  return available.map(([path, changeFrequency, priority, reviewedAt]) => ({
     url: sitePath(base, path)!,
     ...(reviewedAt ? { lastModified: new Date(`${reviewedAt}T00:00:00.000Z`) } : {}),
     changeFrequency,
