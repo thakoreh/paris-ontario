@@ -55,6 +55,18 @@ jobs:
           path: test-results/**/neighbourhood*.png
           if-no-files-found: warn
           retention-days: 7
+      # Isolated private-guide browser run, including a dummy analytics ID.
+      # The spec aborts every external HTTPS request. Never use a real tracking ID.
+      - run: npm run test:e2e -- tests/e2e/support-navigator.spec.ts --project=desktop --project=mobile
+        env:
+          NEXT_PUBLIC_GA_MEASUREMENT_ID: G-SUPPORTTEST
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: support-navigator-preview
+          path: test-results/**/neighbourhood-support-navigator.png
+          if-no-files-found: warn
+          retention-days: 7
       # Keep resident failure traces before the production status invocation
       # clears Playwright's output directory.
       - uses: actions/upload-artifact@v4
@@ -68,6 +80,8 @@ jobs:
       - run: npm run test:e2e -- tests/e2e/route-status.spec.ts --project=desktop --project=mobile
         env:
           PLAYWRIGHT_PRODUCTION: "1"
+          NEXT_PUBLIC_APP_URL: https://parispulse.ca
+          SUPPORT_NAVIGATOR_ENABLED: "false"
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

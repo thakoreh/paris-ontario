@@ -2569,3 +2569,15 @@ h3 { font-size: var(--pp-type-16); font-weight: 700; }
 }
 /* Explore chips share rows and wrap; each stays at least 44x44. */
 .neighbourhood-shell .explore-page .explore-chips .button { flex: 1 1 auto; min-width: var(--pp-target); min-height: var(--pp-target); padding: var(--pp-space-8) var(--pp-space-4); font-size: var(--pp-type-12); }
+
+/* Print the private support checklist without site chrome. Other pages are unchanged. */
+@media print {
+  body:has(.support-navigator-root) {
+    background: white;
+    color: black;
+  }
+  body:has(.support-navigator-root)
+    :is(.topbar, .mobile-nav, footer, .page-intro-banner, .skip, .demo-banner) {
+    display: none !important;
+  }
+}
