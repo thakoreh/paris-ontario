@@ -65,6 +65,7 @@ export function TodayPage({
   roadImpacts = [],
   eventNotices,
   pushPublicKey = null,
+  demandMapAvailable = false,
 }: {
   notices: Notice[];
   deadlines: Deadline[];
@@ -76,6 +77,7 @@ export function TodayPage({
   roadImpacts?: RoadImpact[];
   eventNotices?: Notice[];
   pushPublicKey?: string | null;
+  demandMapAvailable?: boolean;
 }) {
   const p = usePersonal();
   const [limit, setLimit] = useState(3);
@@ -360,6 +362,11 @@ export function TodayPage({
               </Link>
             </div>
           </section>
+          {demandMapAvailable && <section className="companion-next">
+            <h2>What does Paris need?</h2>
+            <p>Choose the businesses and services you want closer to home.</p>
+            <Link className="button outline" href="/community/demand-map">Have your say <ArrowRight size={16} aria-hidden="true" /></Link>
+          </section>}
           <p className="companion-weekend-note">
             {weekendSummary} ·{" "}
             <Link href="/events?when=weekend">Weekend events</Link>

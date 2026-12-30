@@ -1,3 +1,4 @@
+import { demandMapVisible } from "@/lib/demand-map-server";
 import { RoadSchedule } from "@/components/road-report";
 import { loadRoadworks } from "@/lib/load-roadworks";
 import { getPushConfig } from "@/lib/push";
@@ -29,6 +30,7 @@ export default async function HomePage() {
       hasRoadProjects={Boolean(roads && (roads.projects.length || roads.impacts.length))}
       roadImpacts={roads?.impacts}
       eventNotices={events.notices}
+      demandMapAvailable={demandMapVisible()}
       pushPublicKey={getPushConfig().publicKey || null}
       roadSchedule={<RoadSchedule report={roads} now={now} compact />}
     />

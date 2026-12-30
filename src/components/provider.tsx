@@ -18,6 +18,7 @@ import { defaultPreferences } from "@/config/community";
 import { demoLocations } from "@/data/seed";
 import { track } from "@/lib/analytics";
 import { browserClient } from "@/lib/supabase/client";
+import { PROPERTY_STORAGE_KEY } from "@/lib/property-feature";
 import { areaScopeStorageKey, validVisitCheckpoint, visitStoragePrefix } from "@/lib/resident-experience";
 const empty: PersonalState = {
   profile: null,
@@ -275,6 +276,7 @@ export function Provider({ children }: { children: ReactNode }) {
           localStorage.removeItem("paris-pulse-demo");
           localStorage.removeItem("paris-pulse-guest");
           localStorage.removeItem(areaScopeStorageKey);
+          localStorage.removeItem(PROPERTY_STORAGE_KEY);
           const keys = Object.keys(localStorage).filter((key) => key.startsWith(visitStoragePrefix));
           keys.forEach((key) => localStorage.removeItem(key));
         } catch {

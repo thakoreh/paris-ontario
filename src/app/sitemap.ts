@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { supportNavigatorEnabled, SUPPORT_PATH } from "@/lib/support-feature";
+import { propertyIntelligenceEnabled } from "@/lib/property-feature";
+import { demandMapConfig } from "@/lib/demand-map-server";
 import { publicData } from "@/lib/repository";
 import {
   contentLastModified,
@@ -42,7 +44,12 @@ const routes: SitemapEntry[] = [
 ];
 
 function staticEntries(base: URL): MetadataRoute.Sitemap {
-  const available: SitemapEntry[] = supportNavigatorEnabled() ? [...routes, [SUPPORT_PATH, "weekly", 0.8]] : routes;
+  const available: SitemapEntry[] = [
+    ...routes,
+    ...(supportNavigatorEnabled() ? [[SUPPORT_PATH, "weekly", 0.8]] satisfies SitemapEntry[] : []),
+    ...(propertyIntelligenceEnabled() ? [["/services/property", "weekly", 0.7]] satisfies SitemapEntry[] : []),
+    ...(demandMapConfig().ready ? [["/community/demand-map", "weekly", 0.6]] satisfies SitemapEntry[] : []),
+  ];
   return available.map(([path, changeFrequency, priority, reviewedAt]) => ({
     url: sitePath(base, path)!,
     ...(reviewedAt ? { lastModified: new Date(`${reviewedAt}T00:00:00.000Z`) } : {}),

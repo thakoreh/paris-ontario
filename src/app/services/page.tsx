@@ -1,4 +1,5 @@
 import { supportNavigatorVisible, SUPPORT_PATH } from "@/lib/support-feature";
+import { propertyIntelligenceVisible } from "@/lib/property-feature";
 import { PageIntro } from "@/components/page-intro";
 import { ShareButton } from "@/components/share-button";
 import { normalizePublicUrl } from "@/lib/site";
@@ -28,6 +29,10 @@ export default function Page() {
           <span>Find local help with food, housing, health, transportation, family needs and more.</span>
         </a>
       )}
+      {propertyIntelligenceVisible() && <Link className="panel service-entry" href="/services/property">
+        <strong>Neighbourhood intelligence ›</strong>
+        <span>Research a Paris address: mapped planning applications, nearby civic notices and official property checks.</span>
+      </Link>}
       <HouseholdAgenda actions={householdActions()} />
       <Link className="panel service-entry" href="/services/council">
         <strong>Council & elections ›</strong>
