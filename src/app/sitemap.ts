@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { demandMapConfig } from "@/lib/demand-map-server";
 import { publicData } from "@/lib/repository";
 import {
   contentLastModified,
@@ -41,7 +42,8 @@ const routes: SitemapEntry[] = [
 ];
 
 function staticEntries(base: URL): MetadataRoute.Sitemap {
-  return routes.map(([path, changeFrequency, priority, reviewedAt]) => ({
+  const visibleRoutes: SitemapEntry[] = demandMapConfig().ready ? [...routes, ["/community/demand-map", "weekly", 0.6]] : routes;
+  return visibleRoutes.map(([path, changeFrequency, priority, reviewedAt]) => ({
     url: sitePath(base, path)!,
     ...(reviewedAt ? { lastModified: new Date(`${reviewedAt}T00:00:00.000Z`) } : {}),
     changeFrequency,
