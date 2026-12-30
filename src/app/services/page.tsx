@@ -1,3 +1,4 @@
+import { supportNavigatorVisible, SUPPORT_PATH } from "@/lib/support-feature";
 import { propertyIntelligenceVisible } from "@/lib/property-feature";
 import { PageIntro } from "@/components/page-intro";
 import { ShareButton } from "@/components/share-button";
@@ -21,6 +22,13 @@ export default function Page() {
   return (
     <div className="page-wrap revamp-page edition-services">
       <PageIntro section="Services" title="Services" action={<ShareButton base={normalizePublicUrl()?.toString() || ""} publicPath="/services" title="Paris Ontario resident services" />}>Quick access to waste pickup, transit, the library, council and other everyday services.</PageIntro>
+      {supportNavigatorVisible() && (
+        // Full document navigation intentionally avoids carrying analytics into the private guide.
+        <a className="panel service-entry" href={SUPPORT_PATH}>
+          <strong>Brant Support Navigator ›</strong>
+          <span>Find local help with food, housing, health, transportation, family needs and more.</span>
+        </a>
+      )}
       {propertyIntelligenceVisible() && <Link className="panel service-entry" href="/services/property">
         <strong>Neighbourhood intelligence ›</strong>
         <span>Research a Paris address: mapped planning applications, nearby civic notices and official property checks.</span>

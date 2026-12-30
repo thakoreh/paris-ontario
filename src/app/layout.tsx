@@ -1,5 +1,5 @@
 import localFont from "next/font/local";
-import Script from "next/script";
+import { SiteAnalytics } from "@/components/site-analytics";
 import type { Metadata, Viewport } from "next";
 import "./design-tokens.css";
 import "./globals.css";
@@ -85,20 +85,7 @@ export default function RootLayout({
         <Provider>
           <Shell>{children}</Shell>
         </Provider>
-        {gaMeasurementId && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${gaMeasurementId}');`}
-            </Script>
-          </>
-        )}
+        <SiteAnalytics measurementId={gaMeasurementId} />
       </body>
     </html>
   );

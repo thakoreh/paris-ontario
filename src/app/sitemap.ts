@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { supportNavigatorEnabled, SUPPORT_PATH } from "@/lib/support-feature";
 import { propertyIntelligenceEnabled } from "@/lib/property-feature";
 import { demandMapConfig } from "@/lib/demand-map-server";
 import { publicData } from "@/lib/repository";
@@ -45,6 +46,7 @@ const routes: SitemapEntry[] = [
 function staticEntries(base: URL): MetadataRoute.Sitemap {
   const available: SitemapEntry[] = [
     ...routes,
+    ...(supportNavigatorEnabled() ? [[SUPPORT_PATH, "weekly", 0.8]] satisfies SitemapEntry[] : []),
     ...(propertyIntelligenceEnabled() ? [["/services/property", "weekly", 0.7]] satisfies SitemapEntry[] : []),
     ...(demandMapConfig().ready ? [["/community/demand-map", "weekly", 0.6]] satisfies SitemapEntry[] : []),
   ];

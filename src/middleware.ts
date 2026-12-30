@@ -32,6 +32,7 @@ const staticRoutes = new Set([
   "/community",
   "/community/demand-map",
   "/services/council",
+  "/services/support",
   "/services/property",
   "/profile",
   "/paris-ontario",
