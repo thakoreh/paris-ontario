@@ -30,6 +30,7 @@ const staticRoutes = new Set([
   "/explore/visiting/penmans-dam",
   "/explore/places",
   "/community",
+  "/community/demand-map",
   "/services/council",
   "/services/property",
   "/profile",

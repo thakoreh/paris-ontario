@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { publicRouteMetadata } from "@/lib/seo";
+import { demandMapVisible } from "@/lib/demand-map-server";
 import styles from "./community.module.css";
 
 export const metadata = publicRouteMetadata({
@@ -24,6 +25,8 @@ const intake = [
   { href: "/suggest-correction", label: "Suggest a correction" },
 ];
 
+export const dynamic = "force-dynamic";
+
 export default function CommunityPage() {
   return (
     <div className="page-wrap revamp-page">
@@ -31,6 +34,11 @@ export default function CommunityPage() {
         <h1>Paris community</h1>
         <p>Get to know the town and find something to do together.</p>
       </header>
+      {demandMapVisible() && <section className="panel" aria-labelledby="community-demand">
+        <h2 id="community-demand">What does Paris need?</h2>
+        <p>Tell us what businesses, services and amenities you’d like closer to home, and explore neighbourhood priorities.</p>
+        <Link className="button primary" href="/community/demand-map">Have your say</Link>
+      </section>}
       <section aria-labelledby="community-trivia">
         <h2 id="community-trivia">How well do you know Paris?</h2>
         <div className="explore-grid">
