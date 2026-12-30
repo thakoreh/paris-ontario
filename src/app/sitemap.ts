@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { propertyIntelligenceEnabled } from "@/lib/property-feature";
 import { demandMapConfig } from "@/lib/demand-map-server";
 import { publicData } from "@/lib/repository";
 import {
@@ -42,8 +43,12 @@ const routes: SitemapEntry[] = [
 ];
 
 function staticEntries(base: URL): MetadataRoute.Sitemap {
-  const visibleRoutes: SitemapEntry[] = demandMapConfig().ready ? [...routes, ["/community/demand-map", "weekly", 0.6]] : routes;
-  return visibleRoutes.map(([path, changeFrequency, priority, reviewedAt]) => ({
+  const available: SitemapEntry[] = [
+    ...routes,
+    ...(propertyIntelligenceEnabled() ? [["/services/property", "weekly", 0.7]] satisfies SitemapEntry[] : []),
+    ...(demandMapConfig().ready ? [["/community/demand-map", "weekly", 0.6]] satisfies SitemapEntry[] : []),
+  ];
+  return available.map(([path, changeFrequency, priority, reviewedAt]) => ({
     url: sitePath(base, path)!,
     ...(reviewedAt ? { lastModified: new Date(`${reviewedAt}T00:00:00.000Z`) } : {}),
     changeFrequency,

@@ -15,20 +15,24 @@ type AddressAutocompleteProps = {
   value: string;
   onChange: (value: string) => void;
   onSelect: (suggestion: AddressSuggestion) => void;
+  fallbackMessage?: string;
 };
 
 export function AddressAutocomplete({
   value,
   onChange,
   onSelect,
+  fallbackMessage = "You can continue with a manually typed address.",
 }: AddressAutocompleteProps) {
   const [suggestions, setSuggestions] = useState<AddressSuggestion[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [empty, setEmpty] = useState(false);
   const skipSearch = useRef(false);
 
   useEffect(() => {
     const query = value.trim();
+    setEmpty(false);
     if (skipSearch.current) {
       skipSearch.current = false;
       setSuggestions([]);
@@ -56,6 +60,7 @@ export function AddressAutocomplete({
         };
         if (!response.ok) throw new Error(payload.error || "Address search failed.");
         setSuggestions(payload.suggestions ?? []);
+        setEmpty(!payload.suggestions?.length);
       } catch (reason) {
         if (reason instanceof DOMException && reason.name === "AbortError") return;
         setSuggestions([]);
@@ -90,9 +95,10 @@ export function AddressAutocomplete({
       {loading && <small className="address-status">Searching…</small>}
       {error && (
         <small className="error" role="alert">
-          {error} You can continue with a manually typed address.
+          {error} {fallbackMessage}
         </small>
       )}
+      {empty && !loading && !error && <small className="address-status" role="status">No address suggestions found. {fallbackMessage}</small>}
       {suggestions.length > 0 && (
         <ul className="address-suggestions" role="listbox" aria-label="Address suggestions">
           {suggestions.map((suggestion) => (
