@@ -95,3 +95,15 @@ test("Explore and the visitor guide lead to named Paris restaurants and shops", 
     .getByRole("link", { name: /Places to try/ }).click();
   await expect(page).toHaveURL(/\/explore\/places$/, { timeout: 30_000 });
 });
+
+test("services show verified 2027 household costs and dates", async ({ page }) => {
+  await page.goto("/services");
+  const tax = page.locator("#tax");
+  const dog = page.locator("#dog-licence");
+  await expect(tax).toContainText("February 26, April 30, July 30 and September 29");
+  await expect(tax.getByRole("link", { name: "Check 2027 property tax dates" })).toHaveAttribute("href", "https://www.brant.ca/property-taxes/");
+  await expect(dog).toContainText("$25 late penalty");
+  await expect(dog).not.toContainText("$24");
+  await expect(dog.getByRole("link", { name: "Check the 2027 dog licence fees (PDF)" })).toHaveAttribute("href", "https://www.brant.ca/media/d3riyg0r/emergency-protective-services-fees-enforcement-accessible.pdf");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

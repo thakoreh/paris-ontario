@@ -24,4 +24,17 @@ describe("resident services standing cards", () => {
     expect(byId.get("dog-licence")?.description).toContain("March 31");
     expect(byId.get("well-water")?.description).toContain("66 Grand River Street North");
   });
+  it("uses the verified 2027 property tax dates and dog licence fee schedule", () => {
+    const tax = residentServices.find((s) => s.id === "tax")!;
+    expect(tax.description).toContain("February 26, April 30, July 30 and September 29");
+    expect(tax.url).toBe("https://www.brant.ca/property-taxes/");
+    expect(tax.relatedLinks?.[0]?.url).toBe("https://www.brant.ca/property-taxes/paying-your-tax-bill/");
+    const dog = residentServices.find((s) => s.id === "dog-licence")!;
+    expect(dog.description).toContain("$27");
+    expect(dog.description).toContain("$43");
+    expect(dog.description).toContain("$25 late penalty");
+    expect(dog.description).not.toContain("$24");
+    expect(dog.relatedLinks?.[0]?.url).toBe("https://www.brant.ca/media/d3riyg0r/emergency-protective-services-fees-enforcement-accessible.pdf");
+    expect([tax.checkedAt, dog.checkedAt]).toEqual(["2027-01-01", "2027-01-01"]);
+  });
 });

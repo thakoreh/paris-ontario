@@ -76,11 +76,12 @@ export const residentServices: ResidentService[] = [
     title: "Property tax payments",
     category: "Home & property",
     description:
-      "County property tax is due in four instalments a year (in 2026: February 27, April 30, July 31 and September 29). Penalty and interest of 1.25 percent monthly apply to unpaid balances. The Dates Box on the front page carries the upcoming instalment. Use your own tax bill to confirm the amount owed.",
-    action: "Check tax payment options",
+      "The County lists four 2027 property tax instalment dates: February 26, April 30, July 30 and September 29. Penalty and interest of 1.25 percent monthly apply to unpaid balances. The payment options page still lists 2026 dates; use the 2027 dates page and your own tax bill to confirm when and how much to pay.",
+    action: "Check 2027 property tax dates",
     organization: "County of Brant",
-    url: "https://www.brant.ca/property-taxes/paying-your-tax-bill/",
-    checkedAt: "2026-09-15",
+    url: "https://www.brant.ca/property-taxes/",
+    relatedLinks: [{ label: "Check tax payment options", url: "https://www.brant.ca/property-taxes/paying-your-tax-bill/" }],
+    checkedAt: "2027-01-01",
     keywords: "house homeowner property taxes bill finance payment",
   },
   {
@@ -191,11 +192,12 @@ export const residentServices: ResidentService[] = [
     title: "Dog licence renewal",
     category: "Home & property",
     description:
-      "Every dog in the County needs a licence, renewed each year on or before March 31. The fee is $27 for a spayed or neutered dog and $43 otherwise, with a $24 late penalty after the deadline. Renewal is online through the County. The renewal date is also in the front page Dates Box.",
+      "Every dog in the County needs a licence, renewed each year on or before March 31. The 2027 fee schedule lists $27 for a spayed or neutered dog and $43 otherwise, with a $25 late penalty after the deadline. The renewal page still lists the old penalty; the 2027 fee schedule applies. Renewal is online through the County.",
     action: "Renew a dog licence",
     organization: "County of Brant",
     url: "https://www.brant.ca/dog",
-    checkedAt: "2026-12-09",
+    relatedLinks: [{ label: "Check the 2027 dog licence fees (PDF)", url: "https://www.brant.ca/media/d3riyg0r/emergency-protective-services-fees-enforcement-accessible.pdf" }],
+    checkedAt: "2027-01-01",
     keywords: "dog licence license pet renewal tag animal",
   },
   {
