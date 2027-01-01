@@ -92,6 +92,7 @@ export const supportHelpSources = sources;
 export const supportResources: readonly SupportResource[] = [
   resource({
     id: "paris-food-bank",
+    reviewedOn: "2027-01-01",
     needs: ["food", "money"],
     title: "Paris Salvation Army Food Bank",
     provider: "The Salvation Army",
@@ -99,7 +100,7 @@ export const supportResources: readonly SupportResource[] = [
     description:
       "Emergency grocery support through the Paris community and family services office.",
     who: "County residents facing food insecurity; intake assesses eligibility.",
-    next: "Call first to confirm intake times and what documentation to bring.",
+    next: "Intake is drop-in only on Mondays and Thursdays from 1:00 to 3:00 pm. Bring valid government-issued identification for all members of your household.",
     cost: "eligibility",
     access: ["phone", "in-person"],
     phone: "519-442-3432",
@@ -110,6 +111,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "cedarview-pantry",
+    reviewedOn: "2027-01-01",
     needs: ["food"],
     title: "Cedarview Church Food Pantry",
     provider: "Cedarview Church",
@@ -126,6 +128,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "elm-pantry",
+    reviewedOn: "2027-01-01",
     needs: ["food"],
     title: "Little Free Pantry — Paris",
     provider: "Our Little Free Pantry",
@@ -141,6 +144,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "burford-food-bank",
+    reviewedOn: "2027-01-01",
     needs: ["food"],
     title: "Burford Community Food Bank",
     provider: "Fellowship Baptist Church",
@@ -157,6 +161,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "scotland-pantry",
+    reviewedOn: "2027-01-01",
     needs: ["food"],
     title: "Little Free Pantry — Scotland",
     provider: "Our Little Free Pantry",
@@ -173,6 +178,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "feed-brant",
+    reviewedOn: "2027-01-01",
     needs: ["food"],
     title: "Feed Brant",
     provider: "Feed Brant",
@@ -188,6 +194,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "red-cross-meals",
+    reviewedOn: "2027-01-01",
     needs: ["food", "senior"],
     title: "Meals on Wheels",
     provider: "Canadian Red Cross — Brantford Branch",
@@ -198,11 +205,13 @@ export const supportResources: readonly SupportResource[] = [
     next: "Open the provider page and use its community-service intake link to ask about delivery to Paris.",
     cost: "fees-may-apply",
     access: ["at-home", "online"],
+    phone: "519-753-4189",
     source: redCross + "brantford-branch-meals-on-wheels",
     sourceName: "Canadian Red Cross — Meals on Wheels",
   }),
   resource({
     id: "equal-grounds",
+    reviewedOn: "2027-01-01",
     needs: ["food", "senior"],
     title: "Equal Grounds community gardens",
     provider: "Equal Grounds Community Gardens",
@@ -219,6 +228,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "emergency-shelter",
+    reviewedOn: "2027-01-01",
     needs: ["housing"],
     title: "Emergency shelter access",
     provider: "City of Brantford",
@@ -227,12 +237,14 @@ export const supportResources: readonly SupportResource[] = [
     who: "People without a safe place to stay; each shelter has different intake arrangements.",
     next: "Use the current shelter contacts or call 211 before travelling. A listing does not confirm a bed.",
     cost: "eligibility",
-    access: ["online"],
+    access: ["phone", "online", "in-person"],
+    phone: "1-888-621-0034",
     source: housing + "emergency-shelters/",
     sourceName: "City of Brantford — Emergency Shelters",
   }),
   resource({
     id: "housing-resource-centre",
+    reviewedOn: "2027-01-01",
     needs: ["housing", "money"],
     title: "Housing Resource Centre",
     provider: "SOAR Community Services",
@@ -249,6 +261,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "affordable-housing",
+    reviewedOn: "2027-01-01",
     needs: ["housing", "senior"],
     title: "Affordable & community housing applications",
     provider: "City of Brantford",
@@ -265,6 +278,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "housing-stability",
+    reviewedOn: "2027-01-01",
     needs: ["housing", "money"],
     title: "Housing Stability Fund",
     provider: "City of Brantford / SOAR",
@@ -281,6 +295,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "identification-clinic",
+    reviewedOn: "2027-01-01",
     needs: ["housing", "money", "newcomer"],
     title: "Identification Clinic",
     provider: "SOAR Housing Resource Centre",
@@ -297,6 +312,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "tenant-legal",
+    reviewedOn: "2027-01-01",
     needs: ["housing", "money"],
     title: "Tenant legal assistance",
     provider: "Community Legal Clinic — Brant, Haldimand, Norfolk",
@@ -313,6 +329,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "nova-vita",
+    reviewedOn: "2027-01-01",
     needs: ["housing"],
     title: "Domestic violence support",
     provider: "Nova Vita",
@@ -329,6 +346,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "health811",
+    reviewedOn: "2027-01-01",
     needs: ["health", "senior", "family"],
     title: "Health811",
     provider: "Government of Ontario",
@@ -345,6 +363,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "health-care-connect",
+    reviewedOn: "2027-01-01",
     needs: ["health", "newcomer"],
     title: "Health Care Connect",
     provider: "Government of Ontario",
@@ -362,6 +381,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "cowan-health-hub",
+    reviewedOn: "2027-01-01",
     needs: ["health", "senior"],
     title: "Cowan Community Health Hub",
     provider: "County of Brant",
@@ -378,6 +398,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "primary-care-access",
+    reviewedOn: "2027-01-01",
     needs: ["health"],
     title: "Primary Care Access Clinic",
     provider: "Grand River Community Health Centre",
@@ -392,6 +413,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "public-dental",
+    reviewedOn: "2027-01-01",
     needs: ["health", "family", "senior"],
     title: "Public dental health programs",
     provider: "Grand Erie Public Health",
@@ -407,6 +429,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "community-dental-clinics",
+    reviewedOn: "2027-01-01",
     needs: ["health", "family"],
     title: "Community dental clinics for children",
     provider: "Grand Erie Public Health",
@@ -423,6 +446,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "community-mental-health",
+    reviewedOn: "2027-01-01",
     needs: ["health"],
     title: "Community mental health services",
     provider: "Canadian Mental Health Association — Brant, Haldimand & Norfolk",
@@ -438,6 +462,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "mobile-screening",
+    reviewedOn: "2027-01-01",
     needs: ["health", "transport"],
     title: "Mobile Cancer Screening Coach",
     provider: "Brantford Brant Norfolk Ontario Health Team",
@@ -455,6 +480,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "earlyon",
+    reviewedOn: "2027-01-01",
     needs: ["family", "newcomer"],
     title: "EarlyON child and family programs",
     provider: "City of Brantford",
@@ -471,6 +497,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "licensed-childcare",
+    reviewedOn: "2027-01-01",
     needs: ["family"],
     title: "Find licensed childcare",
     provider: "City of Brantford / OneList",
@@ -486,6 +513,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "childcare-subsidy",
+    reviewedOn: "2027-01-01",
     needs: ["family", "money"],
     title: "Childcare fee subsidy",
     provider: "City of Brantford",
@@ -503,12 +531,13 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "child-special-needs",
+    reviewedOn: "2027-01-01",
     needs: ["family", "health"],
     title: "Inclusive childcare and special-needs support",
     provider: "City of Brantford / Lansdowne Children's Centre",
     scope: "Brant & Brantford",
     description:
-      "Inclusion support in participating licensed childcare and eligible recreation settings.",
+      "Inclusion support in participating licensed childcare and eligible recreation settings, at no additional cost to parents.",
     who: "Children with support needs in eligible programs; provider assessments and arrangements apply.",
     next: "Follow the city page's referral link to Lansdowne Children's Centre and ask how to apply.",
     cost: "eligibility",
@@ -518,6 +547,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "healthy-babies",
+    reviewedOn: "2027-01-01",
     needs: ["family", "health"],
     title: "Healthy Babies Healthy Children",
     provider: "Grand Erie Public Health",
@@ -533,6 +563,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "contact-brant",
+    reviewedOn: "2027-01-01",
     needs: ["family", "health"],
     title: "Contact Brant — child and youth services",
     provider: "Contact Brant",
@@ -549,6 +580,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "life-recreation",
+    reviewedOn: "2027-01-01",
     needs: ["family", "senior", "money"],
     title: "Recreation financial assistance (L.I.F.E.)",
     provider: "County of Brant",
@@ -564,6 +596,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "child-benefit",
+    reviewedOn: "2027-01-01",
     needs: ["family", "money", "newcomer"],
     title: "Canada Child Benefit",
     provider: "Canada Revenue Agency",
@@ -580,6 +613,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "brant-transit",
+    reviewedOn: "2027-01-01",
     needs: ["transport", "senior"],
     title: "Brant Transit",
     provider: "County of Brant",
@@ -597,6 +631,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "red-cross-transport",
+    reviewedOn: "2027-01-01",
     needs: ["transport", "senior", "health"],
     title: "Medical appointment transportation",
     provider: "Canadian Red Cross — Brantford Branch",
@@ -607,11 +642,13 @@ export const supportResources: readonly SupportResource[] = [
     next: "Use the provider's transportation intake link to ask about your trip and accessible vehicle needs. A request is not a confirmed booking.",
     cost: "fees-may-apply",
     access: ["online"],
+    phone: "519-753-4189",
     source: redCross + "brantford-branch-transportation",
     sourceName: "Canadian Red Cross — Brantford Transportation",
   }),
   resource({
     id: "accessible-parking",
+    reviewedOn: "2027-01-01",
     needs: ["transport", "senior"],
     title: "Accessible parking permit",
     provider: "ServiceOntario",
@@ -620,22 +657,23 @@ export const supportResources: readonly SupportResource[] = [
       "Instructions for applying for an individual accessible parking permit.",
     who: "People meeting provincial mobility eligibility requirements; required certification is determined by a qualified practitioner.",
     next: "Use the official permit application instructions. Confirm documentation and submission options with ServiceOntario.",
-    cost: "eligibility",
-    access: ["online"],
+    cost: "free",
+    access: ["online", "in-person"],
     source: "https://www.ontario.ca/page/get-accessible-parking-permit",
     sourceName: "Government of Ontario — Accessible Parking Permit",
   }),
   resource({
     id: "wheels-of-hope",
+    reviewedOn: "2027-01-01",
     needs: ["transport", "health"],
     title: "Wheels of Hope",
     provider: "Canadian Cancer Society",
     scope: "Ontario",
     description:
       "Volunteer driver program for eligible cancer treatment-related trips.",
-    who: "People receiving cancer treatment or eligible follow-up care; program eligibility and ride availability apply.",
-    next: "Contact the Canadian Cancer Society before your appointment to discuss registration, coverage and trip availability.",
-    cost: "eligibility",
+    who: "People receiving cancer treatment or eligible follow-up care; a referral from the treatment team is required, and program eligibility and ride availability apply.",
+    next: "Contact the Canadian Cancer Society at least three business days before your appointment to discuss registration, the referral, coverage and trip availability.",
+    cost: "fees-may-apply",
     access: ["phone", "online"],
     phone: "1-888-939-3333",
     source:
@@ -644,6 +682,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "seniors-centre",
+    reviewedOn: "2027-01-01",
     needs: ["senior"],
     title: "Seniors Active Living Centre",
     provider: "County of Brant",
@@ -661,6 +700,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "artc-adult-day",
+    reviewedOn: "2027-01-01",
     needs: ["senior", "health"],
     title: "Adult Day Program",
     provider: "Adult Recreation Therapy Centre",
@@ -756,6 +796,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "ontario-works",
+    reviewedOn: "2027-01-01",
     needs: ["money", "housing"],
     title: "Ontario Works",
     provider: "City of Brantford",
@@ -772,6 +813,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "odsp",
+    reviewedOn: "2027-01-01",
     needs: ["money", "health"],
     title: "Ontario Disability Support Program",
     provider: "Government of Ontario",
@@ -788,6 +830,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "benefits-finder",
+    reviewedOn: "2027-01-01",
     needs: ["money", "newcomer"],
     title: "Federal Benefits Finder",
     provider: "Government of Canada",
@@ -804,6 +847,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "tax-clinic",
+    reviewedOn: "2027-01-01",
     needs: ["money", "newcomer", "senior"],
     title: "Free income tax clinics",
     provider: "Canada Revenue Agency",
@@ -820,6 +864,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "oesp",
+    reviewedOn: "2027-01-01",
     needs: ["money", "housing"],
     title: "Ontario Electricity Support Program",
     provider: "Ontario Energy Board",
@@ -837,6 +882,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "leap",
+    reviewedOn: "2027-01-01",
     needs: ["money", "housing"],
     title: "Low-income Energy Assistance Program (LEAP)",
     provider: "Ontario Energy Board / intake agencies",
@@ -846,13 +892,14 @@ export const supportResources: readonly SupportResource[] = [
     who: "Customers behind on qualifying electricity or natural gas bills; intake agencies check eligibility and funding.",
     next: "Use the official intake-agency links and contact the utility as soon as possible about your situation.",
     cost: "eligibility",
-    access: ["online"],
+    access: ["online", "in-person"],
     source:
       "https://www.oeb.ca/rates-and-your-bill/help-low-income-consumers/low-income-energy-assistance-program",
     sourceName: "Ontario Energy Board — LEAP",
   }),
   resource({
     id: "soar-employment",
+    reviewedOn: "2027-01-01",
     needs: ["money", "newcomer"],
     title: "SOAR employment services",
     provider: "SOAR Community Services",
@@ -868,6 +915,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "career-link",
+    reviewedOn: "2027-01-01",
     needs: ["money", "newcomer"],
     title: "Career Link Employment Centre",
     provider: "Career Link",
@@ -883,6 +931,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "ymca-settlement",
+    reviewedOn: "2027-01-01",
     needs: ["newcomer", "family"],
     title: "YMCA immigrant services",
     provider: "YMCA Hamilton Burlington Brantford",
@@ -892,12 +941,14 @@ export const supportResources: readonly SupportResource[] = [
     who: "Newcomers; eligibility varies by program and immigration status.",
     next: "Contact the Brantford immigrant services team to ask which settlement programs you can access.",
     cost: "eligibility",
-    access: ["online"],
+    access: ["online", "in-person"],
+    phone: "519-752-4568",
     source: "https://www.ymcahbb.ca/node/10655",
     sourceName: "YMCA — Brantford Immigrant Services",
   }),
   resource({
     id: "welcome-bags",
+    reviewedOn: "2027-01-01",
     needs: ["newcomer"],
     title: "Newcomer Welcome Bags",
     provider: "County of Brant",
@@ -915,6 +966,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "library-computers",
+    reviewedOn: "2027-01-01",
     needs: ["newcomer", "money", "senior"],
     title: "Library computers, Wi-Fi and printing",
     provider: "County of Brant Public Library",
@@ -932,6 +984,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "conversation-circle",
+    reviewedOn: "2027-01-01",
     needs: ["newcomer", "senior"],
     title: "English Conversation Circle",
     provider: "County of Brant Public Library",
@@ -949,6 +1002,7 @@ export const supportResources: readonly SupportResource[] = [
   }),
   resource({
     id: "brant-skills",
+    reviewedOn: "2027-01-01",
     needs: ["money", "newcomer"],
     title: "Brant Skills Centre",
     provider: "Brant Skills Centre",

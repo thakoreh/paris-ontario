@@ -74,4 +74,4 @@ export const propertyResources = [
     action: "Check grant programs",
   },
 ] as const;
-export const propertyResourcesReviewed = "2026-12-28";
+export const propertyResourcesReviewed = "2027-01-01";
